@@ -3,7 +3,7 @@
  * your real brand, contact details and links before going live.
  */
 export const site = {
-  name: "UniPathway",
+  name: "College Universe",
   tagline: "Admissions Guidance Portal",
   description:
     "Explore leading colleges and universities, compare courses and programmes, and get free, personalised admission guidance — all in one place.",

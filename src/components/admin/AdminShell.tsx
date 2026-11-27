@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ExternalLink, GraduationCap, Inbox, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { ExternalLink, Inbox, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import { logout } from "@/app/admin/actions";
+import CrestMark from "@/components/CrestMark";
 
 type Props = { children: React.ReactNode; username: string; newCount: number; siteName: string; storage: string };
 
@@ -21,9 +22,7 @@ export default function AdminShell({ children, username, newCount, siteName, sto
   const sidebar = (
     <div className="flex h-full flex-col bg-navy text-slate-300">
       <div className="flex h-16 items-center gap-2.5 border-b border-white/10 px-5">
-        <span className="grid size-9 place-items-center rounded-lg bg-gold text-navy">
-          <GraduationCap className="size-5" aria-hidden />
-        </span>
+        <CrestMark onDark className="size-10" />
         <div className="leading-tight">
           <p className="font-display text-lg font-bold text-white">{siteName}</p>
           <p className="text-[11px] uppercase tracking-wider text-slate-400">Admin panel</p>
