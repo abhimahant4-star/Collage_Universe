@@ -1,0 +1,24 @@
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { colleges } from "@/data/colleges";
+
+const collegeLinks = colleges.map((c) => ({ href: `/colleges/${c.slug}`, name: c.name, city: c.city }));
+
+/** Public website chrome: header, footer and skip link. */
+export default function SiteChrome({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <Navbar collegeLinks={collegeLinks} />
+      <main id="main" className="flex-1">
+        {children}
+      </main>
+      <Footer />
+    </>
+  );
+}

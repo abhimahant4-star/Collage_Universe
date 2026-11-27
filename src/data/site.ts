@@ -1,0 +1,43 @@
+/**
+ * Site-wide settings. Every value here is a placeholder — replace it with
+ * your real brand, contact details and links before going live.
+ */
+export const site = {
+  name: "UniPathway",
+  tagline: "Admissions Guidance Portal",
+  description:
+    "Explore leading colleges and universities, compare courses and programmes, and get free, personalised admission guidance — all in one place.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+
+  contact: {
+    phone: "+91 98765 43210",
+    phoneHref: "tel:+919876543210",
+    whatsapp: "+91 98765 43210",
+    email: "admissions@example.com",
+    address: "Office No. 000, Sample Business Centre, Main Road, Your City – 000000",
+    hours: "Monday – Saturday, 9:30 AM – 6:30 PM",
+  },
+
+  /** Google Maps embed. Replace `mapQuery` with your address or place name. */
+  mapQuery: "Connaught Place, New Delhi",
+
+  social: {
+    facebook: "https://facebook.com/",
+    instagram: "https://instagram.com/",
+    linkedin: "https://linkedin.com/",
+    youtube: "https://youtube.com/",
+    x: "https://x.com/",
+  },
+
+  /**
+   * Mobile number rule used by every enquiry form (client and server).
+   * Default: Indian 10-digit mobile starting 6–9, with optional +91 / 0 prefix.
+   */
+  mobilePattern: /^(?:\+?91[\s-]?|0)?[6-9]\d{9}$/,
+  mobileHint: "10-digit mobile number, e.g. 98765 43210",
+
+  /** Shows a small notice in the footer while sample college data is in use. */
+  showSampleNotice: true,
+} as const;
+
+export type Site = typeof site;

@@ -1,0 +1,136 @@
+import { Info, Receipt } from "lucide-react";
+import type { College } from "@/data/colleges";
+import type { Course, FeeSet, ProgrammeLevel } from "@/data/courses";
+import { inr } from "@/lib/format";
+
+const LEVEL_TITLE: Record<ProgrammeLevel, string> = {
+  Undergraduate: "UG Programmes",
+  Diploma: "Diploma Programmes",
+  Postgraduate: "PG Programmes",
+};
+const ORDER: ProgrammeLevel[] = ["Undergraduate", "Diploma", "Postgraduate"];
+
+const cell = (n?: number) => (n ? inr(n) : "—");
+
+/** Programme-wise fee tables, administrative charges and fee notes. */
+export default function FeeStructure({ college }: { college: College }) {
+  const priced = college.courses.filter((c) => c.fees);
+  const groups = ORDER.map((level) => ({ level, courses: priced.filter((c) => c.level === level) })).filter((g) => g.courses.length);
+
+  return (
+    <div className="grid gap-8">
+      {college.hasFees ? (
+        groups.map((g) => <FeeTable key={g.level} title={LEVEL_TITLE[g.level]} courses={g.courses} ebd={college.hasEbd} />)
+      ) : (
+        <div className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex gap-3">
+            <Info className="mt-0.5 size-5 shrink-0 text-royal" aria-hidden />
+            <p className="text-muted">{college.feeNotes?.[0] ?? "Fee details are shared on request."}</p>
+          </div>
+          <a href="#enquiry" className="btn-primary shrink-0">Request fee details</a>
+        </div>
+      )}
+
+      {(college.adminCharges?.length || (college.hasFees && college.feeNotes?.length)) && (
+        <div className="grid gap-6 lg:grid-cols-2">
+          {college.adminCharges?.length ? (
+            <div className="card overflow-hidden">
+              <h3 className="flex items-center gap-2 bg-navy px-5 py-3.5 text-sm font-semibold uppercase tracking-wider text-white">
+                <Receipt className="size-4 text-gold" aria-hidden /> Administrative charges (UG & PG)
+              </h3>
+              <table className="w-full text-sm">
+                <caption className="sr-only">Administrative charges at {college.shortName}</caption>
+                <tbody className="divide-y divide-line">
+                  {college.adminCharges.map((a) => (
+                    <tr key={a.label}>
+                      <th scope="row" className="px-5 py-3 text-left font-medium text-ink">{a.label}</th>
+                      <td className="px-5 py-3 text-right font-semibold text-navy">{a.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+          {college.hasFees && college.feeNotes?.length ? (
+            <div className="card self-start p-6">
+              <h3 className="flex items-center gap-2 font-semibold text-navy">
+                <Info className="size-5 text-royal" aria-hidden /> {college.hasEbd ? "Early Bird Discount (EBD)" : "Fee notes"}
+              </h3>
+              <ul className="mt-4 grid gap-2.5">
+                {college.feeNotes.map((n) => (
+                  <li key={n} className="rounded-lg bg-gold-50 px-3.5 py-2.5 text-sm text-ink">{n}</li>
+                ))}
+              </ul>
+              {college.hasEbd && <p className="mt-3 text-xs text-muted">*EBD percentage depends on when the fee is deposited. Confirm the applicable discount with our advisor.</p>}
+            </div>
+          ) : null}
+        </div>
+      )}
+
+      {college.hasFees && (
+        <p className="text-xs text-muted">
+          Fees are in Indian Rupees as per the latest fee structure shared by the university and may be revised by the university. Please confirm before payment.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function FeeTable({ title, courses, ebd }: { title: string; courses: Course[]; ebd: boolean }) {
+  const th = "px-4 py-3 text-right font-semibold whitespace-nowrap";
+  const td = "px-4 py-3 text-right tabular-nums whitespace-nowrap";
+  const cols = (f?: FeeSet, strong = false) => (
+    <>
+      <td className={td}>{cell(f?.semester)}</td>
+      <td className={td}>{cell(f?.annual)}</td>
+      <td className={`${td} ${strong ? "font-bold text-navy" : "font-semibold"} bg-gold-50/60`}>{cell(f?.total)}</td>
+    </>
+  );
+
+  return (
+    <div className="card overflow-hidden">
+      <h3 className="border-b border-line px-5 py-4 font-display text-xl font-semibold">{title}</h3>
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${title} fee table (scrolls sideways on small screens)`}>
+        <table className="w-full min-w-[640px] text-sm">
+          <caption className="sr-only">{title} fees in Indian Rupees</caption>
+          <thead className="bg-navy text-white">
+            {ebd && (
+              <tr className="border-b border-white/15 text-xs uppercase tracking-wider">
+                <td colSpan={2} />
+                <th scope="colgroup" colSpan={3} className="px-4 py-2 text-center font-semibold">Without EBD</th>
+                <th scope="colgroup" colSpan={3} className="bg-royal-700 px-4 py-2 text-center font-semibold">With EBD</th>
+              </tr>
+            )}
+            <tr>
+              <th scope="col" className="px-4 py-3 text-left font-semibold">Programme</th>
+              <th scope="col" className="px-4 py-3 text-left font-semibold">Duration</th>
+              <th scope="col" className={th}>Semester</th>
+              <th scope="col" className={th}>Annual</th>
+              <th scope="col" className={th}>Lump sum</th>
+              {ebd && (
+                <>
+                  <th scope="col" className={`${th} bg-royal-700`}>Semester</th>
+                  <th scope="col" className={`${th} bg-royal-700`}>Annual</th>
+                  <th scope="col" className={`${th} bg-royal-700`}>Lump sum</th>
+                </>
+              )}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {courses.map((c) => (
+              <tr key={c.id} className="hover:bg-surface">
+                <th scope="row" className="px-4 py-3 text-left font-semibold text-navy">
+                  {c.short}
+                  <span className="block text-xs font-normal text-muted">{c.name}</span>
+                </th>
+                <td className="px-4 py-3 text-muted">{c.duration}</td>
+                {cols(c.fees)}
+                {ebd && cols(c.fees?.ebd, true)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
