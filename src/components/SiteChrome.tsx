@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { colleges } from "@/data/colleges";
+import ScrollReveal from "./ScrollReveal";
 
 const collegeLinks = colleges.map((c) => ({ href: `/colleges/${c.slug}`, name: c.name, city: c.city }));
 
@@ -19,6 +20,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       <Footer />
+      <ScrollReveal />
     </>
   );
 }

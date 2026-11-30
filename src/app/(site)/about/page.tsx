@@ -4,31 +4,31 @@ import Link from "next/link";
 import { ArrowRight, Eye, HandHeart, Target } from "lucide-react";
 import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import { FaqList, PageHero, SectionHeading } from "@/components/ui";
-import { featureIcons } from "@/components/icons";
+import { benefitIcons } from "@/components/icons";
 import { imageUrl } from "@/data/colleges";
-import { generalFaqs, whyChooseUs } from "@/data/content";
+import { benefits, generalFaqs } from "@/data/content";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `Learn about ${site.name} — our mission, vision and how we help students discover the right colleges and courses with free admission guidance.`,
+  description: `About ${site.name} — we help students earn recognised online degrees with flexible classes, weekend exams, job assistance and 24×7 support.`,
   alternates: { canonical: "/about" },
   openGraph: { title: `About ${site.name}`, url: "/about" },
 };
 
 const howWeHelp = [
-  { title: "Discover", text: "Browse institutions and programmes across streams and cities in one organised directory." },
-  { title: "Compare", text: "Understand course options, duration and eligibility so you can shortlist with confidence." },
-  { title: "Get guidance", text: "Talk to an advisor who explains the admission process, documents and timelines." },
-  { title: "Apply", text: "Receive step-by-step support until you complete your application with the institution." },
+  { title: "Understand your goals", text: "We learn about your qualification, job and career plans before suggesting any programme." },
+  { title: "Compare universities", text: "Compare online programmes, fees, payment options and recognition side by side." },
+  { title: "Enrol with confidence", text: "We help you verify UGC entitlement, prepare documents and complete admission online." },
+  { title: "Support till the end", text: "24×7 help during your studies, then job assistance and WES guidance after your degree." },
 ];
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        title="Helping students find the right path"
-        text={`${site.name} is an admission guidance platform that connects students with colleges, courses and clear, honest information.`}
+        title="Online degrees, made simple"
+        text={`${site.name} helps students and working professionals earn recognised online degrees from trusted universities — with honest guidance at every step.`}
         image={imageUrl("1524178232363-1fb2b075b655")}
         crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
       />
@@ -36,23 +36,24 @@ export default function AboutPage() {
       {/* Who we are */}
       <section className="section">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeading align="left" eyebrow="Who we are" title="A student-first admission guidance platform" />
+          <div data-reveal="left">
+            <SectionHeading align="left" eyebrow="Who we are" title="Your partner for online higher education" />
             <div className="mt-6 space-y-4 text-muted">
               <p>
-                Choosing a college is one of the most important decisions a student makes. {site.name} was created to make that decision
-                easier by bringing information about colleges, universities and their programmes together in one place.
+                Not everyone can leave their job or city to study. {site.name} makes higher education possible for everyone by connecting
+                students with online UG, PG and diploma programmes from trusted, UGC-entitled universities.
               </p>
               <p>
-                Our admission advisors help students and parents understand course options, eligibility requirements and admission
-                processes, so every family can make an informed choice. (Placeholder — replace with your organisation&apos;s own story.)
+                Our advisors help you compare programmes and fees, understand how online degrees are recognised for government jobs and
+                higher studies, and complete admission — then stay with you through weekend exams, assignments and job assistance.
+                (Placeholder — add your organisation&apos;s own story.)
               </p>
             </div>
             <Link href="/colleges" className="btn-primary mt-8">
-              Explore colleges <ArrowRight className="size-4" aria-hidden />
+              Explore universities <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div data-reveal="right" className="grid grid-cols-2 gap-4">
             <div className="relative aspect-[3/4] overflow-hidden rounded-3xl">
               <Image src={imageUrl("1427504494785-3a9ca7044f45")} alt="Students attending a lecture" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
             </div>
@@ -67,11 +68,11 @@ export default function AboutPage() {
       <section className="section bg-white">
         <div className="container-x grid gap-6 md:grid-cols-3">
           {[
-            { Icon: Target, title: "Our Mission", text: "To give every student easy access to accurate information and personal guidance, so they can choose the college and course that fit their goals." },
-            { Icon: Eye, title: "Our Vision", text: "To be a trusted bridge between students and educational institutions, known for transparency and genuine care." },
-            { Icon: HandHeart, title: "Our Promise", text: "Honest advice, no pressure, and support at every step — from first enquiry to final admission." },
-          ].map(({ Icon, title, text }) => (
-            <div key={title} className="card p-7">
+            { Icon: Target, title: "Our Mission", text: "To make recognised higher education accessible to every learner — wherever they live and whatever their schedule." },
+            { Icon: Eye, title: "Our Vision", text: "To be India’s most trusted guide for online degrees, known for transparency, genuine care and student success." },
+            { Icon: HandHeart, title: "Our Promise", text: "Honest advice, no pressure, and 24×7 support — from your first enquiry until you are job-ready." },
+          ].map(({ Icon, title, text }, i) => (
+            <div key={title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card p-7">
               <span className="grid size-12 place-items-center rounded-xl bg-gold-50 text-gold-600">
                 <Icon className="size-6" aria-hidden />
               </span>
@@ -85,10 +86,10 @@ export default function AboutPage() {
       {/* How we help */}
       <section className="section">
         <div className="container-x">
-          <SectionHeading eyebrow="How we help" title="From discovery to admission" text="We help students discover educational opportunities and move forward with confidence." />
+          <SectionHeading eyebrow="How we help" title="From first call to final degree" text="We stay with you through every stage of your online education." />
           <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {howWeHelp.map((s, i) => (
-              <li key={s.title} className="card p-6">
+              <li key={s.title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card p-6">
                 <span className="font-display text-4xl font-bold text-gold">0{i + 1}</span>
                 <h3 className="mt-3 text-lg font-semibold text-navy">{s.title}</h3>
                 <p className="mt-2 text-sm text-muted">{s.text}</p>
@@ -102,11 +103,11 @@ export default function AboutPage() {
       <section className="section bg-navy">
         <div className="container-x">
           <SectionHeading light eyebrow="Why students choose us" title={`Why use ${site.name}?`} />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {whyChooseUs.map((f) => {
-              const Icon = featureIcons[f.icon];
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {benefits.map((f, i) => {
+              const Icon = benefitIcons[f.icon];
               return (
-                <li key={f.title} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                <li key={f.title} data-reveal style={{ "--reveal-delay": `${(i % 4) * 90}ms` } as React.CSSProperties} className="rounded-2xl border border-white/10 bg-white/5 p-6">
                   <Icon className="size-7 text-gold" aria-hidden />
                   <h3 className="mt-4 font-semibold text-white">{f.title}</h3>
                   <p className="mt-2 text-sm text-slate-300">{f.text}</p>

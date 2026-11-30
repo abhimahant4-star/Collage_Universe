@@ -5,15 +5,15 @@ import { site } from "@/data/site";
 import { colleges } from "@/data/colleges";
 
 const popularCourses = [
-  { id: "btech-cse", label: "B.Tech Computer Science" },
-  { id: "mba", label: "MBA" },
-  { id: "bba", label: "BBA" },
-  { id: "bca", label: "BCA" },
-  { id: "bpharm", label: "B.Pharm" },
-  { id: "bsc-nursing", label: "B.Sc Nursing" },
-  { id: "bcom", label: "B.Com" },
-  { id: "bed", label: "B.Ed" },
-];
+  { id: "mba", label: "Online MBA" },
+  { id: "mca", label: "Online MCA" },
+  { id: "bba", label: "Online BBA" },
+  { id: "bca", label: "Online BCA" },
+  { id: "bcom", label: "Online B.Com" },
+  { id: "mcom", label: "Online M.Com" },
+  { id: "ba", label: "Online B.A." },
+  { id: "ma-english", label: "Online M.A. English" },
+]
 
 export const socialLinks = [
   { href: site.social.facebook, label: "Facebook", Icon: Facebook },

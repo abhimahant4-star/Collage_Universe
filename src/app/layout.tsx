@@ -14,7 +14,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Find the Right College & Course | Admission Guidance`,
+    default: `${site.name} — Online Degrees Valid for Government Jobs | Admissions`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_IN",
-    title: `${site.name} — Find the Right College & Course`,
+    title: `${site.name} — Recognised Online Degrees, On Your Schedule`,
     description: site.description,
   },
   twitter: { card: "summary_large_image" },

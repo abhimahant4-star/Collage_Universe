@@ -1,3 +1,5 @@
+import { CalendarCheck, CalendarClock, Globe, GraduationCap as DegreeIcon, Landmark, Laptop as OnlineIcon } from "lucide-react";
+import type { BenefitIcon } from "@/data/content";
 import {
   BedDouble, BookOpen, Briefcase, Building2, Bus, Calculator, Compass, Cpu, Dumbbell, FlaskConical,
   Headphones, HeartPulse, Laptop, Library, Presentation, Monitor, Palette, Search, Send, Stethoscope,
@@ -33,3 +35,15 @@ export const facilityInfo: Record<FacilityKey, { label: string; Icon: LucideIcon
 };
 
 export const featureIcons = { building: Building2, compass: Compass, send: Send, headphones: Headphones, search: Search } as const;
+
+
+export const benefitIcons: Record<BenefitIcon, LucideIcon> = {
+  degree: DegreeIcon,
+  govt: Landmark,
+  wes: Globe,
+  slots: CalendarClock,
+  weekend: CalendarCheck,
+  online: OnlineIcon,
+  job: BriefcaseBusiness,
+  support: Headphones,
+};

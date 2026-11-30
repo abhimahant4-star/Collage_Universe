@@ -61,7 +61,7 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
       {/* Utility bar */}
       <div className="hidden bg-navy text-xs text-slate-200 md:block">
         <div className="container-x flex h-9 items-center justify-between">
-          <p>Admissions open — get free guidance on colleges and courses.</p>
+          <p>Admissions open for online degrees — weekend exams · 24×7 support</p>
           <div className="flex items-center gap-5">
             <a href={site.contact.phoneHref} className="inline-flex items-center gap-1.5 hover:text-gold">
               <Phone className="size-3.5" aria-hidden /> {site.contact.phone}

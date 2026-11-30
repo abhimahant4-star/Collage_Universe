@@ -4,9 +4,9 @@
  */
 export const site = {
   name: "College Universe",
-  tagline: "Admissions Guidance Portal",
+  tagline: "Online Degree Admissions",
   description:
-    "Explore leading colleges and universities, compare courses and programmes, and get free, personalised admission guidance — all in one place.",
+    "College Universe helps you earn a recognised online degree from trusted universities — valid for government jobs and higher studies, with flexible classes, weekend exams, job assistance and 24×7 support.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   contact: {

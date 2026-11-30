@@ -1,43 +1,112 @@
 /** Marketing copy used on the home and about pages. Edit freely. */
 
+/** Core College Universe benefits — shown on the home and about pages. */
+export const benefits = [
+  {
+    icon: "degree",
+    title: "UGC-entitled online degrees",
+    text: "Earn your UG, PG or diploma online from established partner universities — without leaving your job or city.",
+  },
+  {
+    icon: "govt",
+    title: "Valid for government jobs",
+    text: "UGC treats recognised online degrees as equivalent to regular degrees — valid for government jobs, private jobs, competitive exams and higher studies.",
+  },
+  {
+    icon: "wes",
+    title: "WES evaluation support",
+    text: "Planning to study or work abroad? We guide you through getting your degree evaluated by World Education Services (WES).",
+  },
+  {
+    icon: "slots",
+    title: "Flexible class slots",
+    text: "Choose class timings that fit around your work, family and other commitments.",
+  },
+  {
+    icon: "weekend",
+    title: "Exams on weekends",
+    text: "Appear for exams on Saturdays and Sundays, so you never have to take leave from work.",
+  },
+  {
+    icon: "online",
+    title: "Assignments & tasks online",
+    text: "Submit assignments, projects and tasks online from home — no travel, no paperwork.",
+  },
+  {
+    icon: "job",
+    title: "Job assistance",
+    text: "Get help with your resume, interview preparation and job opportunities after your degree.",
+  },
+  {
+    icon: "support",
+    title: "24×7 support",
+    text: "Questions about admission, classes or exams? Our team is available round the clock by call, WhatsApp and email.",
+  },
+] as const;
+
+export type BenefitIcon = (typeof benefits)[number]["icon"];
+
+/** "How online study works" timeline on the home page. */
+export const studyFlow = [
+  { title: "Choose your programme", text: "Compare universities, courses and fees with a College Universe advisor and enrol online." },
+  { title: "Attend flexible classes", text: "Join classes in the time slots that suit you — mornings, evenings or weekends." },
+  { title: "Submit work online", text: "Complete assignments and tasks on the university's online platform from anywhere." },
+  { title: "Weekend exams & degree", text: "Take exams on Saturdays or Sundays and earn a degree recognised like a regular one." },
+];
+
 export const testimonials = [
   {
     name: "Ananya S.",
-    detail: "B.Tech CSE applicant",
+    detail: "Online MBA student, working professional",
     quote:
-      "I was confused between three engineering colleges. The advisor explained the courses and eligibility clearly and helped me shortlist the right one.",
+      "I wanted an MBA without leaving my job. College Universe compared the fees of different universities for me, and the weekend exams make it easy to manage.",
   },
   {
     name: "Rahul M.",
-    detail: "MBA applicant",
+    detail: "Online BCA student",
     quote:
-      "Comparing programmes in one place saved me a lot of time. I got a call back the same day and all my questions about the admission process were answered.",
+      "My question was whether an online degree is valid for government jobs. The advisor explained the UGC rules clearly and helped me pick the right university.",
   },
   {
     name: "Fatima K.",
-    detail: "Parent of a B.Pharm applicant",
+    detail: "Parent of an online B.Com student",
     quote:
-      "As a parent I wanted clear, honest information. The team guided us through documents and deadlines without any pressure.",
+      "The team guided us through documents and fee options without any pressure, and they answered our calls even late in the evening.",
   },
 ];
 
-export const whyChooseUs = [
-  { icon: "building", title: "Multiple college options", text: "Browse colleges and universities across cities and streams from a single portal." },
-  { icon: "compass", title: "Course guidance", text: "Understand programmes, eligibility and career paths before you decide." },
-  { icon: "send", title: "Simplified enquiries", text: "One short form connects you with an admission advisor — no lengthy paperwork." },
-  { icon: "headphones", title: "Student-focused assistance", text: "Personal support from shortlisting to document submission." },
-  { icon: "search", title: "Easy college discovery", text: "Search and filter by college, course, stream or location in seconds." },
-] as const;
-
 export const admissionSteps = [
-  { title: "Explore Colleges", text: "Browse institutions and compare programmes that match your goals." },
-  { title: "Select Your Course", text: "Shortlist the course and specialisation that suits your interests." },
-  { title: "Submit Your Enquiry", text: "Fill in a short enquiry form — it takes less than a minute." },
-  { title: "Get Admission Assistance", text: "An advisor guides you through eligibility, documents and next steps." },
+  { title: "Talk to an advisor", text: "Share your qualification and goals — we suggest suitable online programmes." },
+  { title: "Compare & choose", text: "Compare partner universities, fees and payment options side by side." },
+  { title: "Enrol online", text: "Submit your documents and complete the admission process online." },
+  { title: "Start learning", text: "Get your login, join classes and start your degree — with 24×7 support." },
 ];
 
-export const generalFaqs = [
-  { q: "How do I apply through this portal?", a: "Choose a college and course, then submit the admission enquiry form. An advisor will contact you to explain the next steps for applying to that institution." },
-  { q: "Can I enquire about more than one college?", a: "Yes. Submit a separate enquiry for each college, or mention all the colleges you are considering in the details box." },
-  { q: "How soon will someone contact me?", a: "Placeholder answer — update with your actual response time (for example, within one working day)." },
+export const homeFaqs = [
+  {
+    q: "Is an online degree valid for government jobs?",
+    a: "Yes. Under the UGC (Open and Distance Learning Programmes and Online Programmes) Regulations, 2020, online degrees from recognised, UGC-entitled universities are treated as equivalent to regular degrees. They are accepted for government jobs, private jobs, competitive exams and higher studies. Always check that your specific programme appears on the UGC-DEB entitled list — our advisors help you verify this before admission.",
+  },
+  {
+    q: "What is WES and how do you help with it?",
+    a: "World Education Services (WES) is an organisation that evaluates foreign degrees for study, work and immigration in the USA and Canada. Each application is evaluated individually by WES. We guide you through the process and the documents you need to request from your university.",
+  },
+  {
+    q: "When are the exams held?",
+    a: "Exams for the programmes we offer are scheduled on weekends (Saturday and Sunday), so working students can appear without taking leave. Exact dates are announced by the university.",
+  },
+  {
+    q: "How do classes and assignments work?",
+    a: "Classes are held online in flexible time slots, and all assignments and tasks are submitted on the university's online learning platform.",
+  },
+  {
+    q: "Do you help after admission?",
+    a: "Yes. Our team provides 24×7 support during your programme and job assistance — resume, interview preparation and job opportunities — after your degree.",
+  },
+  {
+    q: "Is there any charge for your counselling?",
+    a: "Placeholder answer — update this to reflect your service terms (for example, whether counselling is free of charge).",
+  },
 ];
+
+export const generalFaqs = homeFaqs.slice(0, 3);
