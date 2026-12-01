@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Clock, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { socialLinks } from "./social";
+export { socialLinks };
 import Logo from "./Logo";
 import { site } from "@/data/site";
 import { colleges } from "@/data/colleges";
@@ -15,13 +17,6 @@ const popularCourses = [
   { id: "ma-english", label: "Online M.A. English" },
 ]
 
-export const socialLinks = [
-  { href: site.social.facebook, label: "Facebook", Icon: Facebook },
-  { href: site.social.instagram, label: "Instagram", Icon: Instagram },
-  { href: site.social.linkedin, label: "LinkedIn", Icon: Linkedin },
-  { href: site.social.youtube, label: "YouTube", Icon: Youtube },
-  { href: site.social.x, label: "X (Twitter)", Icon: Twitter },
-];
 
 export default function Footer() {
   const year = new Date().getFullYear();

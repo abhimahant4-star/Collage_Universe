@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import Logo from "./Logo";
 import { site } from "@/data/site";
+import { socialLinks } from "./social";
 
 export type NavCollege = { href: string; name: string; city: string };
 
@@ -60,15 +61,32 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
     <header className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow ${scrolled ? "border-line shadow-sm" : "border-transparent"}`}>
       {/* Utility bar */}
       <div className="hidden bg-navy text-xs text-slate-200 md:block">
-        <div className="container-x flex h-9 items-center justify-between">
-          <p>Admissions open for online degrees — weekend exams · 24×7 support</p>
-          <div className="flex items-center gap-5">
-            <a href={site.contact.phoneHref} className="inline-flex items-center gap-1.5 hover:text-gold">
-              <Phone className="size-3.5" aria-hidden /> {site.contact.phone}
-            </a>
-            <a href={`mailto:${site.contact.email}`} className="hover:text-gold">
-              {site.contact.email}
-            </a>
+        <div className="container-x flex h-9 items-center justify-between gap-4">
+          <p className="hidden truncate lg:block">Admissions open for online degrees — weekend exams · 24×7 support</p>
+          <div className="flex flex-1 items-center justify-between gap-5 lg:flex-none lg:justify-end">
+            <div className="flex items-center gap-5">
+              <a href={site.contact.phoneHref} className="inline-flex items-center gap-1.5 hover:text-gold">
+                <Phone className="size-3.5" aria-hidden /> {site.contact.phone}
+              </a>
+              <a href={`mailto:${site.contact.email}`} className="hover:text-gold">
+                {site.contact.email}
+              </a>
+            </div>
+            <ul className="flex items-center gap-0.5 border-l border-white/15 pl-3" aria-label="Social media">
+              {socialLinks.map(({ href, label, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="grid size-7 place-items-center rounded-full text-slate-300 transition-colors hover:bg-gold hover:text-navy"
+                  >
+                    <Icon className="size-3.5" aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
@@ -175,6 +193,18 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
             <li className="mt-2 grid gap-2 sm:hidden">
               <a href={applyHref} onClick={() => setOpen(false)} className="btn-gold w-full">Apply Now</a>
               <a href={site.contact.phoneHref} className="btn-outline w-full"><Phone className="size-4" aria-hidden /> Call {site.contact.phone}</a>
+            </li>
+            <li className="mt-3 border-t border-line pt-4">
+              <p className="px-3 text-xs font-semibold uppercase tracking-wider text-muted">Follow us</p>
+              <ul className="mt-2 flex gap-2 px-3" aria-label="Social media">
+                {socialLinks.map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid size-11 place-items-center rounded-full bg-surface text-navy transition-colors hover:bg-navy hover:text-gold">
+                      <Icon className="size-5" aria-hidden />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </li>
           </ul>
         </div>

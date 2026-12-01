@@ -148,12 +148,12 @@ const careerSupport = [
 ];
 
 const supportFeatures = [
-  { Icon: Clock, title: "Help at any hour", text: "Questions about courses, fees or deadlines answered 24×7." },
-  { Icon: MessageCircle, title: "WhatsApp support", text: "Message us any time and get quick replies." },
-  { Icon: PhoneCall, title: "Call support", text: "Talk directly to an advisor for personal help." },
-  { Icon: Mail, title: "Email support", text: "Share documents and queries and track our response." },
-  { Icon: BellRing, title: "Admission updates", text: "Stay informed about your application status." },
-  { Icon: IndianRupee, title: "Fee & document help", text: "Guidance on payment options and paperwork." },
+  { img: "1610484826967-09c5720778c7", Icon: Clock, title: "Help at any hour", text: "Questions about courses, fees or deadlines answered 24×7." },
+  { img: "1522202176988-66273c2fd55f", Icon: MessageCircle, title: "WhatsApp support", text: "Message us any time and get quick replies." },
+  { img: "1573497019940-1c28c88b4f3e", Icon: PhoneCall, title: "Call support", text: "Talk directly to an advisor for personal help." },
+  { img: "1516321318423-f06f85e504b3", Icon: Mail, title: "Email support", text: "Share documents and queries and track our response." },
+  { img: "1434030216411-0b793f4b4173", Icon: BellRing, title: "Admission updates", text: "Stay informed about your application status." },
+  { img: "1501504905252-473c47e087f8", Icon: IndianRupee, title: "Fee & document help", text: "Guidance on payment options and paperwork." },
 ];
 
 const whyOnline = [
@@ -172,20 +172,18 @@ export default function HomePage() {
       {/* 1. Full-width image slider */}
       <HeroSlider
         slides={slides}
-        bottom={
-          <div className="border-t border-white/10 bg-navy/60 backdrop-blur-md">
-            <div className="container-x flex flex-col items-center gap-3 py-4 pb-16 sm:flex-row sm:justify-between sm:pb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">Our partner universities</p>
-              <ul className="flex flex-wrap justify-center gap-2.5">
-                {partners.map((u) => (
-                  <li key={u.slug}>
-                    <Link href={`/colleges/${u.slug}`} aria-label={u.name} className="block transition-transform hover:-translate-y-0.5">
-                      <CollegeLogo college={u} size="sm" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        trust={
+          <div className="mt-10 flex flex-col gap-3 border-t border-white/15 pt-6 lg:flex-row lg:items-center lg:gap-5">
+            <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">Our partner universities</p>
+            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:flex lg:flex-wrap">
+              {partners.map((u) => (
+                <li key={u.slug} className="[&_span]:w-full [&_span]:justify-center lg:[&_span]:w-auto">
+                  <Link href={`/colleges/${u.slug}`} aria-label={u.name} className="block transition-transform hover:-translate-y-0.5">
+                    <CollegeLogo college={u} size="sm" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         }
       />
@@ -278,7 +276,7 @@ export default function HomePage() {
             <p className="mt-5 text-lg text-slate-300">Share a few details and a {site.name} advisor will call you back — free, with honest advice and no pressure.</p>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {[
-                { img: "1573497019940-1c28c88b4f3e", t: "Talk to an expert advisor" },
+                { img: "1573497019940-1c28c88b4f3e", t: "Talk to our counsellor" },
                 { img: "1501504905252-473c47e087f8", t: "Compare fees & universities" },
                 { img: "1600880292203-757bb62b4baf", t: "Check government-job validity" },
                 { img: "1584697964358-3e14ca57658b", t: "Plan WES & study abroad" },
@@ -529,12 +527,20 @@ export default function HomePage() {
               <a href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="btn-ghost-light px-6"><MessageCircle className="size-4" aria-hidden /> WhatsApp Us</a>
             </div>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {supportFeatures.map((f, i) => (
-              <li key={f.title} data-reveal style={delay(i % 2, 100)} className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md transition-colors hover:bg-white/20">
-                <f.Icon className="size-6 text-gold" aria-hidden />
-                <h3 className="mt-3 font-semibold text-white">{f.title}</h3>
-                <p className="mt-1 text-sm text-slate-300">{f.text}</p>
+              <li key={f.title} data-reveal style={delay(i % 3, 90)} className="group relative overflow-hidden rounded-xl border border-white/15 bg-white/10 backdrop-blur-md transition-colors hover:bg-white/20">
+                <div className="relative h-20 overflow-hidden">
+                  <Image src={imageUrl(f.img)} alt="" fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-linear-to-t from-navy/80 via-navy/20 to-transparent" aria-hidden />
+                </div>
+                <span className="absolute left-4 top-[62px] grid size-9 place-items-center rounded-lg bg-gold text-navy shadow-lg ring-[3px] ring-navy/60">
+                  <f.Icon className="size-4" aria-hidden />
+                </span>
+                <div className="p-4 pt-7">
+                  <h3 className="text-sm font-semibold text-white">{f.title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-300">{f.text}</p>
+                </div>
               </li>
             ))}
           </ul>

@@ -21,7 +21,7 @@ const INTERVAL = 6000;
  * Pauses on hover/focus and with the pause button; never auto-rotates for
  * reduced-motion users (WCAG 2.2.2).
  */
-export default function HeroSlider({ slides, bottom }: { slides: Slide[]; bottom?: React.ReactNode }) {
+export default function HeroSlider({ slides, trust }: { slides: Slide[]; trust?: React.ReactNode }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -66,7 +66,7 @@ export default function HeroSlider({ slides, bottom }: { slides: Slide[]; bottom
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy/95 via-navy/75 to-navy/20" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-navy/90 to-transparent" aria-hidden />
 
-      <div className="container-x flex min-h-[600px] flex-col justify-center pb-40 pt-16 sm:min-h-[640px] lg:min-h-[680px] lg:pb-44">
+      <div className="container-x flex min-h-[600px] flex-col justify-center pb-28 pt-14 sm:min-h-[640px] lg:min-h-[700px] lg:pb-32">
         <div className="grid max-w-3xl">
           {slides.map((s, i) => {
             const active = i === index;
@@ -138,9 +138,9 @@ export default function HeroSlider({ slides, bottom }: { slides: Slide[]; bottom
             {paused ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
           </button>
         </div>
-      </div>
 
-      {bottom && <div className="absolute inset-x-0 bottom-0">{bottom}</div>}
+        {trust}
+      </div>
     </section>
   );
 }
