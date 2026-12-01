@@ -446,8 +446,15 @@ function build(input: CollegeInput, sample: boolean): College {
   };
 }
 
+/** Display order of partner universities everywhere on the site. */
+export const PARTNER_ORDER = ["cu-online", "dbu-online", "lpu-online", "guru-kashi-university"];
+const partnerRank = (slug: string) => {
+  const i = PARTNER_ORDER.indexOf(slug);
+  return i === -1 ? PARTNER_ORDER.length : i;
+};
+
 export const colleges: College[] = [
-  ...universityData.map((c) => build(c, false)),
+  ...[...universityData].sort((a, b) => partnerRank(a.slug) - partnerRank(b.slug)).map((c) => build(c, false)),
   ...sampleData.map((c) => build(c, true)),
 ];
 

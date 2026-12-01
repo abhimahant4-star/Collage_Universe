@@ -179,7 +179,7 @@ export default function HomePage() {
               {partners.map((u) => (
                 <li key={u.slug} className="[&_span]:w-full [&_span]:justify-center lg:[&_span]:w-auto">
                   <Link href={`/colleges/${u.slug}`} aria-label={u.name} className="block transition-transform hover:-translate-y-0.5">
-                    <CollegeLogo college={u} size="sm" />
+                    <CollegeLogo college={u} size="md" />
                   </Link>
                 </li>
               ))}
@@ -274,20 +274,39 @@ export default function HomePage() {
             <p className="eyebrow text-gold"><span className="h-px w-6 bg-gold" aria-hidden /> Free career counselling</p>
             <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Not sure which online degree is right for you?</h2>
             <p className="mt-5 text-lg text-slate-300">Share a few details and a {site.name} advisor will call you back — free, with honest advice and no pressure.</p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            <ul className="mt-8 grid gap-3">
               {[
-                { img: "1573497019940-1c28c88b4f3e", t: "Talk to our counsellor" },
-                { img: "1501504905252-473c47e087f8", t: "Compare fees & universities" },
-                { img: "1600880292203-757bb62b4baf", t: "Check government-job validity" },
-                { img: "1584697964358-3e14ca57658b", t: "Plan WES & study abroad" },
+                { img: "1573497019940-1c28c88b4f3e", Icon: Headphones, t: "Talk to our counsellor", d: "One-to-one guidance on the right programme and university for you." },
+                { img: "1501504905252-473c47e087f8", Icon: IndianRupee, t: "Compare fees & universities", d: "Side-by-side fees, payment options and early bird discounts." },
+                { img: "1600880292203-757bb62b4baf", Icon: Landmark, t: "Check government-job validity", d: "We help you confirm UGC entitlement before you enrol." },
               ].map((x, i) => (
-                <li key={x.t} data-reveal style={delay(i, 90)} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-2.5 pr-4 backdrop-blur">
-                  <span className="relative size-14 shrink-0 overflow-hidden rounded-xl">
-                    <Image src={imageUrl(x.img)} alt="" fill sizes="56px" className="object-cover" />
+                <li key={x.t} data-reveal style={delay(i, 90)} className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-3 pr-4 backdrop-blur transition-colors hover:border-gold/60 hover:bg-white/10">
+                  <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl shadow-sm ring-1 ring-white/20">
+                    <Image src={imageUrl(x.img)} alt="" fill sizes="80px" className="object-cover" />
+                    <span className="absolute bottom-1 right-1 grid size-6 place-items-center rounded-md bg-gold text-navy shadow">
+                      <x.Icon className="size-3.5" aria-hidden />
+                    </span>
                   </span>
-                  <span className="text-sm font-semibold text-white">{x.t}</span>
+                  <span>
+                    <span className="block text-base font-bold text-white">{x.t}</span>
+                    <span className="mt-0.5 block text-xs text-slate-300">{x.d}</span>
+                  </span>
                 </li>
               ))}
+              {/* Highlighted WES tile */}
+              <li data-reveal style={delay(3, 90)} className="relative flex items-center gap-4 overflow-hidden rounded-2xl border-2 border-gold bg-gold/15 p-3 pr-4 shadow-[0_0_0_4px_rgb(244_185_66/0.12)] backdrop-blur">
+                <span className="grid h-16 w-20 shrink-0 place-items-center rounded-xl bg-white p-2 shadow-sm">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- official WES logo (authorised use) */}
+                  <img src="/logos/wes.svg" alt="World Education Services (WES) logo" className="h-full w-auto" />
+                </span>
+                <span>
+                  <span className="flex flex-wrap items-center gap-2 text-base font-bold text-white">
+                    Plan WES evaluation & study abroad
+                    <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-navy">Popular</span>
+                  </span>
+                  <span className="mt-0.5 block text-xs text-slate-200">Guidance to get your degree evaluated by World Education Services for the USA & Canada.</span>
+                </span>
+              </li>
             </ul>
             <p className="mt-8 flex items-center gap-2 text-sm text-slate-300">
               <Phone className="size-4 text-gold" aria-hidden /> Prefer to talk now? Call <a href={site.contact.phoneHref} className="font-semibold text-white hover:text-gold">{site.contact.phone}</a>
@@ -380,6 +399,7 @@ export default function HomePage() {
                 alt: "Student studying in a library",
                 Icon: Globe,
                 iconCls: "bg-royal text-white",
+                logo: "/logos/wes.svg",
                 title: "WES evaluation support for going abroad",
                 text: "World Education Services (WES) evaluates Indian degrees for study, work and immigration in the USA and Canada. We guide you through the process.",
                 points: ["Choosing a suitable programme", "Requesting official transcripts", "Preparing your WES application", "Next steps after evaluation"],
@@ -391,7 +411,14 @@ export default function HomePage() {
                 <div className="relative aspect-[16/7]">
                   <Image src={imageUrl(c.img)} alt={c.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                   <div className="absolute inset-0 bg-linear-to-t from-navy to-navy/10" aria-hidden />
-                  <span className={`absolute bottom-5 left-8 grid size-14 place-items-center rounded-2xl sm:left-10 ${c.iconCls}`}><c.Icon className="size-7" aria-hidden /></span>
+                  {"logo" in c && c.logo ? (
+                    <span className="absolute bottom-5 left-8 grid h-16 w-24 place-items-center rounded-2xl bg-white p-2.5 shadow-lg sm:left-10">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- official WES logo (authorised use) */}
+                      <img src={c.logo} alt="World Education Services (WES) logo" className="h-full w-auto" />
+                    </span>
+                  ) : (
+                    <span className={`absolute bottom-5 left-8 grid size-14 place-items-center rounded-2xl sm:left-10 ${c.iconCls}`}><c.Icon className="size-7" aria-hidden /></span>
+                  )}
                 </div>
                 <div className="p-8 pt-2 sm:p-10 sm:pt-2">
                   <h3 className="mt-6 font-display text-2xl font-bold text-white sm:text-3xl">{c.title}</h3>
