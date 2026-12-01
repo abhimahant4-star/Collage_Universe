@@ -26,6 +26,12 @@
   --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.05), 0 16px 40px rgb(15 23 42 / 0.12);
 }
 
+/* Fonts are bundled locally via @fontsource (no Google Fonts download needed). */
+:root {
+  --font-inter: "Inter Variable";
+  --font-playfair: "Playfair Display Variable";
+}
+
 @layer base {
   html {
     overflow-x: clip;
@@ -98,6 +104,26 @@
   animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Brand-tinted section backgrounds (same base colour so sections join seamlessly) */
+@utility bg-tint {
+  background:
+    radial-gradient(60% 55% at 0% 0%, rgb(37 99 235 / 0.16), transparent 70%),
+    radial-gradient(50% 50% at 100% 100%, rgb(244 185 66 / 0.22), transparent 70%),
+    #eef3ff;
+}
+@utility bg-tint-warm {
+  background:
+    radial-gradient(55% 55% at 100% 0%, rgb(244 185 66 / 0.24), transparent 70%),
+    radial-gradient(55% 50% at 0% 100%, rgb(37 99 235 / 0.15), transparent 70%),
+    #eef3ff;
+}
+
+/* Slowly drifting colour glows (see components/Aurora.tsx) */
+@keyframes drift-a { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(12%, 10%) scale(1.15); } }
+@keyframes drift-b { 0%, 100% { transform: translate(0, 0) scale(1.1); } 50% { transform: translate(-14%, -8%) scale(0.95); } }
+.animate-drift-a { animation: drift-a 18s ease-in-out infinite; }
+.animate-drift-b { animation: drift-b 22s ease-in-out infinite; }
+
 /* Scroll reveal (see components/ScrollReveal.tsx) */
 .reveal-ready [data-reveal] {
   opacity: 0;
@@ -116,6 +142,10 @@
 @keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 .animate-float { animation: float-y 5s ease-in-out infinite; }
 
+/* Slow zoom on hero photos */
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12); } }
+.animate-kenburns { animation: kenburns 9s ease-out both; }
+
 /* Infinite ribbon (duplicate the content once; pauses on hover) */
 @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 .animate-marquee { animation: marquee 38s linear infinite; }
@@ -132,7 +162,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-float { animation: none !important; }
+  .animate-marquee, .animate-float, .animate-kenburns, .animate-drift-a, .animate-drift-b { animation: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

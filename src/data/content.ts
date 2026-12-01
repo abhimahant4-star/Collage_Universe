@@ -4,41 +4,49 @@
 export const benefits = [
   {
     icon: "degree",
+    image: "1571260899304-425eee4c7efc",
     title: "UGC-entitled online degrees",
     text: "Earn your UG, PG or diploma online from established partner universities — without leaving your job or city.",
   },
   {
     icon: "govt",
+    image: "1600880292203-757bb62b4baf",
     title: "Valid for government jobs",
     text: "UGC treats recognised online degrees as equivalent to regular degrees — valid for government jobs, private jobs, competitive exams and higher studies.",
   },
   {
     icon: "wes",
+    image: "1584697964358-3e14ca57658b",
     title: "WES evaluation support",
     text: "Planning to study or work abroad? We guide you through getting your degree evaluated by World Education Services (WES).",
   },
   {
     icon: "slots",
+    image: "1588196749597-9ff075ee6b5b",
     title: "Flexible class slots",
     text: "Choose class timings that fit around your work, family and other commitments.",
   },
   {
     icon: "weekend",
+    image: "1434030216411-0b793f4b4173",
     title: "Exams on weekends",
     text: "Appear for exams on Saturdays and Sundays, so you never have to take leave from work.",
   },
   {
     icon: "online",
+    image: "1516321318423-f06f85e504b3",
     title: "Assignments & tasks online",
     text: "Submit assignments, projects and tasks online from home — no travel, no paperwork.",
   },
   {
     icon: "job",
+    image: "1531482615713-2afd69097998",
     title: "Job assistance",
     text: "Get help with your resume, interview preparation and job opportunities after your degree.",
   },
   {
     icon: "support",
+    image: "1573497019940-1c28c88b4f3e",
     title: "24×7 support",
     text: "Questions about admission, classes or exams? Our team is available round the clock by call, WhatsApp and email.",
   },

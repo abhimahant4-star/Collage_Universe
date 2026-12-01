@@ -24,6 +24,7 @@ const standardCharges = [
 export const universityData: CollegeInput[] = [
   {
     slug: "lpu-online",
+    logo: "/logos/universities/lpu-online.svg",
     name: "LPU Online – Lovely Professional University",
     shortName: "LPU Online",
     monogram: "LPU",
@@ -62,6 +63,7 @@ export const universityData: CollegeInput[] = [
   },
   {
     slug: "guru-kashi-university",
+    logo: "/logos/universities/guru-kashi-university.webp",
     name: "Guru Kashi University",
     shortName: "Guru Kashi University",
     monogram: "GKU",
@@ -85,6 +87,7 @@ export const universityData: CollegeInput[] = [
   },
   {
     slug: "cu-online",
+    logo: "/logos/universities/cu-online.webp",
     name: "CU Online – Chandigarh University",
     shortName: "CU Online",
     monogram: "CU",
@@ -138,6 +141,7 @@ export const universityData: CollegeInput[] = [
   },
   {
     slug: "dbu-online",
+    logo: "/logos/universities/dbu.png",
     name: "DBU Online – Desh Bhagat University",
     shortName: "DBU Online",
     monogram: "DBU",

@@ -31,13 +31,26 @@ export function SectionHeading({
 }
 
 /** Monogram used until a real college logo is supplied via `college.logo`. */
-export function CollegeLogo({ college, size = "md" }: { college: Pick<College, "name" | "logo" | "brandColor" | "monogram">; size?: "md" | "lg" }) {
+export function CollegeLogo({
+  college,
+  size = "md",
+  monogramOnly = false,
+}: {
+  college: Pick<College, "name" | "logo" | "brandColor" | "monogram">;
+  size?: "sm" | "md" | "lg" | "xl";
+  /** Force the square monogram even when a wide logo file exists. */
+  monogramOnly?: boolean;
+}) {
   const long = (college.monogram?.length ?? 2) > 2;
-  const dim = size === "lg" ? `size-20 ${long ? "text-xl" : "text-2xl"}` : `size-12 ${long ? "text-sm" : "text-base"}`;
-  if (college.logo) {
+  const dim = size === "md" || size === "sm" ? `size-12 ${long ? "text-sm" : "text-base"}` : `size-20 ${long ? "text-xl" : "text-2xl"}`;
+  if (college.logo && !monogramOnly) {
+    // Official logos are wide wordmarks: show them on a white plate.
+    const plate = size === "xl" ? "h-20 w-full justify-center px-4" : size === "lg" ? "h-16 max-w-full px-4" : size === "sm" ? "h-10 px-2.5" : "h-12 px-3";
+    const max = size === "xl" ? "max-w-full" : size === "lg" ? "max-w-full" : size === "sm" ? "max-w-[110px]" : "max-w-[170px]";
     return (
-      <span className={`relative block ${dim} overflow-hidden rounded-xl bg-white ring-1 ring-line`}>
-        <Image src={college.logo} alt={`${college.name} logo`} fill className="object-contain p-1.5" sizes="80px" />
+      <span className={`inline-flex ${plate} shrink-0 items-center rounded-xl bg-white shadow-sm ring-1 ring-line`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- SVG/WebP logos served as-is */}
+        <img src={college.logo} alt={`${college.name} logo`} className={`h-[68%] w-auto ${max} object-contain`} loading="lazy" decoding="async" />
       </span>
     );
   }
