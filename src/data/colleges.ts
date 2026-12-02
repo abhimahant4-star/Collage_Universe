@@ -50,6 +50,8 @@ export type CollegeInput = {
   image: string;
   /** Optional logo path under /public. Falls back to a monogram. */
   logo?: string;
+  /** Campus photo gallery (first photo is also used as the page header). */
+  campus?: CampusPhoto[];
   /** Monogram letters (defaults to initials of the name) */
   monogram?: string;
   /** Monogram colour when no logo is provided */
@@ -79,7 +81,11 @@ export type AdmissionInfo = {
 
 export type Faq = { q: string; a: string };
 
-export type College = Omit<CollegeInput, "courses" | "admission" | "image" | "highlights" | "facilities"> & {
+/** A campus photo; `credit` is required for Creative Commons images. */
+export type CampusPhoto = { src: string; alt: string; credit?: string; creditUrl?: string };
+
+export type College = Omit<CollegeInput, "courses" | "admission" | "image" | "highlights" | "facilities" | "campus"> & {
+  campus: CampusPhoto[];
   location: string;
   image: string;
   courses: Course[];
@@ -95,6 +101,31 @@ export type College = Omit<CollegeInput, "courses" | "admission" | "image" | "hi
   /** Lowest semester fee across programmes (INR) */
   minSemesterFee?: number;
 };
+
+/** Stock campus photos for fictional sample colleges (Unsplash licence). */
+const STOCK_CAMPUS = [
+  ["1562774053-701939374585", "Academic building"],
+  ["1541339907198-e08756dedf3f", "Main campus building"],
+  ["1607237138185-eedd9c632b0b", "Campus block"],
+  ["1498243691581-b145c3f54a5a", "Campus grounds"],
+  ["1564981797816-1043664bf78d", "College building"],
+  ["1592280771190-3e2e4d571952", "Campus walkway"],
+  ["1606761568499-6d2451b23c66", "Campus quadrangle"],
+  ["1519452635265-7b1fbfd1e4e0", "Campus building"],
+  ["1546410531-bb4caa6b424d", "Students on campus"],
+  ["1427504494785-3a9ca7044f45", "Lecture hall"],
+  ["1521587760476-6c12a4b040da", "Library"],
+  ["1524178232363-1fb2b075b655", "Classroom"],
+] as const;
+
+function sampleCampus(c: { image: string; name: string; slug: string }): CampusPhoto[] {
+  const seed = [...c.slug].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+  const picks = [0, 3, 7].map((o) => STOCK_CAMPUS[(seed + o) % STOCK_CAMPUS.length]);
+  return [
+    { src: unsplash(c.image), alt: `${c.name} campus` },
+    ...picks.filter(([id]) => id !== c.image).slice(0, 3).map(([id, label]) => ({ src: unsplash(id), alt: `${label} — ${c.name}` })),
+  ];
+}
 
 const unsplash = (id: string) =>
   id.startsWith("/") || id.startsWith("http")
@@ -431,7 +462,8 @@ function build(input: CollegeInput, sample: boolean): College {
 
   return {
     ...input,
-    image: unsplash(input.image),
+    image: unsplash(input.campus?.[0]?.src ?? input.image),
+    campus: input.campus?.length ? input.campus : sampleCampus(input),
     location: `${input.city}, ${input.state}`,
     courses,
     categories: Array.from(new Set(courses.map((c) => c.category))),

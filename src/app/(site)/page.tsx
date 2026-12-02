@@ -38,7 +38,7 @@ import ProgramExplorer, { type ProgramCard } from "@/components/home/ProgramExpl
 import { CollegeLogo, FaqList, SectionHeading } from "@/components/ui";
 import { benefitIcons } from "@/components/icons";
 import { colleges, imageUrl } from "@/data/colleges";
-import type { CategoryId } from "@/data/categories";
+import { cardImage, courseImage } from "@/data/images";
 import { admissionSteps, benefits, homeFaqs, studyFlow, testimonials } from "@/data/content";
 import { site } from "@/data/site";
 import { inr } from "@/lib/format";
@@ -46,36 +46,6 @@ import { inr } from "@/lib/format";
 const partners = colleges.filter((c) => !c.sample);
 
 /* ── Programme cards: every course offered by a partner university ───────── */
-const CATEGORY_IMAGE: Record<CategoryId, string> = {
-  management: "1556761175-b413da4baf72",
-  "computer-applications": "1516321318423-f06f85e504b3",
-  commerce: "1434030216411-0b793f4b4173",
-  arts: "1521587760476-6c12a4b040da",
-  science: "1501504905252-473c47e087f8",
-  education: "1571260899304-425eee4c7efc",
-  engineering: "1581091226825-a6a2a5aee158",
-  medical: "1576091160550-2173dba999ef",
-};
-const COURSE_IMAGE: Record<string, string> = {
-  "ma-jmc": "1499951360447-b19be8fe80f5",
-  "ba-jmc": "1499951360447-b19be8fe80f5",
-  "ma-english": "1488190211105-8b0e65b80b4e",
-  "ma-history": "1521587760476-6c12a4b040da",
-  "ma-economics": "1427504494785-3a9ca7044f45",
-  "ma-polsci": "1564981797816-1043664bf78d",
-  "ma-sociology": "1543269865-cbf427effbad",
-  "ma-hindi": "1513258496099-48168024aec0",
-  mlib: "1568792923760-d70635a89fdc",
-  ba: "1571260899304-425eee4c7efc",
-  "msc-maths": "1509062522246-3755977927d7",
-  "mba-capm-pwc": "1552664730-d307ca884978",
-  "bba-microsoft": "1531482615713-2afd69097998",
-  "bca-microsoft": "1600880292203-757bb62b4baf",
-  "mca-microsoft": "1517486808906-6ca8b3f04846",
-  dba: "1573497019940-1c28c88b4f3e",
-  dca: "1588196749597-9ff075ee6b5b",
-  decce: "1580582932707-520aed937b7b",
-};
 const ORDER = ["mba", "mca", "msc-data-science", "mcom", "ma-english", "ma-jmc", "bba", "bca", "bcom", "ba", "ba-jmc", "dba", "dca"];
 
 const programs: ProgramCard[] = Array.from(new Set(partners.flatMap((u) => u.courses.map((c) => c.id))))
@@ -92,7 +62,7 @@ const programs: ProgramCard[] = Array.from(new Set(partners.flatMap((u) => u.cou
       name: c.name,
       level: c.level,
       duration: c.duration,
-      image: imageUrl(COURSE_IMAGE[id] ?? CATEGORY_IMAGE[c.category]),
+      image: courseImage(id, c.category),
       fromFee: sem.length ? inr(Math.min(...sem)) : undefined,
       ebdPct: ebd.length ? Math.max(...ebd) : undefined,
       universities: offers.map((o) => ({ slug: o.u.slug, name: o.u.shortName, logo: o.u.logo })),
@@ -636,15 +606,21 @@ export default function HomePage() {
           <p className="mt-3 text-center text-xs text-muted">Sample testimonials — to be replaced with genuine student feedback.</p>
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {testimonials.map((t, i) => (
-              <li key={t.name} data-reveal style={delay(i, 120)} className="card relative flex flex-col p-7">
-                <Quote className="absolute right-6 top-6 size-12 text-gold/25" aria-hidden />
-                <blockquote className="flex-1 pr-12 text-ink">“{t.quote}”</blockquote>
+              <li key={t.name} data-reveal style={delay(i, 120)} className="card card-hover group relative flex flex-col overflow-hidden">
+                <div className="relative h-36 overflow-hidden">
+                  <Image src={cardImage((["story1", "story2", "story3"] as const)[i % 3])} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-linear-to-t from-navy/70 to-transparent" aria-hidden />
+                  <Quote className="absolute bottom-3 right-5 size-10 text-gold" aria-hidden />
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                <blockquote className="flex-1 text-ink">“{t.quote}”</blockquote>
                 <div className="mt-6 flex items-center gap-3 border-t border-line pt-5">
                   <span className="grid size-11 place-items-center rounded-full bg-navy font-semibold text-gold" aria-hidden>{t.name[0]}</span>
                   <div>
                     <p className="font-semibold text-navy">{t.name}</p>
                     <p className="text-sm text-muted">{t.detail}</p>
                   </div>
+                </div>
                 </div>
               </li>
             ))}

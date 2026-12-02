@@ -5,7 +5,12 @@ import { ArrowRight, BadgeCheck, BookOpen, Building2, CheckCircle2, Clock, FileT
 import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import CollegeCard from "@/components/CollegeCard";
 import FeeStructure from "@/components/FeeStructure";
+import CampusGallery from "@/components/CampusGallery";
+import HeroBackdrop from "@/components/HeroBackdrop";
+import ParticlesBg from "@/components/ParticlesBg";
+import Aurora from "@/components/Aurora";
 import { inr } from "@/lib/format";
+import { cardImage, courseImage } from "@/data/images";
 import { Breadcrumbs, CollegeLogo, FaqList, SectionHeading } from "@/components/ui";
 import { categoryIcons, facilityInfo } from "@/components/icons";
 import { colleges, getCollege, relatedColleges } from "@/data/colleges";
@@ -44,20 +49,22 @@ export default async function CollegePage({ params }: { params: Params }) {
   const levels = LEVELS.filter((l) => college.courses.some((c) => c.level === l));
 
   const programmesCard = {
+    img: cardImage("programmes"),
     Icon: BookOpen,
     title: "Academic Programmes",
     text: `${college.courses.length} programmes across ${college.categories.length} ${college.categories.length === 1 ? "stream" : "streams"}: ${college.categories.map((c) => categoryById(c).short).join(", ")}.`,
   };
   const highlightCards = college.sample
     ? [
-        { Icon: Building2, title: "Campus Facilities", text: `${college.facilities.length} facilities including ${college.facilities.slice(0, 3).map((f) => facilityInfo[f].label.toLowerCase()).join(", ")}.` },
+        { img: college.campus[0]?.src ?? cardImage("facilities"), Icon: Building2, title: "Campus Facilities", text: `${college.facilities.length} facilities including ${college.facilities.slice(0, 3).map((f) => facilityInfo[f].label.toLowerCase()).join(", ")}.` },
         programmesCard,
-        { Icon: Sparkles, title: "Infrastructure", text: college.highlights[1] ?? college.highlights[0] },
-        { Icon: LifeBuoy, title: "Student Support", text: college.highlights[3] ?? "Academic mentoring and admission support for every student." },
+        { img: college.campus[1]?.src ?? cardImage("infrastructure"), Icon: Sparkles, title: "Infrastructure", text: college.highlights[1] ?? college.highlights[0] },
+        { img: cardImage("support"), Icon: LifeBuoy, title: "Student Support", text: college.highlights[3] ?? "Academic mentoring and admission support for every student." },
       ]
     : [
         programmesCard,
         {
+          img: cardImage("fees"),
           Icon: IndianRupee,
           title: "Flexible Fee Payment",
           text: college.hasFees
@@ -65,19 +72,21 @@ export default async function CollegePage({ params }: { params: Params }) {
             : "Submit an enquiry to receive the latest programme-wise fee structure.",
         },
         college.recognition
-          ? { Icon: BadgeCheck, title: "Recognition", text: `${college.recognition} — as stated by the university.` }
-          : { Icon: MonitorPlay, title: "Learning Mode", text: college.mode === "Online" ? "Programmes offered in online mode, so you can study from anywhere." : "Contact us for details of the learning mode." },
-        { Icon: LifeBuoy, title: "Admission Support", text: "Free guidance from our advisors on eligibility, documents and the application process." },
+          ? { img: cardImage("recognition"), Icon: BadgeCheck, title: "Recognition", text: `${college.recognition} — as stated by the university.` }
+          : { img: cardImage("online"), Icon: MonitorPlay, title: "Learning Mode", text: college.mode === "Online" ? "Programmes offered in online mode, so you can study from anywhere." : "Contact us for details of the learning mode." },
+        { img: cardImage("support"), Icon: LifeBuoy, title: "Admission Support", text: "Free guidance from our advisors on eligibility, documents and the application process." },
       ];
 
   return (
     <>
       {/* A. Hero */}
       <section className="relative isolate overflow-hidden bg-navy">
-        <Image src={college.image} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-35" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/90 to-navy/55" aria-hidden />
-        <div className="container-x grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-20">
-          <div className="animate-rise">
+        <HeroBackdrop images={college.campus.map((p) => p.src)} label={`${college.shortName} campus photos`} />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy/85 via-navy/45 to-transparent" aria-hidden />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-navy/60 to-transparent" aria-hidden />
+        <ParticlesBg variant="dark" />
+        <div className="container-x flex min-h-[560px] items-center pb-24 pt-14 sm:min-h-[600px] lg:pb-28">
+          <div className="animate-rise max-w-3xl">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Colleges", href: "/colleges" }, { label: college.shortName }]} />
             <div className="mt-6 flex items-center gap-4">
               <CollegeLogo college={college} size="lg" />
@@ -91,11 +100,11 @@ export default async function CollegePage({ params }: { params: Params }) {
                 )}
               </div>
             </div>
-            <h1 className="mt-5 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">{college.name}</h1>
+            <h1 className="mt-5 font-display text-4xl font-bold leading-tight text-white [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-5xl lg:text-6xl">{college.name}</h1>
             <p className="mt-3 flex items-center gap-2 text-slate-200">
               <MapPin className="size-5 text-gold" aria-hidden /> {college.location}
             </p>
-            <p className="mt-5 max-w-xl text-lg text-slate-300">{college.intro}</p>
+            <p className="mt-5 max-w-2xl text-lg text-white/90 [text-shadow:0_1px_10px_rgb(0_0_0/0.4)]">{college.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#enquiry" className="btn-gold px-6 text-base">Enquire Now <ArrowRight className="size-5" aria-hidden /></a>
               <a href={college.hasFees ? "#fees" : "#courses"} className="btn-ghost-light px-6 text-base">{college.hasFees ? "View Fees" : "View Courses"}</a>
@@ -106,21 +115,13 @@ export default async function CollegePage({ params }: { params: Params }) {
               ))}
             </ul>
           </div>
-          <div className="animate-rise [animation-delay:120ms]">
-            <AdmissionEnquiryForm
-              compact
-              defaultCollege={college.slug}
-              title={`Enquire about ${college.shortName}`}
-              subtitle="Get course details, eligibility and admission guidance."
-            />
-          </div>
         </div>
       </section>
 
       {/* In-page navigation */}
       <nav aria-label="On this page" className="sticky top-[4.5rem] z-30 border-b border-line bg-white/95 backdrop-blur md:top-[6.75rem]">
         <ul className="container-x flex gap-1 overflow-x-auto py-2 text-sm font-medium [scrollbar-width:none]">
-          {[["about", "About"], ["courses", "Courses"], ["fees", "Fees"], ["admission", "Admission"], ["highlights", "Highlights"], ["faq", "FAQ"]].map(([id, label]) => (
+          {[["about", "About"], ["campus", "Campus"], ["courses", "Courses"], ["fees", "Fees"], ["apply", "Apply"], ["admission", "Admission"], ["highlights", "Highlights"], ["faq", "FAQ"]].map(([id, label]) => (
             <li key={id}>
               <a href={`#${id}`} className="block whitespace-nowrap rounded-md px-3 py-2 text-muted hover:bg-surface hover:text-royal">{label}</a>
             </li>
@@ -129,9 +130,11 @@ export default async function CollegePage({ params }: { params: Params }) {
       </nav>
 
       {/* B. About */}
-      <section id="about" className="section scroll-mt-40">
+      <section id="about" className="section scroll-mt-40 relative isolate overflow-hidden bg-tint">
+        <Aurora />
+        <ParticlesBg />
         <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-          <div>
+          <div data-reveal="left">
             <SectionHeading align="left" eyebrow="About the institution" title={`About ${college.shortName}`} />
             {college.sample && (
               <p className="mt-5 flex gap-2 rounded-lg border border-gold/40 bg-gold-50 px-4 py-3 text-sm text-ink">
@@ -166,8 +169,13 @@ export default async function CollegePage({ params }: { params: Params }) {
               ))}
             </dl>
           </div>
-          <aside className="grid content-start gap-6">
-            <div className="card p-6">
+          <aside data-reveal="right" className="grid content-start gap-6">
+            <div className="card group overflow-hidden">
+              <div className="relative h-32 overflow-hidden">
+                  <Image src={college.campus[2]?.src ?? college.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-linear-to-t from-navy/70 via-navy/10 to-transparent" aria-hidden />
+                </div>
+              <div className="p-6">
               <h3 className="text-lg font-semibold text-navy">Key highlights</h3>
               <ul className="mt-4 grid gap-3">
                 {college.highlights.map((h) => (
@@ -176,9 +184,15 @@ export default async function CollegePage({ params }: { params: Params }) {
                   </li>
                 ))}
               </ul>
+              </div>
             </div>
             {college.facilities.length > 0 && (
-            <div className="card p-6">
+            <div className="card group overflow-hidden">
+              <div className="relative h-32 overflow-hidden">
+                  <Image src={college.campus[3]?.src ?? cardImage("facilities")} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-linear-to-t from-navy/70 via-navy/10 to-transparent" aria-hidden />
+                </div>
+              <div className="p-6">
               <h3 className="text-lg font-semibold text-navy">Facilities</h3>
               <ul className="mt-4 grid grid-cols-2 gap-3">
                 {college.facilities.map((f) => {
@@ -190,16 +204,35 @@ export default async function CollegePage({ params }: { params: Params }) {
                   );
                 })}
               </ul>
+              </div>
             </div>
             )}
           </aside>
         </div>
       </section>
 
-      {/* C. Courses */}
-      <section id="courses" className="section scroll-mt-40 bg-white">
+      {/* Campus photos */}
+      <section id="campus" className="section scroll-mt-40 relative isolate overflow-hidden bg-tint-warm">
+        <Aurora flip />
+        <ParticlesBg />
         <div className="container-x">
+          <div data-reveal>
+            <SectionHeading eyebrow="Campus" title={`Life at ${college.shortName}`} text={college.sample ? "Representative campus photos — this is a sample profile." : `A look around the ${college.name} campus.`} />
+          </div>
+          <div className="mt-10">
+            <CampusGallery photos={college.campus} name={college.shortName} />
+          </div>
+        </div>
+      </section>
+
+      {/* C. Courses */}
+      <section id="courses" className="section scroll-mt-40 relative isolate overflow-hidden bg-tint">
+        <Aurora />
+        <ParticlesBg />
+        <div className="container-x">
+          <div data-reveal>
           <SectionHeading eyebrow="Courses & programmes" title={`Programmes at ${college.shortName}`} text={`${college.courses.length} programmes available. Contact us for the latest seat availability and fees.`} />
+          </div>
           {levels.map((level) => (
             <div key={level} className="mt-12">
               <h3 className="flex items-center gap-2 text-xl font-semibold text-navy">
@@ -209,7 +242,14 @@ export default async function CollegePage({ params }: { params: Params }) {
                 {college.courses.filter((c) => c.level === level).map((c) => {
                   const Icon = categoryIcons[c.category];
                   return (
-                    <li key={c.id} className="card flex flex-col p-6">
+                    <li key={c.id} data-reveal className="card card-hover group flex flex-col overflow-hidden">
+                      <div className="relative h-36 overflow-hidden">
+                        <Image src={courseImage(c.id, c.category)} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <div className="absolute inset-0 bg-linear-to-t from-navy/80 via-navy/20 to-transparent" aria-hidden />
+                        <p className="absolute bottom-3 left-5 font-display text-2xl font-bold text-white">{c.short}</p>
+                        {c.fees?.ebd && <span className="absolute right-3 top-3 rounded-full bg-gold px-2.5 py-1 text-xs font-bold text-navy">Early bird discount</span>}
+                      </div>
+                      <div className="flex flex-1 flex-col p-6">
                       <div className="flex items-start gap-4">
                         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-royal-50 text-royal">
                           <Icon className="size-5" aria-hidden />
@@ -258,6 +298,7 @@ export default async function CollegePage({ params }: { params: Params }) {
                           Enquire about this course <ArrowRight className="size-4" aria-hidden />
                         </a>
                       </div>
+                      </div>
                     </li>
                   );
                 })}
@@ -268,50 +309,115 @@ export default async function CollegePage({ params }: { params: Params }) {
       </section>
 
       {/* Fee structure */}
-      <section id="fees" className="section scroll-mt-40">
+      <section id="fees" className="section scroll-mt-40 relative isolate overflow-hidden bg-tint-warm">
+        <Aurora flip />
+        <ParticlesBg />
         <div className="container-x">
+          <div data-reveal>
           <SectionHeading
             eyebrow="Fee structure"
             title={`${college.shortName} fees`}
             text={college.hasFees ? "Programme-wise fees with semester, annual and lump-sum payment options." : undefined}
           />
-          <div className="mt-12">
+          </div>
+          <div className="mt-12" data-reveal>
             <FeeStructure college={college} />
           </div>
         </div>
       </section>
 
+      {/* Apply: enquiry form */}
+      <section id="apply" className="section relative isolate scroll-mt-40 overflow-hidden bg-navy">
+        <Image src={college.campus[2]?.src ?? college.image} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-35" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/90 to-royal/50" aria-hidden />
+        <ParticlesBg variant="dark" />
+        <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
+          <div data-reveal="left">
+            <p className="eyebrow text-gold"><span className="h-px w-6 bg-gold" aria-hidden /> Admissions open</p>
+            <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Apply to {college.shortName}</h2>
+            <p className="mt-5 text-lg text-slate-300">Get the latest fees, eligibility check and step-by-step admission help — free, from a {site.name} counsellor.</p>
+            <ul className="mt-8 grid gap-3">
+              {[
+                { img: college.campus[0]?.src ?? college.image, t: "Choose the right programme", d: `${college.courses.length} programmes to compare` },
+                { img: cardImage("fees"), t: college.hasFees ? `Fees from ${inr(college.minSemesterFee!)} / semester` : "Get the latest fee structure", d: college.hasEbd ? "Early bird discount available" : "Semester, annual or lump-sum payment" },
+                { img: cardImage("support"), t: "Free counselling, 24×7 support", d: "Call, WhatsApp or email — any time" },
+              ].map((x, i) => (
+                <li key={x.t} data-reveal style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties} className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-3 pr-4 backdrop-blur">
+                  <span className="relative h-14 w-18 shrink-0 overflow-hidden rounded-xl">
+                    <Image src={x.img} alt="" fill sizes="72px" className="object-cover" />
+                  </span>
+                  <span>
+                    <span className="block font-semibold text-white">{x.t}</span>
+                    <span className="block text-xs text-slate-300">{x.d}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <a href={site.contact.phoneHref} className="mt-8 inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white">
+              <Phone className="size-4 text-gold" aria-hidden /> Prefer to talk? Call <strong className="text-white">{site.contact.phone}</strong>
+            </a>
+          </div>
+          <div data-reveal="right" className="relative">
+            <div className="animate-float absolute -left-4 -top-5 z-10 hidden items-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-navy shadow-lg sm:flex">
+              <BadgeCheck className="size-4" aria-hidden /> Free admission guidance
+            </div>
+            <AdmissionEnquiryForm defaultCollege={college.slug} title={`Enquire about ${college.shortName}`} subtitle="Get course details, eligibility and admission guidance." />
+          </div>
+        </div>
+      </section>
+
       {/* D. Admission info */}
-      <section id="admission" className="section scroll-mt-40 bg-white">
+      <section id="admission" className="section scroll-mt-40 relative isolate overflow-hidden bg-tint">
+        <Aurora />
+        <ParticlesBg />
         <div className="container-x">
-          <SectionHeading eyebrow="Admission information" title="How to get admission" />
+          <div data-reveal>
+            <SectionHeading eyebrow="Admission information" title="How to get admission" />
+          </div>
           <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {college.admission.process.map((s, i) => (
-              <li key={s.title} className="card p-6">
-                <span className="grid size-10 place-items-center rounded-full bg-gold font-display font-bold text-navy">{i + 1}</span>
-                <h3 className="mt-4 font-semibold text-navy">{s.title}</h3>
-                <p className="mt-2 text-sm text-muted">{s.text}</p>
+              <li key={s.title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card card-hover group relative overflow-hidden">
+                <div className="relative h-32 overflow-hidden">
+                  <Image src={cardImage((["enquiry", "counselling", "apply", "selection"] as const)[i % 4])} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-linear-to-t from-navy/60 to-transparent" aria-hidden />
+                </div>
+                <span className="absolute left-5 top-[108px] grid size-10 place-items-center rounded-full bg-gold font-display font-bold text-navy shadow-lg ring-4 ring-white">{i + 1}</span>
+                <div className="p-6 pt-8">
+                  <h3 className="font-semibold text-navy">{s.title}</h3>
+                  <p className="mt-2 text-sm text-muted">{s.text}</p>
+                </div>
               </li>
             ))}
           </ol>
-          <div className="mt-8 grid gap-5 lg:grid-cols-3">
-            <InfoList title="Eligibility requirements" items={college.admission.eligibility} />
-            <InfoList title="Important information" items={college.admission.important} />
-            <InfoList title="Required documents" items={college.admission.documents} />
+          <div data-reveal className="mt-8 grid gap-5 lg:grid-cols-3">
+            <InfoList image={cardImage("eligibility")} title="Eligibility requirements" items={college.admission.eligibility} />
+            <InfoList image={cardImage("important")} title="Important information" items={college.admission.important} />
+            <InfoList image={cardImage("documents")} title="Required documents" items={college.admission.documents} />
           </div>
         </div>
       </section>
 
       {/* E. Highlights */}
-      <section id="highlights" className="section scroll-mt-40 bg-navy">
+      <section id="highlights" className="section relative isolate scroll-mt-40 overflow-hidden bg-navy">
+        <Image src={college.campus[1]?.src ?? college.image} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/90 to-navy/70" aria-hidden />
+        <ParticlesBg variant="dark" />
         <div className="container-x">
-          <SectionHeading light eyebrow="College highlights" title={`Why consider ${college.shortName}?`} />
+          <div data-reveal>
+            <SectionHeading light eyebrow="College highlights" title={`Why consider ${college.shortName}?`} />
+          </div>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {highlightCards.map(({ Icon, title, text }) => (
-              <li key={title} className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <Icon className="size-7 text-gold" aria-hidden />
-                <h3 className="mt-4 font-semibold text-white">{title}</h3>
-                <p className="mt-2 text-sm text-slate-300">{text}</p>
+            {highlightCards.map(({ img, Icon, title, text }, i) => (
+              <li key={title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md">
+                <div className="relative h-28 overflow-hidden">
+                  <Image src={img} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
+                </div>
+                <span className="absolute left-5 top-[92px] grid size-10 place-items-center rounded-xl bg-gold text-navy shadow-lg"><Icon className="size-5" aria-hidden /></span>
+                <div className="p-6 pt-8">
+                  <h3 className="font-semibold text-white">{title}</h3>
+                  <p className="mt-2 text-sm text-slate-300">{text}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -319,15 +425,17 @@ export default async function CollegePage({ params }: { params: Params }) {
       </section>
 
       {/* F. Enquiry CTA + H. FAQ */}
-      <section id="faq" className="section scroll-mt-40">
+      <section id="faq" className="section scroll-mt-40 relative isolate overflow-hidden bg-tint-warm">
+        <Aurora flip />
+        <ParticlesBg />
         <div className="container-x grid gap-12 lg:grid-cols-2">
-          <div>
+          <div data-reveal="left">
             <SectionHeading align="left" eyebrow="FAQ" title="Frequently asked questions" />
             <div className="mt-8">
               <FaqList items={college.faqs} />
             </div>
           </div>
-          <div className="lg:sticky lg:top-44 lg:self-start">
+          <div data-reveal="right" className="lg:sticky lg:top-44 lg:self-start">
             <div className="mb-6 rounded-2xl bg-gold-50 p-6">
               <h2 className="font-display text-2xl font-bold">Ready to apply to {college.shortName}?</h2>
               <p className="mt-2 text-muted">Submit your enquiry and get personalised admission guidance — or call us directly.</p>
@@ -335,17 +443,35 @@ export default async function CollegePage({ params }: { params: Params }) {
                 <Phone className="size-4" aria-hidden /> {site.contact.phone}
               </a>
             </div>
-            <AdmissionEnquiryForm id="enquiry-bottom" defaultCollege={college.slug} title="Admission Enquiry" />
+            <div className="card group overflow-hidden">
+              <div className="relative h-56 overflow-hidden">
+                <Image src={college.campus[3]?.src ?? college.campus[0]?.src ?? college.image} alt={`${college.shortName} campus`} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
+                <p className="absolute bottom-4 left-5 right-5 font-display text-2xl font-bold text-white">Start your application today</p>
+              </div>
+              <div className="flex flex-col gap-3 p-6 sm:flex-row">
+                <a href="#enquiry" className="btn-gold flex-1">Enquire Now <ArrowRight className="size-4" aria-hidden /></a>
+                <a href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="btn-outline flex-1">WhatsApp Us</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* G. Related colleges */}
-      <section className="section bg-white">
+      <section className="section relative isolate overflow-hidden bg-tint">
+        <Aurora />
+        <ParticlesBg />
         <div className="container-x">
-          <SectionHeading eyebrow="Explore more" title="Related colleges" />
+          <div data-reveal>
+            <SectionHeading eyebrow="Explore more" title="Related colleges" />
+          </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((c) => <CollegeCard key={c.slug} college={c} />)}
+            {related.map((c, i) => (
+              <div key={c.slug} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties}>
+                <CollegeCard college={c} />
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -353,17 +479,23 @@ export default async function CollegePage({ params }: { params: Params }) {
   );
 }
 
-function InfoList({ title, items }: { title: string; items: string[] }) {
+function InfoList({ title, items, image }: { title: string; items: string[]; image: string }) {
   return (
-    <div className="card p-6">
-      <h3 className="text-lg font-semibold text-navy">{title}</h3>
-      <ul className="mt-4 grid gap-2.5">
+    <div className="card group overflow-hidden">
+      <div className="relative h-32 overflow-hidden">
+        <Image src={image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+        <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
+        <h3 className="absolute bottom-3 left-6 text-lg font-semibold text-white">{title}</h3>
+      </div>
+      <div className="p-6">
+      <ul className="grid gap-2.5">
         {items.map((i) => (
           <li key={i} className="flex gap-2.5 text-sm text-muted">
             <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-royal" aria-hidden /> {i}
           </li>
         ))}
       </ul>
+      </div>
     </div>
   );
 }

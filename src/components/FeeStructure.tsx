@@ -2,6 +2,8 @@ import { Info, Receipt } from "lucide-react";
 import type { College } from "@/data/colleges";
 import type { Course, FeeSet, ProgrammeLevel } from "@/data/courses";
 import { inr } from "@/lib/format";
+import Image from "next/image";
+import { cardImage } from "@/data/images";
 
 const LEVEL_TITLE: Record<ProgrammeLevel, string> = {
   Undergraduate: "UG Programmes",
@@ -22,9 +24,12 @@ export default function FeeStructure({ college }: { college: College }) {
       {college.hasFees ? (
         groups.map((g) => <FeeTable key={g.level} title={LEVEL_TITLE[g.level]} courses={g.courses} ebd={college.hasEbd} />)
       ) : (
-        <div className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex gap-3">
-            <Info className="mt-0.5 size-5 shrink-0 text-royal" aria-hidden />
+        <div className="card flex flex-col items-start gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:pr-6">
+          <div className="flex items-center gap-4">
+            <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl">
+              <Image src={cardImage("fees")} alt="" fill sizes="80px" className="object-cover" />
+              <span className="absolute bottom-1 right-1 grid size-6 place-items-center rounded-md bg-gold text-navy shadow"><Info className="size-3.5" aria-hidden /></span>
+            </span>
             <p className="text-muted">{college.feeNotes?.[0] ?? "Fee details are shared on request."}</p>
           </div>
           <a href="#enquiry" className="btn-primary shrink-0">Request fee details</a>
@@ -52,7 +57,12 @@ export default function FeeStructure({ college }: { college: College }) {
             </div>
           ) : null}
           {college.hasFees && college.feeNotes?.length ? (
-            <div className="card self-start p-6">
+            <div className="card self-start overflow-hidden">
+              <div className="relative h-28 overflow-hidden">
+                <Image src={cardImage("fees")} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+                <div className="absolute inset-0 bg-linear-to-t from-navy/70 to-transparent" aria-hidden />
+              </div>
+              <div className="p-6">
               <h3 className="flex items-center gap-2 font-semibold text-navy">
                 <Info className="size-5 text-royal" aria-hidden /> {college.hasEbd ? "Early Bird Discount (EBD)" : "Fee notes"}
               </h3>
@@ -62,6 +72,7 @@ export default function FeeStructure({ college }: { college: College }) {
                 ))}
               </ul>
               {college.hasEbd && <p className="mt-3 text-xs text-muted">*EBD percentage depends on when the fee is deposited. Confirm the applicable discount with our advisor.</p>}
+              </div>
             </div>
           ) : null}
         </div>

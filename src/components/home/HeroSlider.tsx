@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useLoopSlider } from "../useLoopSlider";
 import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 export type Slide = {
@@ -14,31 +15,17 @@ export type Slide = {
   cta: { label: string; href: string };
 };
 
-const INTERVAL = 6000;
-
 /**
- * Full-width hero slider: photos cross-fade with a slow zoom ("Ken Burns").
+ * Full-width hero slider: photos slide in from the right with a slow zoom.
  * Pauses on hover/focus and with the pause button; never auto-rotates for
  * reduced-motion users (WCAG 2.2.2).
  */
 export default function HeroSlider({ slides, trust }: { slides: Slide[]; trust?: React.ReactNode }) {
-  const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const reduced = useRef(false);
-
-  useEffect(() => {
-    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced.current) setPaused(true);
-  }, []);
-
-  const go = useCallback((i: number) => setIndex((i + slides.length) % slides.length), [slides.length]);
-
-  useEffect(() => {
-    if (paused || hovered) return;
-    const t = setTimeout(() => go(index + 1), INTERVAL);
-    return () => clearTimeout(t);
-  }, [index, paused, hovered, go]);
+  const loop = useLoopSlider(slides.length, { paused: paused || hovered });
+  const index = loop.active;
+  const photos = slides.length > 1 ? [...slides, slides[0]] : slides;
 
   return (
     <section
@@ -51,19 +38,16 @@ export default function HeroSlider({ slides, trust }: { slides: Slide[]; trust?:
       onBlurCapture={() => setHovered(false)}
     >
       {/* Photos */}
-      {slides.map((s, i) => (
-        <div key={s.image} aria-hidden className={`absolute inset-0 -z-20 transition-opacity duration-1000 ${i === index ? "opacity-100" : "opacity-0"}`}>
-          <Image
-            src={s.image}
-            alt=""
-            fill
-            priority={i === 0}
-            sizes="100vw"
-            className={`object-cover ${i === index ? "animate-kenburns" : ""}`}
-          />
+      <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
+        <div className="flex h-full w-full" style={loop.trackStyle} onTransitionEnd={(e) => e.target === e.currentTarget && loop.onTransitionEnd()}>
+          {photos.map((s, i) => (
+            <div key={i} className="relative h-full w-full shrink-0 overflow-hidden">
+              <Image src={s.image} alt="" fill priority={i === 0} sizes="100vw" className={`object-cover ${i === loop.pos && !loop.reduced ? "animate-kenburns" : ""}`} />
+            </div>
+          ))}
         </div>
-      ))}
-      <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy/95 via-navy/75 to-navy/20" aria-hidden />
+      </div>
+      <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy/85 via-navy/50 to-transparent" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-navy/90 to-transparent" aria-hidden />
 
       <div className="container-x flex min-h-[600px] flex-col justify-center pb-28 pt-14 sm:min-h-[640px] lg:min-h-[700px] lg:pb-32">
@@ -78,7 +62,7 @@ export default function HeroSlider({ slides, trust }: { slides: Slide[]; trust?:
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${slides.length}`}
                 aria-hidden={!active}
-                className={`[grid-area:1/1] transition-[opacity,transform,visibility] ${active ? "visible translate-y-0 opacity-100 delay-300 duration-700" : "pointer-events-none invisible translate-y-4 opacity-0 duration-300"}`}
+                className={`[grid-area:1/1] transition-[opacity,transform,visibility] ${active ? "visible translate-x-0 opacity-100 delay-200 duration-500" : "pointer-events-none invisible -translate-x-6 opacity-0 duration-200"}`}
               >
                 <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-sm text-white backdrop-blur">
                   <span className="size-2 rounded-full bg-gold" aria-hidden /> {s.eyebrow}
@@ -109,10 +93,10 @@ export default function HeroSlider({ slides, trust }: { slides: Slide[]; trust?:
 
         {/* Controls */}
         <div className="mt-10 flex items-center gap-3">
-          <button type="button" onClick={() => go(index - 1)} className="grid size-11 place-items-center rounded-full border border-white/30 text-white hover:bg-white/10" aria-label="Previous slide">
+          <button type="button" onClick={loop.prev} className="grid size-11 place-items-center rounded-full border border-white/30 text-white hover:bg-white/10" aria-label="Previous slide">
             <ChevronLeft className="size-5" aria-hidden />
           </button>
-          <button type="button" onClick={() => go(index + 1)} className="grid size-11 place-items-center rounded-full border border-white/30 text-white hover:bg-white/10" aria-label="Next slide">
+          <button type="button" onClick={loop.next} className="grid size-11 place-items-center rounded-full border border-white/30 text-white hover:bg-white/10" aria-label="Next slide">
             <ChevronRight className="size-5" aria-hidden />
           </button>
           <div className="flex items-center">
@@ -120,7 +104,7 @@ export default function HeroSlider({ slides, trust }: { slides: Slide[]; trust?:
               <button
                 key={s.title}
                 type="button"
-                onClick={() => go(i)}
+                onClick={() => loop.goTo(i)}
                 aria-label={`Show slide ${i + 1}`}
                 aria-current={i === index ? "true" : undefined}
                 className="grid h-11 place-items-center px-1"

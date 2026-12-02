@@ -5,9 +5,11 @@ import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import CollegeCard from "@/components/CollegeCard";
 import QuickSearch from "@/components/QuickSearch";
 import { PageHero } from "@/components/ui";
-import { colleges, imageUrl } from "@/data/colleges";
+import { colleges } from "@/data/colleges";
 import { categories, type CategoryId } from "@/data/categories";
 import { courses } from "@/data/courses";
+import ParticlesBg from "@/components/ParticlesBg";
+import Aurora from "@/components/Aurora";
 
 export const metadata: Metadata = {
   title: "All Colleges & Universities",
@@ -19,6 +21,11 @@ export const metadata: Metadata = {
 type SP = Promise<{ q?: string; course?: string; stream?: string; location?: string }>;
 
 const one = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+
+/** Header slider: real campus photos of the partner universities (2 each; 1 for Guru Kashi, whose photos are smaller). */
+const campusSlides = colleges
+  .filter((c) => !c.sample)
+  .flatMap((c) => c.campus.slice(0, c.slug === "guru-kashi-university" ? 1 : 2).map((p) => p.src));
 
 export default async function CollegesPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
@@ -58,17 +65,19 @@ export default async function CollegesPage({ searchParams }: { searchParams: SP 
       <PageHero
         title="Colleges & Universities"
         text="Search by college, course, stream or city and find the institution that's right for you."
-        image={imageUrl("1541339907198-e08756dedf3f")}
+        image={campusSlides}
         crumbs={[{ label: "Home", href: "/" }, { label: "Colleges" }]}
       />
 
-      <section className="relative z-10 -mt-8">
+      <section className="relative z-10 -mt-8 bg-linear-to-b from-transparent from-50% to-[#eef3ff] to-50%">
         <div className="container-x">
           <QuickSearch values={{ q, course, stream, location }} />
         </div>
       </section>
 
-      <section className="section pt-10">
+      <section className="section pt-10 relative isolate overflow-hidden bg-tint">
+        <Aurora />
+        <ParticlesBg />
         <div className="container-x">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-muted" aria-live="polite">
@@ -94,8 +103,10 @@ export default async function CollegesPage({ searchParams }: { searchParams: SP 
 
           {results.length ? (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {results.map((c) => (
-                <CollegeCard key={c.slug} college={c} />
+              {results.map((c, i) => (
+                <div key={c.slug} data-reveal style={{ "--reveal-delay": `${(i % 3) * 90}ms` } as React.CSSProperties}>
+                  <CollegeCard college={c} />
+                </div>
               ))}
             </div>
           ) : (
@@ -112,9 +123,11 @@ export default async function CollegesPage({ searchParams }: { searchParams: SP 
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section relative isolate overflow-hidden bg-tint-warm">
+        <Aurora flip />
+        <ParticlesBg />
         <div className="container-x grid items-center gap-10 lg:grid-cols-2">
-          <div>
+          <div data-reveal="left">
             <p className="eyebrow">Need help choosing?</p>
             <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">Not sure which college is right for you?</h2>
             <p className="mt-4 text-lg text-muted">

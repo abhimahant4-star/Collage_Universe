@@ -24,6 +24,26 @@ const standardCharges = [
 export const universityData: CollegeInput[] = [
   {
     slug: "lpu-online",
+    campus: [
+      {
+        "src": "/campus/lpu-online/2.webp",
+        "alt": "Landscaped campus, Lovely Professional University",
+        "credit": "Photo: Shalintripathi / Wikimedia Commons, CC BY-SA 3.0 (resized)",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Lovely_Professional_University,_Jalandhar-Delhi_G.T._Road_(NH-1),_Phagwara,_Punjab_(INDIA).jpg"
+      },
+      {
+        "src": "/campus/lpu-online/1.webp",
+        "alt": "Admission block, Lovely Professional University",
+        "credit": "Photo: Tanya2016 / Wikimedia Commons, CC BY-SA 4.0 (resized)",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Admission-block-copy.jpg"
+      },
+      {
+        "src": "/campus/lpu-online/3.webp",
+        "alt": "Students on the LPU campus grounds",
+        "credit": "Photo: Naveen Jalli / Wikimedia Commons, CC BY-SA 4.0 (resized)",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:LPU_punjab.jpg"
+      }
+    ],
     logo: "/logos/universities/lpu-online.svg",
     name: "LPU Online – Lovely Professional University",
     shortName: "LPU Online",
@@ -63,6 +83,28 @@ export const universityData: CollegeInput[] = [
   },
   {
     slug: "guru-kashi-university",
+    campus: [
+      {
+        "src": "/campus/guru-kashi-university/2.webp",
+        "alt": "Students at a campus building, Guru Kashi University",
+        "credit": "Photo: Guru Kashi University"
+      },
+      {
+        "src": "/campus/guru-kashi-university/1.webp",
+        "alt": "Aerial view of the Guru Kashi University campus",
+        "credit": "Photo: Guru Kashi University"
+      },
+      {
+        "src": "/campus/guru-kashi-university/3.webp",
+        "alt": "Lecture hall, Guru Kashi University",
+        "credit": "Photo: Guru Kashi University"
+      },
+      {
+        "src": "/campus/guru-kashi-university/4.webp",
+        "alt": "Cultural festival on campus, Guru Kashi University",
+        "credit": "Photo: Guru Kashi University"
+      }
+    ],
     logo: "/logos/universities/guru-kashi-university.webp",
     name: "Guru Kashi University",
     shortName: "Guru Kashi University",
@@ -87,6 +129,32 @@ export const universityData: CollegeInput[] = [
   },
   {
     slug: "cu-online",
+    campus: [
+      {
+        "src": "/campus/cu-online/1.webp",
+        "alt": "Main Block, Chandigarh University campus",
+        "credit": "Photo: Navyison / Wikimedia Commons, CC BY-SA 4.0 (resized)",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Main_Block_Chandigarh_University.jpg"
+      },
+      {
+        "src": "/campus/cu-online/2.webp",
+        "alt": "Block 1, Chandigarh University",
+        "credit": "Photo: Navyison / Wikimedia Commons, CC BY-SA 4.0 (resized)",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Block_1_of_Chandigarh_University.jpg"
+      },
+      {
+        "src": "/campus/cu-online/3.webp",
+        "alt": "South Campus, Chandigarh University",
+        "credit": "Photo: Navyison / Wikimedia Commons, CC BY-SA 4.0 (resized)",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:South_Campus_Chandigarh_University.jpg"
+      },
+      {
+        "src": "/campus/cu-online/4.webp",
+        "alt": "Block 1 and campus lawns, Chandigarh University",
+        "credit": "Photo: Navyison / Wikimedia Commons, CC BY-SA 4.0 (resized)",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Block_1_of_Chandigarh_University_Punjab.jpg"
+      }
+    ],
     logo: "/logos/universities/cu-online.webp",
     name: "CU Online – Chandigarh University",
     shortName: "CU Online",
@@ -141,6 +209,28 @@ export const universityData: CollegeInput[] = [
   },
   {
     slug: "dbu-online",
+    campus: [
+      {
+        "src": "/campus/dbu-online/1.webp",
+        "alt": "Main building, Desh Bhagat University",
+        "credit": "Photo: Desh Bhagat University"
+      },
+      {
+        "src": "/campus/dbu-online/2.webp",
+        "alt": "Campus lawns, Desh Bhagat University",
+        "credit": "Photo: Desh Bhagat University"
+      },
+      {
+        "src": "/campus/dbu-online/3.webp",
+        "alt": "Academic block, Desh Bhagat University",
+        "credit": "Photo: Desh Bhagat University"
+      },
+      {
+        "src": "/campus/dbu-online/4.webp",
+        "alt": "Campus view, Desh Bhagat University",
+        "credit": "Photo: Desh Bhagat University"
+      }
+    ],
     logo: "/logos/universities/dbu.png",
     name: "DBU Online – Desh Bhagat University",
     shortName: "DBU Online",

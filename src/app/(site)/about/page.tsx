@@ -6,8 +6,11 @@ import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import { FaqList, PageHero, SectionHeading } from "@/components/ui";
 import { benefitIcons } from "@/components/icons";
 import { imageUrl } from "@/data/colleges";
+import { cardImage, heroImages } from "@/data/images";
 import { benefits, generalFaqs } from "@/data/content";
 import { site } from "@/data/site";
+import ParticlesBg from "@/components/ParticlesBg";
+import Aurora from "@/components/Aurora";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -29,12 +32,14 @@ export default function AboutPage() {
       <PageHero
         title="Online degrees, made simple"
         text={`${site.name} helps students and working professionals earn recognised online degrees from trusted universities — with honest guidance at every step.`}
-        image={imageUrl("1524178232363-1fb2b075b655")}
+        image={heroImages("about")}
         crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
       />
 
       {/* Who we are */}
-      <section className="section">
+      <section className="section relative isolate overflow-hidden bg-tint">
+        <Aurora />
+        <ParticlesBg />
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <div data-reveal="left">
             <SectionHeading align="left" eyebrow="Who we are" title="Your partner for online higher education" />
@@ -65,34 +70,50 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & vision */}
-      <section className="section bg-white">
+      <section className="section relative isolate overflow-hidden bg-tint-warm">
+        <Aurora flip />
+        <ParticlesBg />
         <div className="container-x grid gap-6 md:grid-cols-3">
           {[
-            { Icon: Target, title: "Our Mission", text: "To make recognised higher education accessible to every learner — wherever they live and whatever their schedule." },
-            { Icon: Eye, title: "Our Vision", text: "To be India’s most trusted guide for online degrees, known for transparency, genuine care and student success." },
-            { Icon: HandHeart, title: "Our Promise", text: "Honest advice, no pressure, and 24×7 support — from your first enquiry until you are job-ready." },
-          ].map(({ Icon, title, text }, i) => (
-            <div key={title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card p-7">
-              <span className="grid size-12 place-items-center rounded-xl bg-gold-50 text-gold-600">
+            { img: cardImage("mission"), Icon: Target, title: "Our Mission", text: "To make recognised higher education accessible to every learner — wherever they live and whatever their schedule." },
+            { img: cardImage("vision"), Icon: Eye, title: "Our Vision", text: "To be India’s most trusted guide for online degrees, known for transparency, genuine care and student success." },
+            { img: cardImage("promise"), Icon: HandHeart, title: "Our Promise", text: "Honest advice, no pressure, and 24×7 support — from your first enquiry until you are job-ready." },
+          ].map(({ img, Icon, title, text }, i) => (
+            <div key={title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card card-hover group relative overflow-hidden">
+              <div className="relative h-44 overflow-hidden">
+                <Image src={img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-linear-to-t from-navy/70 to-transparent" aria-hidden />
+              </div>
+              <span className="absolute left-7 top-[152px] grid size-12 place-items-center rounded-xl bg-gold text-navy shadow-lg ring-4 ring-white">
                 <Icon className="size-6" aria-hidden />
               </span>
-              <h2 className="mt-5 font-display text-2xl font-semibold">{title}</h2>
-              <p className="mt-3 text-muted">{text}</p>
+              <div className="p-7 pt-9">
+                <h2 className="font-display text-2xl font-semibold">{title}</h2>
+                <p className="mt-3 text-muted">{text}</p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
       {/* How we help */}
-      <section className="section">
+      <section className="section relative isolate overflow-hidden bg-tint">
+        <Aurora />
+        <ParticlesBg />
         <div className="container-x">
-          <SectionHeading eyebrow="How we help" title="From first call to final degree" text="We stay with you through every stage of your online education." />
+          <div data-reveal><SectionHeading eyebrow="How we help" title="From first call to final degree" text="We stay with you through every stage of your online education." /></div>
           <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {howWeHelp.map((s, i) => (
-              <li key={s.title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card p-6">
-                <span className="font-display text-4xl font-bold text-gold">0{i + 1}</span>
-                <h3 className="mt-3 text-lg font-semibold text-navy">{s.title}</h3>
-                <p className="mt-2 text-sm text-muted">{s.text}</p>
+              <li key={s.title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card card-hover group overflow-hidden">
+                <div className="relative h-32 overflow-hidden">
+                  <Image src={cardImage((["counselling", "fees", "apply", "support"] as const)[i % 4])} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
+                  <span className="absolute bottom-2 left-5 font-display text-4xl font-bold text-gold">0{i + 1}</span>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-lg font-semibold text-navy">{s.title}</h3>
+                  <p className="mt-2 text-sm text-muted">{s.text}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -100,17 +121,25 @@ export default function AboutPage() {
       </section>
 
       {/* Why students use the platform */}
-      <section className="section bg-navy">
+      <section className="section relative isolate overflow-hidden bg-navy">
+        <div className="bg-dots absolute inset-0 -z-10" aria-hidden />
+        <ParticlesBg variant="dark" />
         <div className="container-x">
-          <SectionHeading light eyebrow="Why students choose us" title={`Why use ${site.name}?`} />
+          <div data-reveal><SectionHeading light eyebrow="Why students choose us" title={`Why use ${site.name}?`} /></div>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((f, i) => {
               const Icon = benefitIcons[f.icon];
               return (
-                <li key={f.title} data-reveal style={{ "--reveal-delay": `${(i % 4) * 90}ms` } as React.CSSProperties} className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                  <Icon className="size-7 text-gold" aria-hidden />
-                  <h3 className="mt-4 font-semibold text-white">{f.title}</h3>
-                  <p className="mt-2 text-sm text-slate-300">{f.text}</p>
+                <li key={f.title} data-reveal style={{ "--reveal-delay": `${(i % 4) * 90}ms` } as React.CSSProperties} className="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md">
+                  <div className="relative h-28 overflow-hidden">
+                    <Image src={imageUrl(f.image)} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
+                  </div>
+                  <span className="absolute left-5 top-[92px] grid size-10 place-items-center rounded-xl bg-gold text-navy shadow-lg"><Icon className="size-5" aria-hidden /></span>
+                  <div className="p-6 pt-8">
+                    <h3 className="font-semibold text-white">{f.title}</h3>
+                    <p className="mt-2 text-sm text-slate-300">{f.text}</p>
+                  </div>
                 </li>
               );
             })}
@@ -119,9 +148,11 @@ export default function AboutPage() {
       </section>
 
       {/* FAQ + form */}
-      <section className="section">
+      <section className="section relative isolate overflow-hidden bg-tint-warm">
+        <Aurora flip />
+        <ParticlesBg />
         <div className="container-x grid gap-12 lg:grid-cols-2">
-          <div>
+          <div data-reveal="left">
             <SectionHeading align="left" eyebrow="FAQ" title="Common questions" />
             <div className="mt-8">
               <FaqList items={generalFaqs} />

@@ -3,8 +3,11 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import { socialLinks } from "@/components/Footer";
 import { PageHero } from "@/components/ui";
-import { imageUrl } from "@/data/colleges";
+import { cardImage, heroImages } from "@/data/images";
+import Image from "next/image";
 import { site } from "@/data/site";
+import ParticlesBg from "@/components/ParticlesBg";
+import Aurora from "@/components/Aurora";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -15,11 +18,11 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const items = [
-    { Icon: Phone, label: "Phone", value: site.contact.phone, href: site.contact.phoneHref },
-    { Icon: MessageCircle, label: "WhatsApp", value: site.contact.whatsapp, href: `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}` },
-    { Icon: Mail, label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
-    { Icon: MapPin, label: "Office address", value: site.contact.address },
-    { Icon: Clock, label: "Office hours", value: site.contact.hours },
+    { img: cardImage("phone"), Icon: Phone, label: "Phone", value: site.contact.phone, href: site.contact.phoneHref },
+    { img: cardImage("whatsapp"), Icon: MessageCircle, label: "WhatsApp", value: site.contact.whatsapp, href: `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}` },
+    { img: cardImage("email"), Icon: Mail, label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
+    { img: cardImage("office"), Icon: MapPin, label: "Office address", value: site.contact.address },
+    { img: cardImage("hours"), Icon: Clock, label: "Office hours", value: site.contact.hours },
   ];
 
   return (
@@ -27,20 +30,25 @@ export default function ContactPage() {
       <PageHero
         title="Contact Us"
         text="Have a question about colleges, courses or admissions? Reach out — we're happy to help."
-        image={imageUrl("1497633762265-9d179a990aa6")}
+        image={heroImages("contact")}
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
       />
 
-      <section className="section">
+      <section className="section relative isolate overflow-hidden bg-tint">
+        <Aurora />
+        <ParticlesBg />
         <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.3fr]">
-          <div>
+          <div data-reveal="left">
             <h2 className="font-display text-3xl font-bold">Get in touch</h2>
             <p className="mt-3 text-muted">Call, message or visit us. For admission enquiries, the quickest way is the form on this page.</p>
             <ul className="mt-8 grid gap-4">
-              {items.map(({ Icon, label, value, href }) => (
-                <li key={label} className="card flex items-start gap-4 p-5">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-royal-50 text-royal">
-                    <Icon className="size-5" aria-hidden />
+              {items.map(({ img, Icon, label, value, href }) => (
+                <li key={label} className="card card-hover flex items-center gap-4 p-3 pr-5">
+                  <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl">
+                    <Image src={img} alt="" fill sizes="80px" className="object-cover" />
+                    <span className="absolute bottom-1 right-1 grid size-6 place-items-center rounded-md bg-gold text-navy shadow">
+                      <Icon className="size-3.5" aria-hidden />
+                    </span>
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm text-muted">{label}</p>
@@ -71,9 +79,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section aria-label="Office location map" className="pb-16 sm:pb-20">
+      <section aria-label="Office location map" className="relative isolate overflow-hidden bg-tint pb-16 sm:pb-20">
+        <Aurora flip />
         <div className="container-x">
-          <div className="card overflow-hidden">
+          <div data-reveal className="card overflow-hidden">
             <iframe
               title={`Map showing ${site.name} office location`}
               src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
