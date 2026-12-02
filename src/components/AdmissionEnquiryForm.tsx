@@ -22,7 +22,7 @@ type Props = {
 export default function AdmissionEnquiryForm({
   defaultCollege,
   title = "Admission Enquiry",
-  subtitle = "Share your details and an admission advisor will call you back.",
+  subtitle = "Share your details and an admission counsellor will call you back.",
   compact = false,
   id = "enquiry",
   className = "",

@@ -23,7 +23,7 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
   );
 
   const details = [
-    { Icon: Building2, label: "College / University", value: e.collegeName ?? "Not decided", href: e.collegeSlug ? `/colleges/${e.collegeSlug}` : undefined },
+    { Icon: Building2, label: "University", value: e.collegeName ?? "Not decided", href: e.collegeSlug ? `/universities/${e.collegeSlug}` : undefined },
     { Icon: GraduationCap, label: "Course", value: e.courseName ?? "Not decided" },
     { Icon: Calendar, label: "Received", value: `${fmtDateTime(e.receivedAt)} (${timeAgo(e.receivedAt)})` },
     { Icon: ExternalLink, label: "Submitted from page", value: e.source || "—", href: e.source?.startsWith("/") ? e.source : undefined },

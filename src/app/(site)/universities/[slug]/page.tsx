@@ -6,7 +6,9 @@ import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import CollegeCard from "@/components/CollegeCard";
 import FeeStructure from "@/components/FeeStructure";
 import CampusGallery from "@/components/CampusGallery";
-import HeroBackdrop from "@/components/HeroBackdrop";
+import HeroBackdrop, { HeroCaption, HeroSlides } from "@/components/HeroBackdrop";
+import DigiLockerBand from "@/components/DigiLockerBand";
+import AlumniLogos from "@/components/AlumniLogos";
 import ParticlesBg from "@/components/ParticlesBg";
 import Aurora from "@/components/Aurora";
 import { inr } from "@/lib/format";
@@ -34,8 +36,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title,
     description,
-    alternates: { canonical: `/colleges/${college.slug}` },
-    openGraph: { title, description, url: `/colleges/${college.slug}`, images: [{ url: college.image, alt: college.name }] },
+    alternates: { canonical: `/universities/${college.slug}` },
+    openGraph: { title, description, url: `/universities/${college.slug}`, images: [{ url: college.image, alt: college.name }] },
   };
 }
 
@@ -74,12 +76,24 @@ export default async function CollegePage({ params }: { params: Params }) {
         college.recognition
           ? { img: cardImage("recognition"), Icon: BadgeCheck, title: "Recognition", text: `${college.recognition} — as stated by the university.` }
           : { img: cardImage("online"), Icon: MonitorPlay, title: "Learning Mode", text: college.mode === "Online" ? "Programmes offered in online mode, so you can study from anywhere." : "Contact us for details of the learning mode." },
-        { img: cardImage("support"), Icon: LifeBuoy, title: "Admission Support", text: "Free guidance from our advisors on eligibility, documents and the application process." },
+        { img: cardImage("support"), Icon: LifeBuoy, title: "Admission Support", text: "Free guidance from our counsellors on eligibility, documents and the application process." },
       ];
+
+  const levelNames = levels.map((l) => (l === "Undergraduate" ? "UG" : l === "Postgraduate" ? "PG" : "diploma"));
+  const heroCaptions = [
+    { title: college.recognition ?? "Admissions open", text: college.intro },
+    { title: `${college.courses.length} online programmes — ${levelNames.join(", ").replace(/, ([^,]*)$/, " & $1")}`, text: "Compare programmes, eligibility and duration — and choose the one that fits your career goals." },
+    {
+      title: college.hasFees ? `Fees from ${inr(college.minSemesterFee!)} per semester` : "Latest fees on request",
+      text: `Pay per semester, annually or as a lump sum${college.hasEbd ? " — with an early bird discount" : ""}. Free fee guidance from our counsellors.`,
+    },
+    { title: "Weekend exams & 24×7 support", text: "Study online, submit assignments from home, take exams on weekends and access your degree on DigiLocker." },
+  ];
 
   return (
     <>
       {/* A. Hero */}
+      <HeroSlides count={college.campus.length}>
       <section className="relative isolate overflow-hidden bg-navy">
         <HeroBackdrop images={college.campus.map((p) => p.src)} label={`${college.shortName} campus photos`} />
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy/85 via-navy/45 to-transparent" aria-hidden />
@@ -87,7 +101,7 @@ export default async function CollegePage({ params }: { params: Params }) {
         <ParticlesBg variant="dark" />
         <div className="container-x flex min-h-[560px] items-center pb-24 pt-14 sm:min-h-[600px] lg:pb-28">
           <div className="animate-rise max-w-3xl">
-            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Colleges", href: "/colleges" }, { label: college.shortName }]} />
+            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Universities", href: "/universities" }, { label: college.shortName }]} />
             <div className="mt-6 flex items-center gap-4">
               <CollegeLogo college={college} size="lg" />
               <div className="flex flex-wrap gap-2">
@@ -104,7 +118,7 @@ export default async function CollegePage({ params }: { params: Params }) {
             <p className="mt-3 flex items-center gap-2 text-slate-200">
               <MapPin className="size-5 text-gold" aria-hidden /> {college.location}
             </p>
-            <p className="mt-5 max-w-2xl text-lg text-white/90 [text-shadow:0_1px_10px_rgb(0_0_0/0.4)]">{college.intro}</p>
+            <HeroCaption items={heroCaptions} className="mt-6" />
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#enquiry" className="btn-gold px-6 text-base">Enquire Now <ArrowRight className="size-5" aria-hidden /></a>
               <a href={college.hasFees ? "#fees" : "#courses"} className="btn-ghost-light px-6 text-base">{college.hasFees ? "View Fees" : "View Courses"}</a>
@@ -117,6 +131,7 @@ export default async function CollegePage({ params }: { params: Params }) {
           </div>
         </div>
       </section>
+      </HeroSlides>
 
       {/* In-page navigation */}
       <nav aria-label="On this page" className="sticky top-[4.5rem] z-30 border-b border-line bg-white/95 backdrop-blur md:top-[6.75rem]">
@@ -404,7 +419,7 @@ export default async function CollegePage({ params }: { params: Params }) {
         <ParticlesBg variant="dark" />
         <div className="container-x">
           <div data-reveal>
-            <SectionHeading light eyebrow="College highlights" title={`Why consider ${college.shortName}?`} />
+            <SectionHeading light eyebrow="University highlights" title={`Why consider ${college.shortName}?`} />
           </div>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {highlightCards.map(({ img, Icon, title, text }, i) => (
@@ -458,13 +473,19 @@ export default async function CollegePage({ params }: { params: Params }) {
         </div>
       </section>
 
-      {/* G. Related colleges */}
-      <section className="section relative isolate overflow-hidden bg-tint">
-        <Aurora />
+      {/* DigiLocker */}
+      <DigiLockerBand university={college.shortName} />
+
+      {/* Our alumni work at */}
+      <AlumniLogos text={`Learners from ${college.shortName} and our other partner universities work with leading companies in India and abroad.`} />
+
+      {/* G. Related universities */}
+      <section className="section relative isolate overflow-hidden bg-tint-warm">
+        <Aurora flip />
         <ParticlesBg />
         <div className="container-x">
           <div data-reveal>
-            <SectionHeading eyebrow="Explore more" title="Related colleges" />
+            <SectionHeading eyebrow="Explore more" title="Related universities" />
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((c, i) => (

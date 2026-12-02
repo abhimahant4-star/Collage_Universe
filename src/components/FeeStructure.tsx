@@ -71,7 +71,7 @@ export default function FeeStructure({ college }: { college: College }) {
                   <li key={n} className="rounded-lg bg-gold-50 px-3.5 py-2.5 text-sm text-ink">{n}</li>
                 ))}
               </ul>
-              {college.hasEbd && <p className="mt-3 text-xs text-muted">*EBD percentage depends on when the fee is deposited. Confirm the applicable discount with our advisor.</p>}
+              {college.hasEbd && <p className="mt-3 text-xs text-muted">*EBD percentage depends on when the fee is deposited. Confirm the applicable discount with our counsellor.</p>}
               </div>
             </div>
           ) : null}

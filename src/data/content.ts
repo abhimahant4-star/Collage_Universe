@@ -10,21 +10,21 @@ export const benefits = [
   },
   {
     icon: "govt",
-    image: "1600880292203-757bb62b4baf",
+    image: "1770626899426-baed57609a30",
     title: "Valid for government jobs",
     text: "UGC treats recognised online degrees as equivalent to regular degrees — valid for government jobs, private jobs, competitive exams and higher studies.",
   },
   {
     icon: "wes",
-    image: "1584697964358-3e14ca57658b",
+    image: "1675664534136-51375fb40129",
     title: "WES evaluation support",
     text: "Planning to study or work abroad? We guide you through getting your degree evaluated by World Education Services (WES).",
   },
   {
-    icon: "slots",
-    image: "1588196749597-9ff075ee6b5b",
-    title: "Flexible class slots",
-    text: "Choose class timings that fit around your work, family and other commitments.",
+    icon: "digilocker",
+    image: "1790339616267-3e7bd8aab5eb",
+    title: "Degree on DigiLocker",
+    text: "Access your marksheets and degree certificate digitally on DigiLocker, the Government of India document wallet.",
   },
   {
     icon: "weekend",
@@ -40,13 +40,13 @@ export const benefits = [
   },
   {
     icon: "job",
-    image: "1531482615713-2afd69097998",
+    image: "1654262609484-76d1a8f3b016",
     title: "Job assistance",
     text: "Get help with your resume, interview preparation and job opportunities after your degree.",
   },
   {
     icon: "support",
-    image: "1573497019940-1c28c88b4f3e",
+    image: "1770627016447-cb9d29ed0398",
     title: "24×7 support",
     text: "Questions about admission, classes or exams? Our team is available round the clock by call, WhatsApp and email.",
   },
@@ -56,10 +56,10 @@ export type BenefitIcon = (typeof benefits)[number]["icon"];
 
 /** "How online study works" timeline on the home page. */
 export const studyFlow = [
-  { title: "Choose your programme", text: "Compare universities, courses and fees with a College Universe advisor and enrol online." },
-  { title: "Attend flexible classes", text: "Join classes in the time slots that suit you — mornings, evenings or weekends." },
+  { title: "Choose your programme", text: "Compare universities, courses and fees with a College Universe counsellor and enrol online." },
+  { title: "Attend online classes", text: "Join live and recorded classes on the university's learning platform from home." },
   { title: "Submit work online", text: "Complete assignments and tasks on the university's online platform from anywhere." },
-  { title: "Weekend exams & degree", text: "Take exams on Saturdays or Sundays and earn a degree recognised like a regular one." },
+  { title: "Weekend exams & degree", text: "Take exams on Saturdays or Sundays, earn a degree recognised like a regular one and access it on DigiLocker." },
 ];
 
 export const testimonials = [
@@ -73,7 +73,7 @@ export const testimonials = [
     name: "Rahul M.",
     detail: "Online BCA student",
     quote:
-      "My question was whether an online degree is valid for government jobs. The advisor explained the UGC rules clearly and helped me pick the right university.",
+      "My question was whether an online degree is valid for government jobs. The counsellor explained the UGC rules clearly and helped me pick the right university.",
   },
   {
     name: "Fatima K.",
@@ -84,7 +84,7 @@ export const testimonials = [
 ];
 
 export const admissionSteps = [
-  { title: "Talk to an advisor", text: "Share your qualification and goals — we suggest suitable online programmes." },
+  { title: "Talk to a counsellor", text: "Share your qualification and goals — we suggest suitable online programmes." },
   { title: "Compare & choose", text: "Compare partner universities, fees and payment options side by side." },
   { title: "Enrol online", text: "Submit your documents and complete the admission process online." },
   { title: "Start learning", text: "Get your login, join classes and start your degree — with 24×7 support." },
@@ -93,7 +93,7 @@ export const admissionSteps = [
 export const homeFaqs = [
   {
     q: "Is an online degree valid for government jobs?",
-    a: "Yes. Under the UGC (Open and Distance Learning Programmes and Online Programmes) Regulations, 2020, online degrees from recognised, UGC-entitled universities are treated as equivalent to regular degrees. They are accepted for government jobs, private jobs, competitive exams and higher studies. Always check that your specific programme appears on the UGC-DEB entitled list — our advisors help you verify this before admission.",
+    a: "Yes. Under the UGC (Open and Distance Learning Programmes and Online Programmes) Regulations, 2020, online degrees from recognised, UGC-entitled universities are treated as equivalent to regular degrees. They are accepted for government jobs, private jobs, competitive exams and higher studies. Always check that your specific programme appears on the UGC-DEB entitled list — our counsellors help you verify this before admission.",
   },
   {
     q: "What is WES and how do you help with it?",
@@ -105,7 +105,7 @@ export const homeFaqs = [
   },
   {
     q: "How do classes and assignments work?",
-    a: "Classes are held online in flexible time slots, and all assignments and tasks are submitted on the university's online learning platform.",
+    a: "Classes are held online, and all assignments and tasks are submitted on the university's online learning platform.",
   },
   {
     q: "Do you help after admission?",

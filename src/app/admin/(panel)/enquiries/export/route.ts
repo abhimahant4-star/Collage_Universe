@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
     to: sp.get("to") || undefined,
   });
 
-  const header = ["Reference", "Received", "Status", "Name", "Mobile", "Email", "College", "Course", "Message", "Notes", "Submitted from"];
+  const header = ["Reference", "Received", "Status", "Name", "Mobile", "Email", "University", "Course", "Message", "Notes", "Submitted from"];
   const lines = rows.map((e) =>
     [
       e.reference,

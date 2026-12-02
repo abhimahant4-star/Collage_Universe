@@ -14,7 +14,7 @@ import Aurora from "@/components/Aurora";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `About ${site.name} — we help students earn recognised online degrees with flexible classes, weekend exams, job assistance and 24×7 support.`,
+  description: `About ${site.name} — we help students earn recognised online degrees with weekend exams, DigiLocker degrees, job assistance and 24×7 support.`,
   alternates: { canonical: "/about" },
   openGraph: { title: `About ${site.name}`, url: "/about" },
 };
@@ -33,6 +33,11 @@ export default function AboutPage() {
         title="Online degrees, made simple"
         text={`${site.name} helps students and working professionals earn recognised online degrees from trusted universities — with honest guidance at every step.`}
         image={heroImages("about")}
+        captions={[
+          { title: "Your partner in online education", text: `${site.name} helps students and working professionals earn recognised online degrees from trusted universities.` },
+          { title: "Honest counselling, no pressure", text: "Compare universities, programmes and fees with a counsellor who puts your goals first." },
+          { title: "With you from admission to degree", text: "Admission help, LMS and exam support, and job assistance after you graduate." },
+        ]}
         crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
       />
 
@@ -49,12 +54,12 @@ export default function AboutPage() {
                 students with online UG, PG and diploma programmes from trusted, UGC-entitled universities.
               </p>
               <p>
-                Our advisors help you compare programmes and fees, understand how online degrees are recognised for government jobs and
+                Our counsellors help you compare programmes and fees, understand how online degrees are recognised for government jobs and
                 higher studies, and complete admission — then stay with you through weekend exams, assignments and job assistance.
                 (Placeholder — add your organisation&apos;s own story.)
               </p>
             </div>
-            <Link href="/colleges" className="btn-primary mt-8">
+            <Link href="/universities" className="btn-primary mt-8">
               Explore universities <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
@@ -158,7 +163,7 @@ export default function AboutPage() {
               <FaqList items={generalFaqs} />
             </div>
           </div>
-          <AdmissionEnquiryForm title="Talk to an admission advisor" />
+          <AdmissionEnquiryForm title="Talk to an admission counsellor" />
         </div>
       </section>
     </>

@@ -1,4 +1,4 @@
-import { CalendarCheck, CalendarClock, Globe, GraduationCap as DegreeIcon, Landmark, Laptop as OnlineIcon } from "lucide-react";
+import { CalendarCheck, Globe, GraduationCap as DegreeIcon, Landmark, Laptop as OnlineIcon, FileLock2 } from "lucide-react";
 import type { BenefitIcon } from "@/data/content";
 import {
   BedDouble, BookOpen, Briefcase, Building2, Bus, Calculator, Compass, Cpu, Dumbbell, FlaskConical,
@@ -41,7 +41,7 @@ export const benefitIcons: Record<BenefitIcon, LucideIcon> = {
   degree: DegreeIcon,
   govt: Landmark,
   wes: Globe,
-  slots: CalendarClock,
+  digilocker: FileLock2,
   weekend: CalendarCheck,
   online: OnlineIcon,
   job: BriefcaseBusiness,

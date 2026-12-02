@@ -7,7 +7,12 @@ import Aurora from "@/components/Aurora";
 export default function LegalPage({ title, sections }: { title: string; sections: { h: string; p: string }[] }) {
   return (
     <>
-      <PageHero title={title} image={heroImages("legal")} crumbs={[{ label: "Home", href: "/" }, { label: title }]} />
+      <PageHero title={title} image={heroImages("legal")}
+        captions={[
+          { title: "Your privacy matters", text: "How we collect, use and protect the details you share with us." },
+          { title: "Clear and transparent", text: "The terms that apply when you use this website and our counselling services." },
+          { title: "Questions? We're here", text: "Contact our team any time if anything on this page is unclear." },
+        ]} crumbs={[{ label: "Home", href: "/" }, { label: title }]} />
       <section className="section relative isolate overflow-hidden bg-tint">
         <Aurora />
         <ParticlesBg />

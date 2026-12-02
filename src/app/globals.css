@@ -145,6 +145,8 @@
 /* Slow zoom on hero photos */
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12); } }
 .animate-kenburns { animation: kenburns 6s ease-out both; }
+@keyframes slide-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.animate-slide-progress { animation: slide-progress linear forwards; transform-origin: left; }
 
 /* Infinite ribbon (duplicate the content once; pauses on hover) */
 @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }

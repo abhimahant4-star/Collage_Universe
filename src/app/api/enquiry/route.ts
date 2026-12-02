@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   if (input.website) return json({ ok: true, reference: "ENQ-RECEIVED" });
 
   const fieldErrors = validateEnquiry(input);
-  if (input.college && !getCollege(input.college)) fieldErrors.college = "Please choose a college from the list.";
+  if (input.college && !getCollege(input.college)) fieldErrors.college = "Please choose a university from the list.";
   if (input.course && !courses.some((c) => c.id === input.course)) fieldErrors.course = "Please choose a course from the list.";
   if (Object.keys(fieldErrors).length) {
     return json({ ok: false, error: "Please correct the highlighted fields.", fieldErrors }, 422);

@@ -81,7 +81,7 @@ export default function ProgramExplorer({ programs }: { programs: ProgramCard[] 
                   {p.universities.map((u) => (
                     <li key={u.slug}>
                       <Link
-                        href={`/colleges/${u.slug}#fees`}
+                        href={`/universities/${u.slug}#fees`}
                         title={u.name}
                         className="flex h-8 items-center rounded-md bg-white px-2 ring-1 ring-line hover:ring-royal"
                       >
@@ -122,7 +122,7 @@ export default function ProgramExplorer({ programs }: { programs: ProgramCard[] 
             {showAll ? "Show fewer programmes" : `Show all ${all.length} ${tab.toLowerCase()} programmes`}
           </button>
         )}
-        <Link href="/colleges" className="btn-outline">
+        <Link href="/universities" className="btn-outline">
           Compare all programmes & fees <ArrowRight className="size-4" aria-hidden />
         </Link>
       </div>

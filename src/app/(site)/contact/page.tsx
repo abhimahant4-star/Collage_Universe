@@ -11,7 +11,7 @@ import Aurora from "@/components/Aurora";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Contact ${site.name} for admission guidance. Call, email or send an enquiry and an advisor will help you choose the right college and course.`,
+  description: `Contact ${site.name} for admission guidance. Call, email or send an enquiry and a counsellor will help you choose the right university and course.`,
   alternates: { canonical: "/contact" },
   openGraph: { title: `Contact ${site.name}`, url: "/contact" },
 };
@@ -29,8 +29,13 @@ export default function ContactPage() {
     <>
       <PageHero
         title="Contact Us"
-        text="Have a question about colleges, courses or admissions? Reach out — we're happy to help."
+        text="Have a question about universities, courses or admissions? Reach out — we're happy to help."
         image={heroImages("contact")}
+        captions={[
+          { title: "Talk to a counsellor 24×7", text: "Have a question about universities, courses or admissions? Reach out — we're happy to help." },
+          { title: "Call, WhatsApp or email", text: "Choose the way that suits you — our team replies quickly, day or night." },
+          { title: "Free admission guidance", text: "Get help with eligibility, fees, documents and the right online programme for you." },
+        ]}
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
       />
 

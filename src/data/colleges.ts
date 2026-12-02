@@ -13,7 +13,7 @@ import { inr } from "@/lib/format";
  *  institution has provided them.
  *
  *  To add a college: append an entry to `universityData` in universities.ts.
- *  Its page is generated at /colleges/<slug> and it appears in menus, search
+ *  Its page is generated at /universities/<slug> and it appears in menus, search
  *  and enquiry forms automatically.
  * ─────────────────────────────────────────────────────────────────────────────
  */
@@ -48,6 +48,8 @@ export type CollegeInput = {
   recognition?: string;
   /** Unsplash photo id or a full URL / path under /public */
   image: string;
+  /** Optional photo for listing cards (defaults to the first campus photo). */
+  cover?: string;
   /** Optional logo path under /public. Falls back to a monogram. */
   logo?: string;
   /** Campus photo gallery (first photo is also used as the page header). */
@@ -105,17 +107,17 @@ export type College = Omit<CollegeInput, "courses" | "admission" | "image" | "hi
 /** Stock campus photos for fictional sample colleges (Unsplash licence). */
 const STOCK_CAMPUS = [
   ["1562774053-701939374585", "Academic building"],
-  ["1541339907198-e08756dedf3f", "Main campus building"],
+  ["1790339611806-1f50a1c443a6", "Main campus building"],
   ["1607237138185-eedd9c632b0b", "Campus block"],
   ["1498243691581-b145c3f54a5a", "Campus grounds"],
-  ["1564981797816-1043664bf78d", "College building"],
+  ["1564981797816-1043664bf78d", "University building"],
   ["1592280771190-3e2e4d571952", "Campus walkway"],
   ["1606761568499-6d2451b23c66", "Campus quadrangle"],
   ["1519452635265-7b1fbfd1e4e0", "Campus building"],
   ["1546410531-bb4caa6b424d", "Students on campus"],
   ["1427504494785-3a9ca7044f45", "Lecture hall"],
   ["1521587760476-6c12a4b040da", "Library"],
-  ["1524178232363-1fb2b075b655", "Classroom"],
+  ["1635246550194-11af93a2763f", "Classroom"],
 ] as const;
 
 function sampleCampus(c: { image: string; name: string; slug: string }): CampusPhoto[] {
@@ -135,7 +137,7 @@ const unsplash = (id: string) =>
 const defaultAdmission: AdmissionInfo = {
   process: [
     { title: "Submit an enquiry", text: "Share your details and the programme you are interested in using the enquiry form." },
-    { title: "Counselling call", text: "An admission advisor contacts you to explain eligibility, fees and the application timeline." },
+    { title: "Counselling call", text: "An admission counsellor contacts you to explain eligibility, fees and the application timeline." },
     { title: "Apply & submit documents", text: "Complete the institution's application form and submit the required documents." },
     { title: "Selection & confirmation", text: "Selection is made as per institution norms. Pay the admission fee to confirm your seat." },
   ],
@@ -167,19 +169,19 @@ const defaultFaqs = (c: CollegeInput, hasFees: boolean, hasEbd: boolean): Faq[] 
   },
   {
     q: `What is the eligibility for admission to ${c.shortName}?`,
-    a: "Eligibility depends on the programme. Each course card lists the general eligibility criteria; our advisors can confirm the exact requirements for your qualification.",
+    a: "Eligibility depends on the programme. Each course card lists the general eligibility criteria; our counsellors can confirm the exact requirements for your qualification.",
   },
   {
     q: "What is the fee structure?",
     a: hasFees
       ? `The complete programme-wise fee structure is listed in the Fee Structure section above. You can pay per semester, annually or as a one-time lump sum.${hasEbd ? " Early Bird Discount (EBD) fees are shown separately." : ""} Administrative charges such as registration and examination fees are listed below the fee table.`
-      : "Fees vary by programme and may change each year. Submit an enquiry and an advisor will share the current fee details.",
+      : "Fees vary by programme and may change each year. Submit an enquiry and a counsellor will share the current fee details.",
   },
   ...(c.mode === "Online"
     ? [
         {
           q: "Are these programmes online?",
-          a: `Yes — ${c.shortName} programmes listed here are offered in online mode. Our advisors can explain the learning and examination process during your counselling call.`,
+          a: `Yes — ${c.shortName} programmes listed here are offered in online mode. Our counsellors can explain the learning and examination process during your counselling call.`,
         },
       ]
     : [
@@ -233,7 +235,7 @@ const sampleData: CollegeInput[] = [
     slug: "riverstone-school-of-management",
     name: "Riverstone School of Management",
     shortName: "Riverstone SOM",
-    type: "College",
+    type: "University",
     city: "Hyderabad",
     state: "Telangana",
     featured: true,
@@ -243,7 +245,7 @@ const sampleData: CollegeInput[] = [
     intro:
       "A business school offering undergraduate and postgraduate management and commerce programmes with case-based teaching.",
     overview: [
-      "Riverstone School of Management is a placeholder profile for a management college. Describe its teaching methodology, industry engagement and student experience here.",
+      "Riverstone School of Management is a placeholder profile for a management university. Describe its teaching methodology, industry engagement and student experience here.",
       "Programmes focus on business fundamentals, communication and analytical skills through case studies, presentations and live projects.",
     ],
     history: "Add a short, verified history of the institution here.",
@@ -288,10 +290,10 @@ const sampleData: CollegeInput[] = [
     courses: ["bpharm", "mpharm", "dpharm", "bsc-nursing", "bpt", "bmlt"],
   },
   {
-    slug: "greenvale-college-of-arts-and-science",
-    name: "Greenvale College of Arts & Science",
-    shortName: "Greenvale College",
-    type: "College",
+    slug: "greenvale-university-of-arts-and-science",
+    name: "Greenvale University of Arts & Science",
+    shortName: "Greenvale University",
+    type: "University",
     city: "Kochi",
     state: "Kerala",
     featured: true,
@@ -299,10 +301,10 @@ const sampleData: CollegeInput[] = [
     brandColor: "#15803D",
     tagline: "Broad-based learning in the arts, sciences and commerce.",
     intro:
-      "An arts and science college offering undergraduate and postgraduate programmes in the humanities, sciences and commerce.",
+      "An arts and science university offering undergraduate and postgraduate programmes in the humanities, sciences and commerce.",
     overview: [
-      "Greenvale College of Arts & Science is a placeholder profile. Describe its academic departments, learning environment and extracurricular life here.",
-      "The college offers a balanced mix of theory, laboratory work and co-curricular activities.",
+      "Greenvale University of Arts & Science is a placeholder profile. Describe its academic departments, learning environment and extracurricular life here.",
+      "The university offers a balanced mix of theory, laboratory work and co-curricular activities.",
     ],
     history: "Add a short, verified history of the institution here.",
     highlights: [
@@ -316,10 +318,10 @@ const sampleData: CollegeInput[] = [
     courses: ["ba-english", "ba-psychology", "ma-english", "bsc-pcm", "bsc-maths", "msc-chemistry", "bcom", "mcom"],
   },
   {
-    slug: "highpoint-engineering-college",
-    name: "Highpoint Engineering College",
+    slug: "highpoint-engineering-university",
+    name: "Highpoint Engineering University",
     shortName: "Highpoint Engineering",
-    type: "College",
+    type: "University",
     city: "Jaipur",
     state: "Rajasthan",
     featured: true,
@@ -327,9 +329,9 @@ const sampleData: CollegeInput[] = [
     brandColor: "#B45309",
     tagline: "Core engineering skills for tomorrow's builders and innovators.",
     intro:
-      "An engineering college offering B.Tech and diploma programmes in core and computing branches, with well-equipped workshops and labs.",
+      "An engineering university offering B.Tech and diploma programmes in core and computing branches, with well-equipped workshops and labs.",
     overview: [
-      "Highpoint Engineering College is a placeholder profile. Describe the college's departments, laboratories and approach to engineering education here.",
+      "Highpoint Engineering University is a placeholder profile. Describe the university's departments, laboratories and approach to engineering education here.",
       "Students gain practical exposure through workshops, mini-projects and technical festivals.",
     ],
     history: "Add a short, verified history of the institution here.",
@@ -344,19 +346,19 @@ const sampleData: CollegeInput[] = [
     courses: ["btech-cse", "btech-me", "btech-civil", "btech-ece", "diploma-engg"],
   },
   {
-    slug: "heritage-valley-college-of-education",
-    name: "Heritage Valley College of Education",
-    shortName: "Heritage Valley College",
-    type: "College",
+    slug: "heritage-valley-university-of-education",
+    name: "Heritage Valley University of Education",
+    shortName: "Heritage Valley University",
+    type: "University",
     city: "Lucknow",
     state: "Uttar Pradesh",
     image: "1580582932707-520aed937b7b",
     brandColor: "#9D174D",
     tagline: "Shaping thoughtful, well-trained teachers.",
     intro:
-      "A teacher-education college offering B.Ed, M.Ed and D.El.Ed programmes along with selected arts programmes.",
+      "A teacher-education university offering B.Ed, M.Ed and D.El.Ed programmes along with selected arts programmes.",
     overview: [
-      "Heritage Valley College of Education is a placeholder profile for a teacher-training college. Describe its teaching-practice arrangements and academic approach here.",
+      "Heritage Valley University of Education is a placeholder profile for a teacher-training university. Describe its teaching-practice arrangements and academic approach here.",
       "Programmes combine educational theory with classroom observation and supervised teaching practice.",
     ],
     history: "Add a short, verified history of the institution here.",
@@ -401,19 +403,19 @@ const sampleData: CollegeInput[] = [
     courses: ["bpharm", "dpharm", "mpharm", "bmlt", "bpt"],
   },
   {
-    slug: "westbrook-college-of-science-and-humanities",
-    name: "Westbrook College of Science & Humanities",
-    shortName: "Westbrook College",
-    type: "College",
+    slug: "westbrook-university-of-science-and-humanities",
+    name: "Westbrook University of Science & Humanities",
+    shortName: "Westbrook University",
+    type: "University",
     city: "Kolkata",
     state: "West Bengal",
     image: "1546410531-bb4caa6b424d",
     brandColor: "#6D28D9",
     tagline: "Curiosity-driven learning in the sciences and humanities.",
     intro:
-      "A college offering science, humanities and media programmes, encouraging research aptitude and critical thinking.",
+      "A university offering science, humanities and media programmes, encouraging research aptitude and critical thinking.",
     overview: [
-      "Westbrook College of Science & Humanities is a placeholder profile. Describe its departments, research activities and student life here.",
+      "Westbrook University of Science & Humanities is a placeholder profile. Describe its departments, research activities and student life here.",
       "Students engage in laboratory work, seminars, field visits and departmental projects.",
     ],
     history: "Add a short, verified history of the institution here.",
@@ -457,12 +459,12 @@ function build(input: CollegeInput, sample: boolean): College {
     ...(hasFees ? [`Fees from ${inr(minSemesterFee!)} per semester`, "Pay per semester, annually or as a lump sum"] : ["Fee structure shared on request"]),
     ...(hasEbd ? ["Early Bird Discount (EBD) on fees"] : []),
     ...(input.mode === "Online" ? ["Study online — learn from anywhere"] : []),
-    "Free admission guidance from our advisors",
+    "Free admission guidance from our counsellors",
   ];
 
   return {
     ...input,
-    image: unsplash(input.campus?.[0]?.src ?? input.image),
+    image: unsplash(input.cover ?? input.campus?.[0]?.src ?? input.image),
     campus: input.campus?.length ? input.campus : sampleCampus(input),
     location: `${input.city}, ${input.state}`,
     courses,

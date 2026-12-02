@@ -46,25 +46,25 @@ export default function Footer() {
         <FooterCol title="Quick Links" className="lg:col-span-2">
           <FooterLink href="/">Home</FooterLink>
           <FooterLink href="/about">About Us</FooterLink>
-          <FooterLink href="/colleges">All Colleges</FooterLink>
+          <FooterLink href="/universities">All Universities</FooterLink>
           <FooterLink href="/contact">Contact Us</FooterLink>
           <FooterLink href="/contact#enquiry">Apply Now</FooterLink>
         </FooterCol>
 
-        <FooterCol title="Colleges" className="lg:col-span-3">
+        <FooterCol title="Universities" className="lg:col-span-3">
           {colleges.slice(0, 7).map((c) => (
-            <FooterLink key={c.slug} href={`/colleges/${c.slug}`}>
+            <FooterLink key={c.slug} href={`/universities/${c.slug}`}>
               {c.name}
             </FooterLink>
           ))}
-          <FooterLink href="/colleges">View all {colleges.length} colleges →</FooterLink>
+          <FooterLink href="/universities">View all {colleges.length} universities →</FooterLink>
         </FooterCol>
 
         <div className="grid gap-10 sm:col-span-2 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-1 lg:gap-8">
           <FooterCol title="Popular Courses">
             <div className="flex flex-wrap gap-2">
               {popularCourses.map((c) => (
-                <Link key={c.id} href={`/colleges?course=${c.id}`} className="rounded-full border border-white/15 px-3 py-1.5 text-xs hover:border-gold hover:text-gold">
+                <Link key={c.id} href={`/universities?course=${c.id}`} className="rounded-full border border-white/15 px-3 py-1.5 text-xs hover:border-gold hover:text-gold">
                   {c.label}
                 </Link>
               ))}

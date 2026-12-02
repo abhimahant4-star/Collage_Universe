@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import ParticlesBg from "./ParticlesBg";
-import HeroBackdrop from "./HeroBackdrop";
+import HeroBackdrop, { HeroCaption, HeroSlides, type HeroCaptionItem } from "./HeroBackdrop";
 import type { College } from "@/data/colleges";
 
 export function SectionHeading({
@@ -104,28 +104,36 @@ export function PageHero({
   text,
   image,
   crumbs,
+  captions,
   children,
 }: {
   title: string;
   text?: string;
+  /** Text that changes with each header photo (shown instead of `text`). */
+  captions?: HeroCaptionItem[];
   /** One photo or a list of photos for the header slideshow. */
   image: string | readonly string[];
   crumbs: { label: string; href?: string }[];
   children?: React.ReactNode;
 }) {
+  const images = typeof image === "string" ? [image] : [...image];
   return (
+    <HeroSlides count={images.length}>
     <section className="relative isolate overflow-hidden bg-navy">
-      <HeroBackdrop images={typeof image === "string" ? [image] : [...image]} label={`${title} photos`} />
+      <HeroBackdrop images={images} label={`${title} slides`} />
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy/85 via-navy/45 to-transparent" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-navy/60 to-transparent" aria-hidden />
       <ParticlesBg variant="dark" />
       <div className="container-x pb-24 pt-20 sm:pb-28 sm:pt-24 lg:pb-32 lg:pt-28">
         <Breadcrumbs items={crumbs} />
         <h1 className="animate-rise mt-4 max-w-3xl font-display text-4xl font-bold text-white [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-5xl">{title}</h1>
-        {text && <p className="animate-rise mt-4 max-w-2xl text-lg text-white/90 [animation-delay:80ms] [text-shadow:0_1px_10px_rgb(0_0_0/0.4)]">{text}</p>}
+        {captions?.length ? (
+          <HeroCaption items={captions} className="animate-rise mt-5 [animation-delay:80ms]" />
+        ) : text && <p className="animate-rise mt-4 max-w-2xl text-lg text-white/90 [animation-delay:80ms] [text-shadow:0_1px_10px_rgb(0_0_0/0.4)]">{text}</p>}
         {children}
       </div>
     </section>
+    </HeroSlides>
   );
 }
 

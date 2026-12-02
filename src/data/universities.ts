@@ -54,14 +54,14 @@ export const universityData: CollegeInput[] = [
     state: "Punjab",
     featured: true,
     recognition: "Entitled by UGC",
-    image: "1513258496099-48168024aec0",
+    image: "1637589308599-3478cc55510d",
     brandColor: "#C2410C",
     tagline: "Online UG, PG and diploma programmes from Lovely Professional University.",
     intro:
       "Online undergraduate, postgraduate and diploma programmes from Lovely Professional University, with semester, annual and lump-sum fee options.",
     overview: [
       "LPU Online offers online degree and diploma programmes from Lovely Professional University, Punjab. Programmes cover management, computer applications, commerce, arts and science.",
-      "Compare programmes and fees below, then send an enquiry — our advisors will help you with eligibility, documents and the application process.",
+      "Compare programmes and fees below, then send an enquiry — our counsellors will help you with eligibility, documents and the application process.",
     ],
     courses: [
       { id: "bba", fees: fee(20400, 40800, 122400) },
@@ -83,6 +83,7 @@ export const universityData: CollegeInput[] = [
   },
   {
     slug: "guru-kashi-university",
+    cover: "/campus/guru-kashi-university/cover.webp",
     campus: [
       {
         "src": "/campus/guru-kashi-university/2.webp",
@@ -121,11 +122,11 @@ export const universityData: CollegeInput[] = [
       "Guru Kashi University offers undergraduate, diploma and postgraduate programmes in management, computer applications, commerce, arts and education.",
     overview: [
       "Guru Kashi University, Talwandi Sabo (Punjab), offers a range of UG, PG and one-year diploma programmes, including BBA, BCA, MBA, MCA and several M.A. programmes.",
-      "Send an enquiry for the latest fee structure — our advisors will share programme fees and help you with the admission process.",
+      "Send an enquiry for the latest fee structure — our counsellors will share programme fees and help you with the admission process.",
     ],
     courses: ["bba", "ba", "bca", "dba", "dca", "decce", "mba", "mca", "mcom", "ma-english", "ma-history", "ma-sociology", "ma-hindi", "ma-economics", "ma-polsci"],
     adminCharges: standardCharges,
-    feeNotes: ["Programme fees are shared on request. Submit an enquiry and an advisor will send you the current fee structure."],
+    feeNotes: ["Programme fees are shared on request. Submit an enquiry and a counsellor will send you the current fee structure."],
   },
   {
     slug: "cu-online",
@@ -164,14 +165,14 @@ export const universityData: CollegeInput[] = [
     city: "Mohali",
     state: "Punjab",
     featured: true,
-    image: "1531545514256-b1400bc00f31",
+    image: "1675664535418-959dd68004fd",
     brandColor: "#B91C1C",
     tagline: "Online degrees from Chandigarh University, with early bird fee discounts.",
     intro:
       "Online UG and PG programmes from Chandigarh University, including Microsoft-certified BBA, BCA and MCA options, with Early Bird Discount (EBD) on fees.",
     overview: [
       "CU Online offers online programmes from Chandigarh University, Punjab — including BBA, BCA, MBA, MCA, M.Sc Data Science and journalism programmes, plus Microsoft and PwC certification tracks.",
-      "Fees are listed both without and with Early Bird Discount (EBD). Send an enquiry and our advisors will confirm the discount available on your admission date.",
+      "Fees are listed both without and with Early Bird Discount (EBD). Send an enquiry and our counsellors will confirm the discount available on your admission date.",
     ],
     courses: [
       { id: "bba", fees: fee(30833, 61666, 184998, [23125, 46250, 138749]) },
@@ -241,14 +242,14 @@ export const universityData: CollegeInput[] = [
     state: "Punjab",
     featured: true,
     recognition: "UGC Entitled Degree",
-    image: "1517486808906-6ca8b3f04846",
+    image: "1558023598-0afa967eac90",
     brandColor: "#1D4F91",
     tagline: "Affordable online UG and PG degrees from Desh Bhagat University.",
     intro:
       "Online undergraduate and postgraduate programmes from Desh Bhagat University, including BBA, B.Com, MBA, MCA and M.A. programmes at affordable fees.",
     overview: [
       "DBU Online offers online degree programmes from Desh Bhagat University, Punjab, in management, commerce, computer applications, journalism, library science and the humanities.",
-      "Compare programmes and fees below, then send an enquiry — our advisors will guide you through eligibility and the admission process.",
+      "Compare programmes and fees below, then send an enquiry — our counsellors will guide you through eligibility and the admission process.",
     ],
     courses: [
       { id: "bba", fees: fee(19000, 38000, 114000) },

@@ -4,7 +4,7 @@ import { colleges } from "@/data/colleges";
 import ScrollReveal from "./ScrollReveal";
 import MobileActionBar from "./MobileActionBar";
 
-const collegeLinks = colleges.map((c) => ({ href: `/colleges/${c.slug}`, name: c.name, city: c.city }));
+const collegeLinks = colleges.map((c) => ({ href: `/universities/${c.slug}`, name: c.name, city: c.city }));
 
 /** Public website chrome: header, footer and skip link. */
 export default function SiteChrome({ children }: { children: React.ReactNode }) {

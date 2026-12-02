@@ -8,7 +8,7 @@ export type EnquiryInput = {
   college: string; // college slug, or "" for undecided
   course: string; // course id, or "" for undecided
   message: string;
-  /** Page the enquiry was submitted from, e.g. "/colleges/xyz" */
+  /** Page the enquiry was submitted from, e.g. "/universities/xyz" */
   source: string;
   /** Honeypot — must stay empty (bots fill it in). */
   website?: string;

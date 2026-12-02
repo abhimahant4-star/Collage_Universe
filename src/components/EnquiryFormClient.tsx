@@ -106,7 +106,7 @@ export default function EnquiryFormClient({ options, defaultCollege = "", compac
         <CircleCheck className="mx-auto size-12 text-success" aria-hidden />
         <p className="mt-3 font-display text-xl font-semibold text-navy">Thank you, {values.name.trim().split(" ")[0]}!</p>
         <p className="mt-2 text-sm text-muted">
-          Your enquiry has been received. An admission advisor will contact you on <strong className="text-ink">{values.mobile}</strong> shortly.
+          Your enquiry has been received. An admission counsellor will contact you on <strong className="text-ink">{values.mobile}</strong> shortly.
         </p>
         <p className="mt-3 text-xs text-muted">
           Reference: <span className="font-mono font-semibold text-ink">{status.reference}</span>
@@ -164,7 +164,7 @@ export default function EnquiryFormClient({ options, defaultCollege = "", compac
       <div className={compact ? "grid gap-4" : "grid gap-4 sm:grid-cols-2"}>
         <div>
           <label htmlFor={`${uid}-college`} className="field-label">
-            Interested College / University
+            Interested University
           </label>
           <select {...f("college")} className="field pr-9" value={values.college} onChange={(e) => set("college", e.target.value)}>
             <option value="">Not decided yet</option>

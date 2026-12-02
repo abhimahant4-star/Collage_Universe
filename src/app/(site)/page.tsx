@@ -4,9 +4,11 @@ import {
   ArrowRight,
   BadgeCheck,
   BellRing,
+  BookOpen,
   BriefcaseBusiness,
   CalendarCheck,
   CheckCircle2,
+  ClipboardCheck,
   Clock,
   FileText,
   Globe,
@@ -17,9 +19,9 @@ import {
   Landmark,
   Lightbulb,
   Linkedin,
-  Mail,
   MessageCircle,
   MessagesSquare,
+  MonitorPlay,
   Phone,
   PhoneCall,
   Quote,
@@ -33,12 +35,15 @@ import ParticlesBg from "@/components/ParticlesBg";
 import Aurora from "@/components/Aurora";
 import CountUp from "@/components/CountUp";
 import LearningMockup from "@/components/LearningMockup";
+import RecognitionStrip from "@/components/RecognitionStrip";
+import AlumniLogos from "@/components/AlumniLogos";
+import DigiLockerBand from "@/components/DigiLockerBand";
 import HeroSlider, { type Slide } from "@/components/home/HeroSlider";
 import ProgramExplorer, { type ProgramCard } from "@/components/home/ProgramExplorer";
 import { CollegeLogo, FaqList, SectionHeading } from "@/components/ui";
 import { benefitIcons } from "@/components/icons";
 import { colleges, imageUrl } from "@/data/colleges";
-import { cardImage, courseImage } from "@/data/images";
+import { cardImage, courseImage, heroPhoto } from "@/data/images";
 import { admissionSteps, benefits, homeFaqs, studyFlow, testimonials } from "@/data/content";
 import { site } from "@/data/site";
 import { inr } from "@/lib/format";
@@ -72,7 +77,8 @@ const programs: ProgramCard[] = Array.from(new Set(partners.flatMap((u) => u.cou
 
 const slides: Slide[] = [
   {
-    image: imageUrl("1588196749597-9ff075ee6b5b"),
+    image: heroPhoto("1790339613413-4908b5e9faff"),
+    position: "65% 30%",
     eyebrow: "Admissions open · Online UG, PG & diploma",
     title: "Earn a UGC-entitled online degree",
     highlight: "from top universities.",
@@ -81,7 +87,8 @@ const slides: Slide[] = [
     cta: { label: "Explore Programmes", href: "#programmes" },
   },
   {
-    image: imageUrl("1600880292203-757bb62b4baf"),
+    image: heroPhoto("1635246500840-4e3358bcd50d"),
+    position: "60% 50%",
     eyebrow: "Recognised like a regular degree",
     title: "Valid for government jobs",
     highlight: "& higher studies.",
@@ -90,16 +97,18 @@ const slides: Slide[] = [
     cta: { label: "Know More", href: "#recognition" },
   },
   {
-    image: imageUrl("1610484826967-09c5720778c7"),
+    image: heroPhoto("1675664535418-959dd68004fd"),
+    position: "62% 40%",
     eyebrow: "Learn while you earn",
-    title: "Flexible classes,",
+    title: "Study online,",
     highlight: "weekend exams.",
-    text: "Choose class slots that suit you, submit assignments online and take exams on Saturdays and Sundays — without leaving your job.",
-    points: ["Flexible class slots", "Assignments & tasks online", "Exams on weekends", "Job assistance"],
+    text: "Attend classes online, submit assignments from home and take exams on Saturdays and Sundays — without leaving your job.",
+    points: ["Online classes", "Assignments & tasks online", "Exams on weekends", "Degree on DigiLocker"],
     cta: { label: "How It Works", href: "#how-it-works" },
   },
   {
-    image: imageUrl("1552664730-d307ca884978"),
+    image: heroPhoto("1577962917302-cd874c4e31d2"),
+    position: "60% 40%",
     eyebrow: "Beyond admission",
     title: "Job assistance &",
     highlight: "24×7 support.",
@@ -118,17 +127,26 @@ const careerSupport = [
 ];
 
 const supportFeatures = [
-  { img: "1610484826967-09c5720778c7", Icon: Clock, title: "Help at any hour", text: "Questions about courses, fees or deadlines answered 24×7." },
-  { img: "1522202176988-66273c2fd55f", Icon: MessageCircle, title: "WhatsApp support", text: "Message us any time and get quick replies." },
-  { img: "1573497019940-1c28c88b4f3e", Icon: PhoneCall, title: "Call support", text: "Talk directly to an advisor for personal help." },
-  { img: "1516321318423-f06f85e504b3", Icon: Mail, title: "Email support", text: "Share documents and queries and track our response." },
+  { img: "1654063841940-76939eeb1c73", Icon: Clock, title: "Help at any hour", text: "Questions about courses, fees or deadlines answered 24×7." },
+  { img: "1770627016447-cb9d29ed0398", Icon: PhoneCall, title: "Call & WhatsApp support", text: "Call or message a counsellor any time for quick, personal help." },
+  { img: "1675664534136-51375fb40129", Icon: MonitorPlay, title: "LMS support", text: "Help with the Learning Management System — lectures, e-books and assignments." },
+  { img: "1757877151735-e48f41c26393", Icon: ClipboardCheck, title: "Exam support", text: "Guidance on exam dates, admit cards, online exams and results." },
   { img: "1434030216411-0b793f4b4173", Icon: BellRing, title: "Admission updates", text: "Stay informed about your application status." },
   { img: "1501504905252-473c47e087f8", Icon: IndianRupee, title: "Fee & document help", text: "Guidance on payment options and paperwork." },
 ];
 
+const ugcBenefits = [
+  { img: "1790339611806-1f50a1c443a6", Icon: GraduationCap, title: "Equal to a regular degree", text: "UGC treats online degrees from entitled universities as equivalent to on-campus degrees." },
+  { img: "1771244702701-6c9edac63255", Icon: Landmark, title: "Valid for government jobs", text: "Apply for central and state government jobs with your UGC-entitled online degree." },
+  { img: "1757877151735-e48f41c26393", Icon: FileText, title: "Eligible for competitive exams", text: "Sit for UPSC, SSC, banking, state PSC and other exams that need a recognised degree." },
+  { img: "1544456203-0af5a69f5789", Icon: BookOpen, title: "Higher studies & PhD", text: "Use your degree for admission to PG programmes, M.Phil and PhD in India." },
+  { img: "1675664534136-51375fb40129", Icon: Globe, title: "Recognised abroad", text: "Get your degree evaluated by WES for study, work or immigration in the USA & Canada." },
+  { img: "1686249959385-ee6c7dcdf0ec", Icon: TrendingUp, title: "Promotions & private jobs", text: "Employers accept UGC-entitled degrees for hiring, increments and promotions." },
+];
+
 const whyOnline = [
   { image: "1488190211105-8b0e65b80b4e", Icon: BriefcaseBusiness, title: "Work and study together", text: "Keep your job and income while earning your degree." },
-  { image: "1552664730-d307ca884978", Icon: TrendingUp, title: "Better career growth", text: "Qualify for promotions, higher pay and government jobs." },
+  { image: "1577962917302-cd874c4e31d2", Icon: TrendingUp, title: "Better career growth", text: "Qualify for promotions, higher pay and government jobs." },
   { image: "1499951360447-b19be8fe80f5", Icon: Lightbulb, title: "Learn job-ready skills", text: "Industry-relevant programmes you can apply at work right away." },
 ];
 
@@ -148,7 +166,7 @@ export default function HomePage() {
             <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:flex lg:flex-wrap">
               {partners.map((u) => (
                 <li key={u.slug} className="[&_span]:w-full [&_span]:justify-center lg:[&_span]:w-auto">
-                  <Link href={`/colleges/${u.slug}`} aria-label={u.name} className="block transition-transform hover:-translate-y-0.5">
+                  <Link href={`/universities/${u.slug}`} aria-label={u.name} className="block transition-transform hover:-translate-y-0.5">
                     <CollegeLogo college={u} size="md" />
                   </Link>
                 </li>
@@ -163,7 +181,7 @@ export default function HomePage() {
         <div className="container-x">
           <dl data-reveal className="card grid grid-cols-2 gap-y-6 p-6 shadow-[var(--shadow-lift)] sm:p-8 lg:grid-cols-4 lg:divide-x lg:divide-line">
             {[
-              { Icon: University, value: <CountUp to={partners.length} />, label: "Partner universities" },
+              { Icon: University, value: <CountUp to={colleges.length} />, label: "Partner universities" },
               { Icon: GraduationCap, value: <CountUp to={totalProgrammes} suffix="+" />, label: "Online programmes" },
               { Icon: CalendarCheck, value: "Sat–Sun", label: "Weekend exams" },
               { Icon: Headphones, value: "24×7", label: "Student support" },
@@ -181,6 +199,9 @@ export default function HomePage() {
           </dl>
         </div>
       </section>
+
+      {/* Recognition: UGC, NAAC, WES, UG & PG */}
+      <RecognitionStrip />
 
       {/* 3. Partner universities with logos */}
       <section className="section relative isolate overflow-hidden bg-tint">
@@ -210,7 +231,7 @@ export default function HomePage() {
                   <p className="mt-4 text-sm text-muted">
                     {u.hasFees ? <>Fees from <strong className="text-navy">{inr(u.minSemesterFee!)}</strong> / semester</> : "Fees on request"}
                   </p>
-                  <Link href={`/colleges/${u.slug}`} className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-royal hover:underline">
+                  <Link href={`/universities/${u.slug}`} className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-royal hover:underline">
                     View programmes & fees <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
                   </Link>
                 </div>
@@ -236,19 +257,19 @@ export default function HomePage() {
 
       {/* Free career counselling (enquiry form) */}
       <section id="enquiry-section" className="section relative isolate scroll-mt-24 overflow-hidden bg-navy">
-        <Image src={imageUrl("1522202176988-66273c2fd55f")} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
+        <Image src={imageUrl("1637589316488-6d4c41b335cd")} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
         <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/90 to-royal/40" aria-hidden />
         <ParticlesBg variant="dark" />
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
           <div data-reveal="left">
             <p className="eyebrow text-gold"><span className="h-px w-6 bg-gold" aria-hidden /> Free career counselling</p>
             <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Not sure which online degree is right for you?</h2>
-            <p className="mt-5 text-lg text-slate-300">Share a few details and a {site.name} advisor will call you back — free, with honest advice and no pressure.</p>
+            <p className="mt-5 text-lg text-slate-300">Share a few details and a {site.name} counsellor will call you back — free, with honest advice and no pressure.</p>
             <ul className="mt-8 grid gap-3">
               {[
-                { img: "1573497019940-1c28c88b4f3e", Icon: Headphones, t: "Talk to our counsellor", d: "One-to-one guidance on the right programme and university for you." },
+                { img: "1770627016447-cb9d29ed0398", Icon: Headphones, t: "Talk to our counsellor", d: "One-to-one guidance on the right programme and university for you." },
                 { img: "1501504905252-473c47e087f8", Icon: IndianRupee, t: "Compare fees & universities", d: "Side-by-side fees, payment options and early bird discounts." },
-                { img: "1600880292203-757bb62b4baf", Icon: Landmark, t: "Check government-job validity", d: "We help you confirm UGC entitlement before you enrol." },
+                { img: "1770626899426-baed57609a30", Icon: Landmark, t: "Check government-job validity", d: "We help you confirm UGC entitlement before you enrol." },
               ].map((x, i) => (
                 <li key={x.t} data-reveal style={delay(i, 90)} className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-3 pr-4 backdrop-blur transition-colors hover:border-gold/60 hover:bg-white/10">
                   <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl shadow-sm ring-1 ring-white/20">
@@ -286,7 +307,7 @@ export default function HomePage() {
             <div className="animate-float absolute -left-4 -top-5 z-10 hidden items-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-navy shadow-lg sm:flex">
               <BadgeCheck className="size-4" aria-hidden /> 100% free counselling
             </div>
-            <AdmissionEnquiryForm title="Sign up for free career counselling" subtitle="Tell us what you want to study — an expert advisor will call you back." />
+            <AdmissionEnquiryForm title="Sign up for free career counselling" subtitle="Tell us what you want to study — an expert counsellor will call you back." />
           </div>
         </div>
       </section>
@@ -330,7 +351,7 @@ export default function HomePage() {
           <p data-reveal className="text-center font-display text-3xl font-bold text-white sm:text-4xl">{site.name}: your partner in online education</p>
           <dl className="mt-12 grid grid-cols-2 gap-8 lg:grid-cols-4">
             {[
-              { v: <CountUp to={partners.length} />, l: "Partner universities" },
+              { v: <CountUp to={colleges.length} />, l: "Partner universities" },
               { v: <CountUp to={totalProgrammes} suffix="+" />, l: "Online programmes" },
               { v: <CountUp to={new Set(partners.flatMap((p) => p.categories)).size} />, l: "Education streams covered" },
               { v: "24×7", l: "Counselling & support" },
@@ -344,6 +365,38 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Benefits of a UGC-entitled degree */}
+      <section id="ugc-benefits" className="section relative isolate scroll-mt-28 overflow-hidden bg-tint-warm">
+        <Aurora flip />
+        <ParticlesBg />
+        <div className="container-x">
+          <div data-reveal className="flex flex-col items-center text-center">
+            <span className="mb-5 grid h-20 w-20 place-items-center rounded-2xl bg-white p-2 shadow-[var(--shadow-lift)] ring-1 ring-line">
+              {/* eslint-disable-next-line @next/next/no-img-element -- UGC logo */}
+              <img src="/logos/ugc.png" alt="University Grants Commission (UGC) logo" className="h-full w-auto object-contain" />
+            </span>
+            <SectionHeading eyebrow="Benefits of UGC" title="Why a UGC-entitled online degree matters" text="Under the UGC (Open and Distance Learning Programmes and Online Programmes) Regulations, 2020, your online degree carries the same value as a regular degree." />
+          </div>
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {ugcBenefits.map((b, i) => (
+              <li key={b.title} data-reveal style={delay(i % 3, 100)} className="card card-hover group relative overflow-hidden">
+                <div className="relative h-44 overflow-hidden">
+                  <Image src={imageUrl(b.img)} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-linear-to-t from-navy/80 via-navy/20 to-transparent" aria-hidden />
+                  <span className="absolute right-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-navy shadow">UGC benefit {i + 1}</span>
+                  <h3 className="absolute bottom-4 left-5 right-5 font-display text-xl font-bold text-white">{b.title}</h3>
+                </div>
+                <div className="flex gap-4 p-5">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gold text-navy shadow"><b.Icon className="size-5" aria-hidden /></span>
+                  <p className="text-sm text-muted">{b.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p data-reveal className="mt-8 text-center text-xs text-muted">Benefits apply to programmes on the UGC-DEB entitled list — our counsellors help you confirm this before admission.</p>
+        </div>
+      </section>
+
       {/* 7. Recognition: government jobs + WES */}
       <section id="recognition" className="section relative isolate scroll-mt-28 bg-navy">
         <div className="bg-dots absolute inset-0 -z-10" aria-hidden />
@@ -354,8 +407,8 @@ export default function HomePage() {
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {[
               {
-                img: "1600880292203-757bb62b4baf",
-                alt: "Professionals celebrating in an office",
+                img: "1770626899426-baed57609a30",
+                alt: "Professional working at her desk",
                 Icon: Landmark,
                 iconCls: "bg-gold text-navy",
                 title: "Valid for government jobs & higher studies",
@@ -365,8 +418,8 @@ export default function HomePage() {
                 dir: "left",
               },
               {
-                img: "1584697964358-3e14ca57658b",
-                alt: "Student studying in a library",
+                img: "1675664534136-51375fb40129",
+                alt: "Student studying online with a laptop",
                 Icon: Globe,
                 iconCls: "bg-royal text-white",
                 logo: "/logos/wes.svg",
@@ -412,7 +465,7 @@ export default function HomePage() {
         <div className="container-x">
           <div data-reveal="zoom" className="grid overflow-hidden rounded-3xl bg-gold lg:grid-cols-[1fr_1.3fr]">
             <div className="relative min-h-64">
-              <Image src={imageUrl("1573497019940-1c28c88b4f3e")} alt="Smiling admission counsellor" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[center_28%]" />
+              <Image src={imageUrl("1770627016447-cb9d29ed0398")} alt="Admission counsellor at her desk" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[center_28%]" />
             </div>
             <div className="p-8 sm:p-12">
               <p className="eyebrow text-navy"><span className="h-px w-6 bg-navy" aria-hidden /> Talk to an expert</p>
@@ -427,6 +480,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* DigiLocker */}
+      <DigiLockerBand />
+
       {/* 9. Did you know? */}
       <section className="section relative isolate overflow-hidden bg-tint-warm">
         <ParticlesBg />
@@ -436,7 +492,7 @@ export default function HomePage() {
           </div>
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {[
-              { img: "1523240795612-9a054b0db644", Icon: Landmark, title: "Same value as a regular degree", text: "UGC regulations treat online degrees from entitled universities as equivalent to regular degrees." },
+              { img: "1686624386665-4cd01b96d0f6", Icon: Landmark, title: "Same value as a regular degree", text: "UGC regulations treat online degrees from entitled universities as equivalent to regular degrees." },
               { img: "1434030216411-0b793f4b4173", Icon: CalendarCheck, title: "No leave needed for exams", text: "Exams for the programmes we offer are held on Saturdays and Sundays." },
               { img: "1501504905252-473c47e087f8", Icon: IndianRupee, title: "Flexible fee payment", text: "Pay per semester, annually or as a lump sum — with early bird discounts at some universities." },
             ].map((f, i) => (
@@ -475,7 +531,7 @@ export default function HomePage() {
           </div>
           <div data-reveal="right" className="relative">
             <div className="relative aspect-[4/4.4] overflow-hidden rounded-3xl">
-              <Image src={imageUrl("1531482615713-2afd69097998")} alt="Young professionals working together on laptops" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <Image src={imageUrl("1654262609484-76d1a8f3b016")} alt="Young professional working on a laptop" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <div className="animate-float absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-[var(--shadow-lift)]">
               <span className="grid size-11 place-items-center rounded-xl bg-green-50 text-success"><Handshake className="size-6" aria-hidden /></span>
@@ -484,6 +540,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Our alumni work at */}
+      <AlumniLogos />
 
       {/* 11. Learning experience */}
       <section id="how-it-works" className="section relative isolate scroll-mt-28 overflow-hidden bg-tint-warm">
@@ -512,7 +571,7 @@ export default function HomePage() {
 
       {/* 12. 24x7 support */}
       <section className="section relative isolate overflow-hidden bg-navy">
-        <Image src={imageUrl("1556761175-b413da4baf72")} alt="" fill sizes="100vw" className="-z-20 object-cover" />
+        <Image src={imageUrl("1686249959385-ee6c7dcdf0ec")} alt="" fill sizes="100vw" className="-z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/85 to-navy/60" aria-hidden />
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.5fr]">
           <div data-reveal="left">
@@ -634,11 +693,11 @@ export default function HomePage() {
         <ParticlesBg />
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div data-reveal="left">
-            <SectionHeading align="left" eyebrow="FAQ" title="Questions about online degrees" text="Still unsure? Our advisors are available 24×7 to help." />
+            <SectionHeading align="left" eyebrow="FAQ" title="Questions about online degrees" text="Still unsure? Our counsellors are available 24×7 to help." />
             <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-3xl lg:block">
-              <Image src={imageUrl("1513258496099-48168024aec0")} alt="Student studying with a laptop and notes" fill sizes="35vw" className="object-cover" />
+              <Image src={imageUrl("1637589308599-3478cc55510d")} alt="Student studying with a laptop" fill sizes="35vw" className="object-cover" />
             </div>
-            <a href="#enquiry" className="btn-primary mt-8">Ask an advisor <ArrowRight className="size-4" aria-hidden /></a>
+            <a href="#enquiry" className="btn-primary mt-8">Ask a counsellor <ArrowRight className="size-4" aria-hidden /></a>
           </div>
           <div data-reveal="right"><FaqList items={homeFaqs} /></div>
         </div>
@@ -649,13 +708,13 @@ export default function HomePage() {
         <Aurora />
         <div className="container-x">
           <div data-reveal="zoom" className="relative isolate overflow-hidden rounded-3xl bg-navy px-6 py-16 text-center sm:px-12 sm:py-20">
-            <Image src={imageUrl("1543269865-cbf427effbad")} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
+            <Image src={imageUrl("1682527896065-c457f0245ea8")} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
             <div className="absolute inset-0 -z-10 bg-navy/70" aria-hidden />
             <ul className="mx-auto mb-8 flex flex-wrap justify-center gap-2.5">
               {partners.map((u) => <li key={u.slug}><CollegeLogo college={u} /></li>)}
             </ul>
             <h2 className="mx-auto max-w-2xl font-display text-3xl font-bold text-white sm:text-4xl">Your degree. Your schedule. Your future.</h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-slate-300">Talk to a {site.name} advisor today — free guidance on the right online degree, university and fees for you.</p>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-slate-300">Talk to a {site.name} counsellor today — free guidance on the right online degree, university and fees for you.</p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <a href="#enquiry" className="btn-gold px-6 text-base">Get Free Counselling <ArrowRight className="size-5" aria-hidden /></a>
               <a href={site.contact.phoneHref} className="btn-ghost-light px-6 text-base"><Phone className="size-5" aria-hidden /> {site.contact.phone}</a>

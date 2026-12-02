@@ -11,7 +11,7 @@ import { socialLinks } from "./social";
 export type NavCollege = { href: string; name: string; city: string };
 
 /** Pages that render an enquiry form with id="enquiry". */
-const hasForm = (p: string) => p === "/" || p === "/about" || p === "/contact" || p.startsWith("/colleges");
+const hasForm = (p: string) => p === "/" || p === "/about" || p === "/contact" || p.startsWith("/universities");
 
 export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] }) {
   const pathname = usePathname();
@@ -108,12 +108,12 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
           <li className="relative" ref={dropRef}>
             <button
               type="button"
-              className={`${linkCls("/colleges")} inline-flex items-center gap-1`}
+              className={`${linkCls("/universities")} inline-flex items-center gap-1`}
               aria-expanded={dropdown}
               aria-controls="colleges-menu"
               onClick={() => setDropdown((v) => !v)}
             >
-              Colleges / Universities
+              Universities
               <ChevronDown className={`size-4 transition-transform ${dropdown ? "rotate-180" : ""}`} aria-hidden />
             </button>
             {dropdown && (
@@ -132,8 +132,8 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
                     </li>
                   ))}
                 </ul>
-                <Link href="/colleges" className="mt-2 block rounded-lg bg-surface px-3 py-2.5 text-center text-sm font-semibold text-royal hover:bg-royal-50">
-                  View all colleges & search →
+                <Link href="/universities" className="mt-2 block rounded-lg bg-surface px-3 py-2.5 text-center text-sm font-semibold text-royal hover:bg-royal-50">
+                  View all universities & search →
                 </Link>
               </div>
             )}
@@ -175,12 +175,12 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
                 aria-expanded={mobileColleges}
                 onClick={() => setMobileColleges((v) => !v)}
               >
-                Colleges / Universities
+                Universities
                 <ChevronDown className={`size-5 transition-transform ${mobileColleges ? "rotate-180" : ""}`} aria-hidden />
               </button>
               {mobileColleges && (
                 <ul className="ml-3 grid gap-0.5 border-l border-line pl-3">
-                  <li><Link href="/colleges" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-royal hover:bg-surface">All colleges</Link></li>
+                  <li><Link href="/universities" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-royal hover:bg-surface">All universities</Link></li>
                   {collegeLinks.map((c) => (
                     <li key={c.href}>
                       <Link href={c.href} className="block rounded-lg px-3 py-2.5 text-sm hover:bg-surface">{c.name}</Link>

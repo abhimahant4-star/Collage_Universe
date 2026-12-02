@@ -6,16 +6,16 @@ import { courses } from "@/data/courses";
 type Values = { q?: string; course?: string; stream?: string; location?: string };
 
 /**
- * College search. A plain GET form to /colleges, so it works without
+ * College search. A plain GET form to /universities, so it works without
  * JavaScript and every search has a shareable URL.
  */
 export default function QuickSearch({ values = {}, variant = "panel" }: { values?: Values; variant?: "panel" | "inline" }) {
   return (
-    <form action="/colleges" method="get" role="search" aria-label="Search colleges" className={variant === "panel" ? "card p-4 sm:p-6" : ""}>
+    <form action="/universities" method="get" role="search" aria-label="Search universities" className={variant === "panel" ? "card p-4 sm:p-6" : ""}>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_auto] lg:items-end">
         <div>
-          <label htmlFor="qs-q" className="field-label">College name</label>
-          <input id="qs-q" name="q" list="qs-college-list" defaultValue={values.q} className="field" placeholder="Search by college or keyword" />
+          <label htmlFor="qs-q" className="field-label">University name</label>
+          <input id="qs-q" name="q" list="qs-college-list" defaultValue={values.q} className="field" placeholder="Search by university or keyword" />
           <datalist id="qs-college-list">
             {colleges.map((c) => <option key={c.slug} value={c.name} />)}
           </datalist>

@@ -87,9 +87,9 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: SP
           </div>
         </div>
         <div>
-          <label htmlFor="f-college" className="field-label">College</label>
+          <label htmlFor="f-college" className="field-label">University</label>
           <select id="f-college" name="college" defaultValue={query.college ?? ""} className="field">
-            <option value="">All colleges</option>
+            <option value="">All universities</option>
             <option value="none">Not decided</option>
             {colleges.map((c) => <option key={c.slug} value={c.slug}>{c.shortName}</option>)}
           </select>

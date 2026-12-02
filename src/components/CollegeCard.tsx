@@ -6,7 +6,7 @@ import type { College } from "@/data/colleges";
 import { CollegeLogo } from "./ui";
 
 export default function CollegeCard({ college, priority = false }: { college: College; priority?: boolean }) {
-  const href = `/colleges/${college.slug}`;
+  const href = `/universities/${college.slug}`;
   const popular = college.courses.slice(0, 3);
   const more = college.courses.length - popular.length;
 

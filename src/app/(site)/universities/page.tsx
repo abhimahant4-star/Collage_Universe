@@ -12,10 +12,10 @@ import ParticlesBg from "@/components/ParticlesBg";
 import Aurora from "@/components/Aurora";
 
 export const metadata: Metadata = {
-  title: "All Colleges & Universities",
-  description: "Browse and search colleges and universities by name, course, stream and location. Compare programmes and send a free admission enquiry.",
-  alternates: { canonical: "/colleges" },
-  openGraph: { title: "All Colleges & Universities", url: "/colleges" },
+  title: "All Universities",
+  description: "Browse and search universities by name, course, stream and location. Compare programmes and send a free admission enquiry.",
+  alternates: { canonical: "/universities" },
+  openGraph: { title: "All Universities", url: "/universities" },
 };
 
 type SP = Promise<{ q?: string; course?: string; stream?: string; location?: string }>;
@@ -25,7 +25,20 @@ const one = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 /** Header slider: real campus photos of the partner universities (2 each; 1 for Guru Kashi, whose photos are smaller). */
 const campusSlides = colleges
   .filter((c) => !c.sample)
-  .flatMap((c) => c.campus.slice(0, c.slug === "guru-kashi-university" ? 1 : 2).map((p) => p.src));
+  .flatMap((c) =>
+    c.campus.slice(0, c.slug === "guru-kashi-university" ? 1 : 2).map((p, i) => ({
+      src: p.src,
+      caption: {
+        title: c.name,
+        text:
+          i === 0
+            ? `${c.location} · ${c.courses.length} online programmes${c.recognition ? ` · ${c.recognition}` : ""}`
+            : c.hasFees
+              ? `Online UG & PG programmes with fees from ₹${c.minSemesterFee!.toLocaleString("en-IN")} per semester.`
+              : "Online UG & PG programmes — ask a counsellor for the latest fees.",
+      },
+    })),
+  );
 
 export default async function CollegesPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
@@ -57,16 +70,17 @@ export default async function CollegesPage({ searchParams }: { searchParams: SP 
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries({ q, course, stream, location })) if (v && k !== key) p.set(k, v);
     const s = p.toString();
-    return s ? `/colleges?${s}` : "/colleges";
+    return s ? `/universities?${s}` : "/universities";
   };
 
   return (
     <>
       <PageHero
-        title="Colleges & Universities"
-        text="Search by college, course, stream or city and find the institution that's right for you."
-        image={campusSlides}
-        crumbs={[{ label: "Home", href: "/" }, { label: "Colleges" }]}
+        title="Partner Universities"
+        text="Search by university, course, stream or city and find the university that's right for you."
+        image={campusSlides.map((s) => s.src)}
+        captions={campusSlides.map((s) => s.caption)}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Universities" }]}
       />
 
       <section className="relative z-10 -mt-8 bg-linear-to-b from-transparent from-50% to-[#eef3ff] to-50%">
@@ -93,7 +107,7 @@ export default async function CollegesPage({ searchParams }: { searchParams: SP 
                   </li>
                 ))}
                 <li>
-                  <Link href="/colleges" className="text-sm font-semibold text-muted underline-offset-2 hover:text-royal hover:underline">
+                  <Link href="/universities" className="text-sm font-semibold text-muted underline-offset-2 hover:text-royal hover:underline">
                     Clear all
                   </Link>
                 </li>
@@ -112,11 +126,11 @@ export default async function CollegesPage({ searchParams }: { searchParams: SP 
           ) : (
             <div className="card mt-8 p-10 text-center">
               <SearchX className="mx-auto size-12 text-slate-400" aria-hidden />
-              <h2 className="mt-4 font-display text-2xl font-semibold">No colleges match your search</h2>
-              <p className="mx-auto mt-2 max-w-md text-muted">Try removing a filter, or send us an enquiry and an advisor will suggest suitable options.</p>
+              <h2 className="mt-4 font-display text-2xl font-semibold">No universities match your search</h2>
+              <p className="mx-auto mt-2 max-w-md text-muted">Try removing a filter, or send us an enquiry and a counsellor will suggest suitable options.</p>
               <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-                <Link href="/colleges" className="btn-outline">Show all colleges</Link>
-                <a href="#enquiry" className="btn-primary">Ask an advisor</a>
+                <Link href="/universities" className="btn-outline">Show all universities</Link>
+                <a href="#enquiry" className="btn-primary">Ask a counsellor</a>
               </div>
             </div>
           )}
@@ -129,9 +143,9 @@ export default async function CollegesPage({ searchParams }: { searchParams: SP 
         <div className="container-x grid items-center gap-10 lg:grid-cols-2">
           <div data-reveal="left">
             <p className="eyebrow">Need help choosing?</p>
-            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">Not sure which college is right for you?</h2>
+            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">Not sure which university is right for you?</h2>
             <p className="mt-4 text-lg text-muted">
-              Tell us about your interests and qualifications. An admission advisor will suggest colleges and courses that fit your goals.
+              Tell us about your interests and qualifications. An admission counsellor will suggest universities and courses that fit your goals.
             </p>
           </div>
           <AdmissionEnquiryForm />

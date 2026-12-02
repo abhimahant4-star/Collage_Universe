@@ -69,15 +69,17 @@ export function useLoopSlider(n: number, { interval = SLIDE_INTERVAL, paused = f
     return () => clearTimeout(t);
   }, [pos]);
 
+  // Keyed on the visible slide, so the silent clone-to-first reset does not restart the timer.
+  const active = n > 0 ? pos % n : 0;
   useEffect(() => {
     if (n < 2 || paused || reduced) return;
     const t = setTimeout(next, interval);
     return () => clearTimeout(t);
-  }, [pos, n, paused, reduced, interval, next]);
+  }, [active, n, paused, reduced, interval, next]);
 
   return {
     pos,
-    active: pos % n,
+    active,
     animate: animate && !reduced,
     reduced,
     next,

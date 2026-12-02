@@ -85,7 +85,7 @@ export default async function Dashboard() {
           </section>
 
           <section className="card p-5" aria-labelledby="college-h">
-            <h2 id="college-h" className="text-lg font-semibold">Top colleges</h2>
+            <h2 id="college-h" className="text-lg font-semibold">Top universities</h2>
             {stats.byCollege.length ? (
               <ul className="mt-4 grid gap-3">
                 {stats.byCollege.slice(0, 6).map((c) => (
