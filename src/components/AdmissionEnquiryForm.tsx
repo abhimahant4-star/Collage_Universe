@@ -1,6 +1,5 @@
-import { colleges } from "@/data/colleges";
+import { colleges, offeredCourses } from "@/data/colleges";
 import { categories } from "@/data/categories";
-import { courses } from "@/data/courses";
 import EnquiryFormClient, { type FormOptions } from "./EnquiryFormClient";
 
 type Props = {
@@ -32,7 +31,7 @@ export default function AdmissionEnquiryForm({
     courseGroups: categories
       .map((cat) => ({
         label: cat.name,
-        courses: courses.filter((c) => c.category === cat.id).map((c) => ({ value: c.id, label: c.short + " — " + c.name })),
+        courses: offeredCourses.filter((c) => c.category === cat.id).map((c) => ({ value: c.id, label: c.short + " — " + c.name })),
       }))
       .filter((g) => g.courses.length),
   };

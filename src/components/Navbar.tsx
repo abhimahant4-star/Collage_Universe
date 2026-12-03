@@ -11,7 +11,7 @@ import { socialLinks } from "./social";
 export type NavCollege = { href: string; name: string; city: string };
 
 /** Pages that render an enquiry form with id="enquiry". */
-const hasForm = (p: string) => p === "/" || p === "/about" || p === "/contact" || p.startsWith("/universities");
+const hasForm = (p: string) => p === "/" || p === "/about" || p === "/contact" || p.startsWith("/universities") || p.startsWith("/programmes/");
 
 export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] }) {
   const pathname = usePathname();
@@ -105,6 +105,11 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
               About Us
             </Link>
           </li>
+          <li>
+            <Link href="/programmes" className={linkCls("/programmes")} aria-current={isActive("/programmes") ? "page" : undefined}>
+              Programmes
+            </Link>
+          </li>
           <li className="relative" ref={dropRef}>
             <button
               type="button"
@@ -132,9 +137,6 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
                     </li>
                   ))}
                 </ul>
-                <Link href="/universities" className="mt-2 block rounded-lg bg-surface px-3 py-2.5 text-center text-sm font-semibold text-royal hover:bg-royal-50">
-                  View all universities & search →
-                </Link>
               </div>
             )}
           </li>
@@ -168,6 +170,7 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
           <ul className="container-x grid gap-1 py-4">
             <li><Link href="/" className="block rounded-lg px-3 py-3 font-medium hover:bg-surface">Home</Link></li>
             <li><Link href="/about" className="block rounded-lg px-3 py-3 font-medium hover:bg-surface">About Us</Link></li>
+            <li><Link href="/programmes" className="block rounded-lg px-3 py-3 font-medium hover:bg-surface">Programmes</Link></li>
             <li>
               <button
                 type="button"
@@ -180,7 +183,6 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
               </button>
               {mobileColleges && (
                 <ul className="ml-3 grid gap-0.5 border-l border-line pl-3">
-                  <li><Link href="/universities" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-royal hover:bg-surface">All universities</Link></li>
                   {collegeLinks.map((c) => (
                     <li key={c.href}>
                       <Link href={c.href} className="block rounded-lg px-3 py-2.5 text-sm hover:bg-surface">{c.name}</Link>

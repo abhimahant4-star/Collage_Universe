@@ -59,7 +59,7 @@ export default function AboutPage() {
                 (Placeholder — add your organisation&apos;s own story.)
               </p>
             </div>
-            <Link href="/universities" className="btn-primary mt-8">
+            <Link href="/#universities" className="btn-primary mt-8">
               Explore universities <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>

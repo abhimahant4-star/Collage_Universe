@@ -12,7 +12,7 @@ export default function NotFound() {
         <p className="mt-3 text-muted">The page you&apos;re looking for doesn&apos;t exist or may have moved.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/" className="btn-primary">Go to home</Link>
-          <Link href="/universities" className="btn-outline">Browse universities <ArrowRight className="size-4" aria-hidden /></Link>
+          <Link href="/#universities" className="btn-outline">Browse universities <ArrowRight className="size-4" aria-hidden /></Link>
         </div>
       </div>
     </section>

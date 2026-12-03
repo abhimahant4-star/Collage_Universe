@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, BadgeCheck, BookOpen, Building2, CheckCircle2, Clock, FileText, GraduationCap, IndianRupee, Info, LifeBuoy, MapPin, MonitorPlay, Phone, Sparkles } from "lucide-react";
+import { ArrowRight, Award, BadgeCheck, CalendarCheck, Headphones, Percent, Wallet, BookOpen, Building2, CheckCircle2, Clock, FileText, GraduationCap, IndianRupee, Info, LifeBuoy, MapPin, MonitorPlay, Phone, Sparkles } from "lucide-react";
 import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import CollegeCard from "@/components/CollegeCard";
 import FeeStructure from "@/components/FeeStructure";
@@ -15,8 +15,10 @@ import { inr } from "@/lib/format";
 import { cardImage, courseImage } from "@/data/images";
 import { Breadcrumbs, CollegeLogo, FaqList, SectionHeading } from "@/components/ui";
 import { categoryIcons, facilityInfo } from "@/components/icons";
-import { colleges, getCollege, relatedColleges } from "@/data/colleges";
+import { colleges, getCollege, imageUrl, relatedColleges } from "@/data/colleges";
 import { categoryById } from "@/data/categories";
+import { programmeSlugFor } from "@/data/programmes";
+import Link from "next/link";
 import type { ProgrammeLevel } from "@/data/courses";
 import { site } from "@/data/site";
 
@@ -80,6 +82,18 @@ export default async function CollegePage({ params }: { params: Params }) {
       ];
 
   const levelNames = levels.map((l) => (l === "Undergraduate" ? "UG" : l === "Postgraduate" ? "PG" : "diploma"));
+  const POPULAR = ["mba", "mca", "bba", "bca", "bcom", "mcom", "ba", "ma-english", "msc-data-science", "ba-jmc", "ma-jmc"];
+  const popular = Array.from(
+    new Map(
+      college.courses
+        .map((c) => ({ c, slug: programmeSlugFor(c.id) }))
+        .filter((x): x is { c: (typeof college.courses)[number]; slug: string } => !!x.slug && x.slug === x.c.id)
+        .map((x) => [x.slug, x]),
+    ).values(),
+  )
+    .sort((a, b) => (POPULAR.indexOf(a.slug) + 1 || 99) - (POPULAR.indexOf(b.slug) + 1 || 99))
+    .slice(0, 4);
+
   const heroCaptions = [
     { title: college.recognition ?? "Admissions open", text: college.intro },
     { title: `${college.courses.length} online programmes — ${levelNames.join(", ").replace(/, ([^,]*)$/, " & $1")}`, text: "Compare programmes, eligibility and duration — and choose the one that fits your career goals." },
@@ -101,7 +115,7 @@ export default async function CollegePage({ params }: { params: Params }) {
         <ParticlesBg variant="dark" />
         <div className="container-x flex min-h-[560px] items-center pb-24 pt-14 sm:min-h-[600px] lg:pb-28">
           <div className="animate-rise max-w-3xl">
-            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Universities", href: "/universities" }, { label: college.shortName }]} />
+            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Universities", href: "/#universities" }, { label: college.shortName }]} />
             <div className="mt-6 flex items-center gap-4">
               <CollegeLogo college={college} size="lg" />
               <div className="flex flex-wrap gap-2">
@@ -149,7 +163,7 @@ export default async function CollegePage({ params }: { params: Params }) {
         <Aurora />
         <ParticlesBg />
         <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-          <div data-reveal="left">
+          <div data-reveal="left" className="flex flex-col">
             <SectionHeading align="left" eyebrow="About the institution" title={`About ${college.shortName}`} />
             {college.sample && (
               <p className="mt-5 flex gap-2 rounded-lg border border-gold/40 bg-gold-50 px-4 py-3 text-sm text-ink">
@@ -173,16 +187,47 @@ export default async function CollegePage({ params }: { params: Params }) {
             )}
             <dl className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
-                { k: "Location", v: college.location },
-                { k: "Programmes", v: `${college.courses.length} programmes` },
-                { k: college.hasFees ? "Fees from" : "Fees", v: college.hasFees ? `${inr(college.minSemesterFee!)} / semester` : "On request" },
+                { Icon: MapPin, k: "Location", v: college.location },
+                { Icon: GraduationCap, k: "Programmes", v: `${college.courses.length} programmes` },
+                { Icon: IndianRupee, k: college.hasFees ? "Fees from" : "Fees", v: college.hasFees ? `${inr(college.minSemesterFee!)} / semester` : "On request" },
               ].map((x) => (
-                <div key={x.k} className="rounded-xl border border-line bg-white px-4 py-3">
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{x.k}</dt>
-                  <dd className="mt-1 font-semibold text-navy">{x.v}</dd>
+                <div key={x.k} className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 shadow-sm">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-gold-50 text-gold-600"><x.Icon className="size-5" aria-hidden /></span>
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{x.k}</dt>
+                    <dd className="mt-0.5 font-semibold text-navy">{x.v}</dd>
+                  </div>
                 </div>
               ))}
             </dl>
+
+            {/* Popular programmes at this university */}
+            {popular.length > 0 && (
+              <div className="mt-10">
+                <div className="flex items-end justify-between gap-4">
+                  <h3 className="text-xl font-semibold text-navy">Popular programmes at {college.shortName}</h3>
+                  <a href="#courses" className="shrink-0 text-sm font-semibold text-royal hover:underline">View all →</a>
+                </div>
+                <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {popular.map(({ c, slug }) => (
+                    <li key={c.id}>
+                      <Link href={`/universities/${college.slug}/programmes/${slug}`} className="card card-hover group flex items-center gap-4 overflow-hidden p-2 pr-4">
+                        <span className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl">
+                          <Image src={courseImage(c.id, c.category)} alt="" fill sizes="96px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-display text-lg font-bold text-navy">Online {c.short}</span>
+                          <span className="block text-xs text-muted">{c.duration}</span>
+                          <span className="mt-1 block text-sm font-semibold text-royal">{c.fees?.semester ? `From ${inr(c.fees.semester)} / sem` : "Fees on request"}</span>
+                        </span>
+                        <ArrowRight className="size-4 shrink-0 text-royal transition-transform group-hover:translate-x-1" aria-hidden />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
           </div>
           <aside data-reveal="right" className="grid content-start gap-6">
             <div className="card group overflow-hidden">
@@ -192,12 +237,19 @@ export default async function CollegePage({ params }: { params: Params }) {
                 </div>
               <div className="p-6">
               <h3 className="text-lg font-semibold text-navy">Key highlights</h3>
-              <ul className="mt-4 grid gap-3">
-                {college.highlights.map((h) => (
-                  <li key={h} className="flex gap-3 text-sm">
-                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" aria-hidden /> {h}
-                  </li>
-                ))}
+              <ul className="mt-4 grid gap-2.5">
+                {college.highlights.map((h, i) => {
+                  const { img, Icon } = highlightVisual(h, i);
+                  return (
+                    <li key={h} className="group/h flex items-center gap-3.5 rounded-xl border border-line bg-surface/60 p-2 pr-3 text-sm transition-colors hover:border-gold/60 hover:bg-gold-50/60">
+                      <span className="relative h-14 w-18 shrink-0 overflow-hidden rounded-lg">
+                        <Image src={img} alt="" fill sizes="72px" className="object-cover transition-transform duration-500 group-hover/h:scale-110" />
+                        <span className="absolute bottom-1 right-1 grid size-5 place-items-center rounded-md bg-gold text-navy shadow"><Icon className="size-3" aria-hidden /></span>
+                      </span>
+                      <span className="font-medium text-ink">{h}</span>
+                    </li>
+                  );
+                })}
               </ul>
               </div>
             </div>
@@ -270,7 +322,9 @@ export default async function CollegePage({ params }: { params: Params }) {
                           <Icon className="size-5" aria-hidden />
                         </span>
                         <div className="min-w-0">
-                          <h4 className="text-lg font-semibold leading-snug text-navy">{c.name}</h4>
+                          <h4 className="text-lg font-semibold leading-snug text-navy">
+                            {programmeSlugFor(c.id) ? <Link href={`/universities/${college.slug}/programmes/${programmeSlugFor(c.id)}`} className="hover:text-royal hover:underline">{c.name}</Link> : c.name}
+                          </h4>
                           <p className="mt-0.5 text-sm text-muted">{c.degree}</p>
                         </div>
                       </div>
@@ -308,6 +362,9 @@ export default async function CollegePage({ params }: { params: Params }) {
                           </p>
                         ) : (
                           <p className="text-sm text-muted">Fee on request</p>
+                        )}
+                        {programmeSlugFor(c.id) && (
+                          <Link href={`/universities/${college.slug}/programmes/${programmeSlugFor(c.id)}`} className="btn-outline min-h-10 px-4 py-2 text-xs">Programme details & syllabus</Link>
                         )}
                         <a href="#enquiry" className="inline-flex items-center gap-1.5 text-sm font-semibold text-royal hover:underline">
                           Enquire about this course <ArrowRight className="size-4" aria-hidden />
@@ -498,6 +555,21 @@ export default async function CollegePage({ params }: { params: Params }) {
       </section>
     </>
   );
+}
+
+/** Picks a photo and icon that match a highlight line. */
+function highlightVisual(text: string, i: number) {
+  const t = text.toLowerCase();
+  if (/naac|ugc|accredit|entitled|recogni/.test(t)) return { img: imageUrl("1790339611806-1f50a1c443a6"), Icon: BadgeCheck };
+  if (/microsoft|pwc|certif|harvard|capm/.test(t)) return { img: imageUrl("1654262609484-76d1a8f3b016"), Icon: Award };
+  if (/discount|ebd|early bird/.test(t)) return { img: imageUrl("1501504905252-473c47e087f8"), Icon: Percent };
+  if (/fee|₹|semester/.test(t) && /from/.test(t)) return { img: cardImage("fees"), Icon: IndianRupee };
+  if (/pay|annual|lump/.test(t)) return { img: imageUrl("1434030216411-0b793f4b4173"), Icon: Wallet };
+  if (/programme|program|course|ug|pg|diploma/.test(t)) return { img: imageUrl("1682962232755-f1d051ddb638"), Icon: GraduationCap };
+  if (/guidance|counsel|support|help/.test(t)) return { img: imageUrl("1770627016447-cb9d29ed0398"), Icon: Headphones };
+  if (/exam|weekend/.test(t)) return { img: imageUrl("1757877151735-e48f41c26393"), Icon: CalendarCheck };
+  const pool = ["1675664534136-51375fb40129", "1637589316488-6d4c41b335cd", "1635246550194-11af93a2763f"];
+  return { img: imageUrl(pool[i % pool.length]), Icon: CheckCircle2 };
 }
 
 function InfoList({ title, items, image }: { title: string; items: string[]; image: string }) {

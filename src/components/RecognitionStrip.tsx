@@ -17,9 +17,9 @@ const items = [
     title: "NAAC Accredited",
     text: "Partner universities up to A++ grade",
     mark: (
-      <span className="flex h-full items-center gap-1.5" role="img" aria-label="NAAC accredited">
-        <span className="font-display text-xl font-black tracking-tight text-navy">NAAC</span>
-        <span className="rounded-md bg-gold px-1.5 py-0.5 text-sm font-black leading-none text-navy">A++</span>
+      <span className="flex h-full items-center gap-2">
+        <img src="/logos/naac.png" alt="National Assessment and Accreditation Council (NAAC) logo" className="h-10 w-auto sm:h-12" />
+        <span className="rounded-md bg-gold px-1.5 py-0.5 text-sm font-black leading-none text-navy" aria-label="Grade A plus plus">A++</span>
       </span>
     ),
   },

@@ -7,7 +7,10 @@ import { ArrowRight, Clock, Percent } from "lucide-react";
 
 export type ProgramCard = {
   id: string;
+  href: string;
   short: string;
+  /** Second option on the same page, e.g. "BBA with Microsoft" */
+  variant?: string;
   name: string;
   level: "Postgraduate" | "Undergraduate" | "Diploma";
   duration: string;
@@ -60,7 +63,7 @@ export default function ProgramExplorer({ programs }: { programs: ProgramCard[] 
       <ul id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${tab}`} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {list.map((p) => (
           <li key={p.id} className="card card-hover group flex flex-col overflow-hidden">
-            <div className="relative aspect-[16/10] overflow-hidden">
+            <Link href={p.href} className="relative block aspect-[16/10] overflow-hidden" aria-label={`Online ${p.short} — details, syllabus and fees`}>
               <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
               <div className="absolute inset-0 bg-linear-to-t from-navy/80 via-navy/10 to-transparent" aria-hidden />
               {p.ebdPct ? (
@@ -69,9 +72,10 @@ export default function ProgramExplorer({ programs }: { programs: ProgramCard[] 
                 </span>
               ) : null}
               <p className={`absolute bottom-3 left-4 right-4 font-display font-bold leading-tight text-white ${p.short.length > 12 ? "text-xl" : "text-2xl"}`}>Online {p.short}</p>
-            </div>
+            </Link>
             <div className="flex flex-1 flex-col p-5">
-              <h3 className="font-semibold leading-snug text-navy">{p.name}</h3>
+              <h3 className="font-semibold leading-snug text-navy"><Link href={p.href} className="hover:text-royal">{p.name}</Link></h3>
+              {p.variant && <p className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-full bg-gold-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">+ Also: {p.variant}</p>}
               <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
                 <Clock className="size-4 text-royal" aria-hidden /> {p.duration}
               </p>
@@ -96,7 +100,7 @@ export default function ProgramExplorer({ programs }: { programs: ProgramCard[] 
                   ))}
                 </ul>
               </div>
-              <div className="h-5" aria-hidden />
+              <Link href={p.href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-royal hover:underline">View details & syllabus <ArrowRight className="size-3.5" aria-hidden /></Link>
               <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4">
                 <p className="text-xs text-muted">
                   {p.fromFee ? (
@@ -122,8 +126,8 @@ export default function ProgramExplorer({ programs }: { programs: ProgramCard[] 
             {showAll ? "Show fewer programmes" : `Show all ${all.length} ${tab.toLowerCase()} programmes`}
           </button>
         )}
-        <Link href="/universities" className="btn-outline">
-          Compare all programmes & fees <ArrowRight className="size-4" aria-hidden />
+        <Link href="/programmes" className="btn-outline">
+          View all programmes & fees <ArrowRight className="size-4" aria-hidden />
         </Link>
       </div>
     </div>

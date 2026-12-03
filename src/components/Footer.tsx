@@ -46,7 +46,7 @@ export default function Footer() {
         <FooterCol title="Quick Links" className="lg:col-span-2">
           <FooterLink href="/">Home</FooterLink>
           <FooterLink href="/about">About Us</FooterLink>
-          <FooterLink href="/universities">All Universities</FooterLink>
+          <FooterLink href="/#universities">Partner Universities</FooterLink>
           <FooterLink href="/contact">Contact Us</FooterLink>
           <FooterLink href="/contact#enquiry">Apply Now</FooterLink>
         </FooterCol>
@@ -57,14 +57,13 @@ export default function Footer() {
               {c.name}
             </FooterLink>
           ))}
-          <FooterLink href="/universities">View all {colleges.length} universities →</FooterLink>
         </FooterCol>
 
         <div className="grid gap-10 sm:col-span-2 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-1 lg:gap-8">
           <FooterCol title="Popular Courses">
             <div className="flex flex-wrap gap-2">
               {popularCourses.map((c) => (
-                <Link key={c.id} href={`/universities?course=${c.id}`} className="rounded-full border border-white/15 px-3 py-1.5 text-xs hover:border-gold hover:text-gold">
+                <Link key={c.id} href={`/programmes/${c.id}`} className="rounded-full border border-white/15 px-3 py-1.5 text-xs hover:border-gold hover:text-gold">
                   {c.label}
                 </Link>
               ))}
@@ -84,9 +83,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-3 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} {site.name}. All rights reserved.</p>
-          {site.showSampleNotice && (
-            <p className="text-slate-400">Profiles marked as sample are placeholder content. Fees are as shared by the universities and may change.</p>
-          )}
+          <p className="text-slate-400">Fees are as shared by the universities and may change.</p>
           <div className="flex gap-5">
             <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white">Terms & Conditions</Link>

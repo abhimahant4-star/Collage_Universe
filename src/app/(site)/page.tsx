@@ -24,7 +24,6 @@ import {
   MonitorPlay,
   Phone,
   PhoneCall,
-  Quote,
   Sparkles,
   TrendingUp,
   University,
@@ -36,6 +35,7 @@ import Aurora from "@/components/Aurora";
 import CountUp from "@/components/CountUp";
 import LearningMockup from "@/components/LearningMockup";
 import RecognitionStrip from "@/components/RecognitionStrip";
+import DegreeEquivalence from "@/components/DegreeEquivalence";
 import AlumniLogos from "@/components/AlumniLogos";
 import DigiLockerBand from "@/components/DigiLockerBand";
 import HeroSlider, { type Slide } from "@/components/home/HeroSlider";
@@ -44,7 +44,9 @@ import { CollegeLogo, FaqList, SectionHeading } from "@/components/ui";
 import { benefitIcons } from "@/components/icons";
 import { colleges, imageUrl } from "@/data/colleges";
 import { cardImage, courseImage, heroPhoto } from "@/data/images";
-import { admissionSteps, benefits, homeFaqs, studyFlow, testimonials } from "@/data/content";
+import { programmes } from "@/data/programmes";
+import { admissionSteps, benefits, homeFaqs, studyFlow } from "@/data/content";
+import StudentReviews from "@/components/StudentReviews";
 import { site } from "@/data/site";
 import { inr } from "@/lib/format";
 
@@ -53,27 +55,31 @@ const partners = colleges.filter((c) => !c.sample);
 /* ── Programme cards: every course offered by a partner university ───────── */
 const ORDER = ["mba", "mca", "msc-data-science", "mcom", "ma-english", "ma-jmc", "bba", "bca", "bcom", "ba", "ba-jmc", "dba", "dca"];
 
-const programs: ProgramCard[] = Array.from(new Set(partners.flatMap((u) => u.courses.map((c) => c.id))))
-  .map((id) => {
-    const offers = partners.flatMap((u) => u.courses.filter((c) => c.id === id).map((c) => ({ u, c })));
+const programs: ProgramCard[] = programmes
+  .flatMap((pg): ProgramCard[] => {
+    const offers = pg.courseIds.flatMap((id) => partners.flatMap((u) => u.courses.filter((c) => c.id === id).map((c) => ({ u, c }))));
+    if (!offers.length) return [];
     const sem = offers.map((o) => o.c.fees?.semester).filter((n): n is number => !!n);
     const ebd = offers
       .map((o) => (o.c.fees?.ebd?.total && o.c.fees.total ? Math.round((1 - o.c.fees.ebd.total / o.c.fees.total) * 100) : 0))
       .filter(Boolean);
-    const c = (offers.find((o) => o.c.fees) ?? offers[0]).c;
-    return {
-      id,
+    const c = (offers.find((o) => o.c.id === pg.courseIds[0]) ?? offers[0]).c;
+    return [{
+      id: pg.slug,
+      href: `/programmes/${pg.slug}`,
       short: c.short,
       name: c.name,
+      variant: pg.variants?.[1].label,
       level: c.level,
       duration: c.duration,
-      image: courseImage(id, c.category),
+      image: courseImage(c.id, c.category),
       fromFee: sem.length ? inr(Math.min(...sem)) : undefined,
       ebdPct: ebd.length ? Math.max(...ebd) : undefined,
-      universities: offers.map((o) => ({ slug: o.u.slug, name: o.u.shortName, logo: o.u.logo })),
-    };
+      universities: Array.from(new Map(offers.map((o) => [o.u.slug, { slug: o.u.slug, name: o.u.shortName, logo: o.u.logo }])).values()),
+    }];
   })
   .sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
+
 
 const slides: Slide[] = [
   {
@@ -153,7 +159,7 @@ const whyOnline = [
 const delay = (i: number, step = 90) => ({ "--reveal-delay": `${i * step}ms` }) as React.CSSProperties;
 
 export default function HomePage() {
-  const totalProgrammes = programs.length;
+  const totalProgrammes = new Set(partners.flatMap((u) => u.courses.map((c) => c.id))).size;
 
   return (
     <>
@@ -181,7 +187,7 @@ export default function HomePage() {
         <div className="container-x">
           <dl data-reveal className="card grid grid-cols-2 gap-y-6 p-6 shadow-[var(--shadow-lift)] sm:p-8 lg:grid-cols-4 lg:divide-x lg:divide-line">
             {[
-              { Icon: University, value: <CountUp to={colleges.length} />, label: "Partner universities" },
+              { Icon: University, value: <CountUp to={site.partnerUniversities} />, label: "Partner universities" },
               { Icon: GraduationCap, value: <CountUp to={totalProgrammes} suffix="+" />, label: "Online programmes" },
               { Icon: CalendarCheck, value: "Sat–Sun", label: "Weekend exams" },
               { Icon: Headphones, value: "24×7", label: "Student support" },
@@ -203,8 +209,11 @@ export default function HomePage() {
       {/* Recognition: UGC, NAAC, WES, UG & PG */}
       <RecognitionStrip />
 
+      {/* UGC degree equivalence notice */}
+      <DegreeEquivalence />
+
       {/* 3. Partner universities with logos */}
-      <section className="section relative isolate overflow-hidden bg-tint">
+      <section id="universities" className="section relative isolate scroll-mt-28 overflow-hidden bg-tint">
         <Aurora />
         <ParticlesBg />
         <div className="container-x">
@@ -351,7 +360,7 @@ export default function HomePage() {
           <p data-reveal className="text-center font-display text-3xl font-bold text-white sm:text-4xl">{site.name}: your partner in online education</p>
           <dl className="mt-12 grid grid-cols-2 gap-8 lg:grid-cols-4">
             {[
-              { v: <CountUp to={colleges.length} />, l: "Partner universities" },
+              { v: <CountUp to={site.partnerUniversities} />, l: "Partner universities" },
               { v: <CountUp to={totalProgrammes} suffix="+" />, l: "Online programmes" },
               { v: <CountUp to={new Set(partners.flatMap((p) => p.categories)).size} />, l: "Education streams covered" },
               { v: "24×7", l: "Counselling & support" },
@@ -654,38 +663,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 15. Testimonials (sample) */}
-      <section className="section relative isolate overflow-hidden bg-tint">
-        <Aurora />
-        <ParticlesBg />
-        <div className="container-x">
-          <div data-reveal>
-            <SectionHeading eyebrow="Student stories" title="What our students say" />
-          </div>
-          <p className="mt-3 text-center text-xs text-muted">Sample testimonials — to be replaced with genuine student feedback.</p>
-          <ul className="mt-12 grid gap-6 md:grid-cols-3">
-            {testimonials.map((t, i) => (
-              <li key={t.name} data-reveal style={delay(i, 120)} className="card card-hover group relative flex flex-col overflow-hidden">
-                <div className="relative h-36 overflow-hidden">
-                  <Image src={cardImage((["story1", "story2", "story3"] as const)[i % 3])} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-linear-to-t from-navy/70 to-transparent" aria-hidden />
-                  <Quote className="absolute bottom-3 right-5 size-10 text-gold" aria-hidden />
-                </div>
-                <div className="flex flex-1 flex-col p-7">
-                <blockquote className="flex-1 text-ink">“{t.quote}”</blockquote>
-                <div className="mt-6 flex items-center gap-3 border-t border-line pt-5">
-                  <span className="grid size-11 place-items-center rounded-full bg-navy font-semibold text-gold" aria-hidden>{t.name[0]}</span>
-                  <div>
-                    <p className="font-semibold text-navy">{t.name}</p>
-                    <p className="text-sm text-muted">{t.detail}</p>
-                  </div>
-                </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* 15. Student reviews (highlighted) */}
+      <StudentReviews />
 
       {/* 16. FAQ */}
       <section className="section relative isolate overflow-hidden bg-tint-warm">

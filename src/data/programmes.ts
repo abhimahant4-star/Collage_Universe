@@ -1,0 +1,513 @@
+/**
+ * Programme detail pages (/programmes/<slug>).
+ *
+ * Each page covers one programme from the course catalogue. Four pages merge a
+ * regular programme with its industry-certified version (BBA, BCA, MBA, MCA).
+ * Fees, eligibility, duration and offering universities come from the course
+ * and university data, so they stay in sync automatically.
+ *
+ * Curricula are indicative (typical subjects) — each university sets its own
+ * final syllabus. Images are Unsplash photo ids.
+ */
+
+export type ProgrammeVariant = {
+  courseId: string;
+  label: string;
+  badge: string;
+  summary: string;
+  extras: string[];
+  image: string;
+};
+
+export type ProgrammeContent = {
+  slug: string;
+  /** First id is the main programme; any others are merged variants. */
+  courseIds: string[];
+  title: string;
+  tagline: string;
+  hero: string;
+  overview: string[];
+  points: string[];
+  variants?: ProgrammeVariant[];
+  highlights: { title: string; text: string; image: string }[];
+  skills: string[];
+  curriculum: { title: string; subjects: string[] }[];
+  careers: { role: string; text: string; image: string }[];
+  faqs: { q: string; a: string }[];
+};
+
+/* ── Photo pool (Indian students & professionals, Unsplash licence) ─────── */
+const P = {
+  laptopGirl: "1675664534136-51375fb40129",
+  laptopGirl2: "1675664535418-959dd68004fd",
+  laptopBoy: "1637589308599-3478cc55510d",
+  typing: "1654262609484-76d1a8f3b016",
+  redSteps: "1604177091072-b7b677a077f6",
+  chairLaptop: "1686249959385-ee6c7dcdf0ec",
+  homeLaptop: "1654063841940-76939eeb1c73",
+  groupTable: "1682962232755-f1d051ddb638",
+  friends: "1558023598-0afa967eac90",
+  pairBook: "1637589316488-6d4c41b335cd",
+  writingMen: "1686624386665-4cd01b96d0f6",
+  meeting: "1577962917302-cd874c4e31d2",
+  deskWoman: "1770627016447-cb9d29ed0398",
+  blazer: "1770626899426-baed57609a30",
+  suit: "1771244702701-6c9edac63255",
+  grads: "1790339611806-1f50a1c443a6",
+  grads2: "1790339613413-4908b5e9faff",
+  grads3: "1790339614314-9514a4e40628",
+  library: "1544456203-0af5a69f5789",
+  notebook: "1757877151735-e48f41c26393",
+  writingGirl: "1595987146581-b118732eb87a",
+  outdoorStudy: "1682527896065-c457f0245ea8",
+  bookshelf: "1616487095890-d4d1487a1d8b",
+  campus: "1635246550194-11af93a2763f",
+  suitsWalk: "1635246500840-4e3358bcd50d",
+  // objects / places
+  laptopDesk: "1501504905252-473c47e087f8",
+  handWrite: "1434030216411-0b793f4b4173",
+  code: "1516321318423-f06f85e504b3",
+  notesTop: "1488190211105-8b0e65b80b4e",
+  workspace: "1499951360447-b19be8fe80f5",
+  books: "1521587760476-6c12a4b040da",
+  libraryAisle: "1427504494785-3a9ca7044f45",
+  libraryShelves: "1427504494785-3a9ca7044f45",
+  maths: "1434030216411-0b793f4b4173",
+  onlineClass: "1588196749597-9ff075ee6b5b",
+  newsroom: "1499951360447-b19be8fe80f5",
+  kids: "1595987146581-b118732eb87a",
+  charts: "1460925895917-afdab827c52f",
+  server: "1558494949-ef010cbdcc31",
+  dataScreen: "1551288049-bebda4e38f71",
+  camera: "1499951360447-b19be8fe80f5",
+  mic: "1590602847861-f357a9332bbc",
+  bank: "1601597111158-2fceff292cdc",
+  calculator: "1554224155-6726b3ff858f",
+  history: "1461360370896-922624d12aa1",
+  parliament: "1635246500840-4e3358bcd50d",
+  city: "1635246550194-11af93a2763f",
+  hindiBooks: "1513475382585-d06e58bcb0e0",
+};
+
+/* ── Shared building blocks ─────────────────────────────────────────────── */
+const commonHighlights = [
+  { title: "UGC-entitled degree", text: "Equivalent to a regular, on-campus degree under UGC regulations — valid for government jobs and higher studies.", image: P.grads },
+  { title: "Live & recorded classes", text: "Attend live sessions or watch recordings on the university LMS — learn around your job and family.", image: P.laptopGirl2 },
+  { title: "Exams on weekends", text: "Online, proctored exams on Saturdays and Sundays, so you never need to take leave.", image: P.notebook },
+  { title: "Degree on DigiLocker", text: "Marksheets and degree certificate issued digitally through NAD — share them instantly with employers.", image: P.deskWoman },
+];
+
+const faqsFor = (name: string, extra: { q: string; a: string }[] = []) => [
+  ...extra,
+  { q: `Is the online ${name} valid for government jobs?`, a: `Yes. Under the UGC (ODL & Online Programmes) Regulations, 2020, an online ${name} from a UGC-entitled university is equivalent to a regular degree and is valid for government jobs, competitive exams and higher studies.` },
+  { q: "How are classes and exams conducted?", a: "Classes run on the university's Learning Management System (LMS) with live and recorded lectures, e-books and assignments. Exams are online and proctored, usually on weekends." },
+  { q: "Can I study while working?", a: "Yes. The programme is designed for working professionals — you can study at your own pace and attend exams on weekends without leaving your job." },
+  { q: "How do I apply?", a: "Submit an enquiry on this page. A College Universe counsellor will check your eligibility, compare universities and fees with you, and help you complete the online application and document upload." },
+];
+
+/* ── Programmes ─────────────────────────────────────────────────────────── */
+export const programmes: ProgrammeContent[] = [
+  /* MBA + MBA with triple certification */
+  {
+    slug: "mba",
+    courseIds: ["mba", "mba-capm-pwc"],
+    title: "Online MBA",
+    tagline: "Become a future-ready business leader — with an optional triple industry certification track.",
+    hero: P.meeting,
+    overview: [
+      "The Online MBA is a two-year, UGC-entitled postgraduate programme that builds strong foundations in management — marketing, finance, people, operations and strategy — and lets you specialise in the area that matches your career goals.",
+      "Choose the regular MBA, or the MBA with triple certification, where industry partners such as PwC, PMI (CAPM-aligned project management training) and Harvard Business Publishing add global credentials on top of your degree.",
+    ],
+    points: ["Dual specialisation options", "Case studies, live projects & capstone", "Industry certification track available", "Career services with leading hiring partners"],
+    variants: [
+      { courseId: "mba", label: "MBA", badge: "Regular", summary: "The complete two-year MBA with core management subjects and your choice of specialisation.", extras: ["Core + elective management subjects", "Specialisation in semesters 3 & 4", "Capstone project"], image: P.meeting },
+      { courseId: "mba-capm-pwc", label: "MBA with Triple Certificate", badge: "PwC · PMI · Harvard", summary: "The same UGC-entitled MBA, enhanced with three industry credentials for stronger corporate exposure.", extras: ["PwC co-created finance modules & certificate", "PMI-aligned project management training (CAPM)", "Harvard Business Publishing certificate"], image: P.suit },
+    ],
+    highlights: [
+      { title: "Choose your specialisation", text: "Marketing, Finance, HR, Operations, Business Analytics and more — study what your career needs.", image: P.groupTable },
+      { title: "Learn from real business cases", text: "Case studies, simulations and live projects turn management theory into practical decisions.", image: P.meeting },
+      ...commonHighlights,
+    ],
+    skills: ["Strategic thinking", "Financial analysis", "Marketing strategy", "Leadership & teamwork", "Data-driven decisions", "Project management"],
+    curriculum: [
+      { title: "Semester 1", subjects: ["Principles of Management & Organisational Behaviour", "Managerial Economics", "Financial Reporting & Analysis", "Marketing Management", "Business Communication", "Business Statistics"] },
+      { title: "Semester 2", subjects: ["Financial Management", "Human Resource Management", "Operations Management", "Business Research Methods", "Legal Aspects of Business", "Management Information Systems"] },
+      { title: "Semester 3", subjects: ["Strategic Management", "Entrepreneurship & Innovation", "Specialisation Elective I", "Specialisation Elective II", "Specialisation Elective III", "Summer Internship / Project"] },
+      { title: "Semester 4", subjects: ["Business Ethics & Corporate Governance", "International Business", "Specialisation Elective IV", "Specialisation Elective V", "Capstone Project"] },
+    ],
+    careers: [
+      { role: "Marketing Manager", text: "Plan campaigns, brands and growth strategy.", image: P.blazer },
+      { role: "Financial Analyst", text: "Analyse performance, budgets and investments.", image: P.charts },
+      { role: "HR Manager", text: "Lead hiring, people development and culture.", image: P.deskWoman },
+      { role: "Operations Manager", text: "Run efficient processes and supply chains.", image: P.meeting },
+      { role: "Business Analyst", text: "Turn data into business decisions.", image: P.dataScreen },
+      { role: "Project Manager", text: "Deliver projects on time and on budget.", image: P.suit },
+    ],
+    faqs: faqsFor("MBA", [
+      { q: "What is the difference between the MBA and the MBA with triple certificate?", a: "Both lead to the same UGC-entitled MBA degree. The triple-certificate version adds industry credentials from PwC, PMI (CAPM-aligned training) and Harvard Business Publishing, and has a higher fee. Compare the fees below." },
+    ]),
+  },
+
+  /* BBA + BBA Microsoft */
+  {
+    slug: "bba",
+    courseIds: ["bba", "bba-microsoft"],
+    title: "Online BBA",
+    tagline: "Start your business career after 12th — with an optional Microsoft certification track.",
+    hero: P.groupTable,
+    overview: [
+      "The Online BBA is a three-year undergraduate degree that introduces you to how businesses work — management, marketing, accounting, finance, HR and entrepreneurship — while building communication and digital skills employers value.",
+      "Choose the regular BBA, or the BBA with Microsoft certification, which adds Microsoft learning content and certification preparation in in-demand digital tools.",
+    ],
+    points: ["Start right after 10+2", "Foundation for MBA and management roles", "Microsoft certification track available", "Projects & internships built in"],
+    variants: [
+      { courseId: "bba", label: "BBA", badge: "Regular", summary: "The complete three-year BBA with core business subjects and electives.", extras: ["Management, marketing & finance foundations", "Electives in semesters 5 & 6", "Final-year project"], image: P.groupTable },
+      { courseId: "bba-microsoft", label: "BBA with Microsoft", badge: "Microsoft certified", summary: "The same UGC-entitled BBA, with Microsoft learning content and certification preparation built in.", extras: ["Microsoft certification preparation", "Hands-on digital & productivity tools", "Stronger profile for corporate roles"], image: P.typing },
+    ],
+    highlights: [
+      { title: "Business basics, done right", text: "Accounting, marketing, HR, economics and management — the full foundation of business.", image: P.handWrite },
+      { title: "Projects & presentations", text: "Build confidence with case studies, group projects and business presentations.", image: P.friends },
+      ...commonHighlights,
+    ],
+    skills: ["Business communication", "Accounting basics", "Marketing", "Team leadership", "MS Office & digital tools", "Problem solving"],
+    curriculum: [
+      { title: "Semester 1", subjects: ["Principles of Management", "Business Economics", "Financial Accounting", "Business Communication", "Computer Fundamentals"] },
+      { title: "Semester 2", subjects: ["Organisational Behaviour", "Business Mathematics & Statistics", "Cost Accounting", "Marketing Fundamentals", "Environmental Studies"] },
+      { title: "Semester 3", subjects: ["Human Resource Management", "Financial Management", "Business Law", "Management Information Systems"] },
+      { title: "Semester 4", subjects: ["Operations Management", "Research Methodology", "Consumer Behaviour", "Entrepreneurship Development"] },
+      { title: "Semester 5", subjects: ["Strategic Management", "Elective I", "Elective II", "Summer Training Project"] },
+      { title: "Semester 6", subjects: ["International Business", "Elective III", "Elective IV", "Final Project"] },
+    ],
+    careers: [
+      { role: "Business Development Executive", text: "Find clients and grow revenue.", image: P.suit },
+      { role: "Marketing Executive", text: "Support campaigns, social media and sales.", image: P.blazer },
+      { role: "HR Executive", text: "Help with hiring and employee relations.", image: P.deskWoman },
+      { role: "Sales Manager", text: "Lead a team and hit sales targets.", image: P.suitsWalk },
+      { role: "Operations Executive", text: "Keep daily business running smoothly.", image: P.meeting },
+      { role: "Entrepreneur", text: "Start and run your own business.", image: P.chairLaptop },
+    ],
+    faqs: faqsFor("BBA", [
+      { q: "What is the difference between the BBA and the BBA with Microsoft?", a: "Both lead to the same UGC-entitled BBA degree. The Microsoft version adds Microsoft learning content and certification preparation, and has a higher fee. Compare the fees below." },
+    ]),
+  },
+
+  /* BCA + BCA Microsoft */
+  {
+    slug: "bca",
+    courseIds: ["bca", "bca-microsoft"],
+    title: "Online BCA",
+    tagline: "Build a career in software and IT — with an optional Microsoft certification track.",
+    hero: P.laptopBoy,
+    overview: [
+      "The Online BCA is a three-year undergraduate degree in computer applications. You learn programming, databases, web development, networking and cloud — and finish with real projects you can show employers.",
+      "Choose the regular BCA, or the BCA with Microsoft certification, which adds Microsoft learning paths such as Azure and AI fundamentals and prepares you for Microsoft certification exams.",
+    ],
+    points: ["Programming from semester 1", "Specialise in data, cloud or full stack", "Microsoft certification track available", "Minor & major projects"],
+    variants: [
+      { courseId: "bca", label: "BCA", badge: "Regular", summary: "The complete three-year BCA with programming, databases, web and cloud subjects.", extras: ["C, C++, Java & Python", "Specialisation from semester 5", "Minor and major projects"], image: P.laptopBoy },
+      { courseId: "bca-microsoft", label: "BCA with Microsoft", badge: "Microsoft certified", summary: "The same UGC-entitled BCA, with Microsoft learning paths and certification preparation (e.g. Azure AI).", extras: ["Microsoft Azure & AI learning paths", "Certification exam preparation", "Industry-ready cloud skills"], image: P.typing },
+    ],
+    highlights: [
+      { title: "Code from day one", text: "C, C++, Java, Python and web technologies — learn by building programs and apps.", image: P.code },
+      { title: "Projects for your portfolio", text: "Minor and major projects give you real work to show recruiters.", image: P.typing },
+      ...commonHighlights,
+    ],
+    skills: ["Programming (C, Java, Python)", "Databases & SQL", "Web development", "Cloud basics", "Data analytics", "Problem solving"],
+    curriculum: [
+      { title: "Semester 1", subjects: ["Computer Fundamentals", "Programming in C", "Mathematics I", "Digital Electronics", "Communication Skills"] },
+      { title: "Semester 2", subjects: ["Data Structures", "Object-Oriented Programming with C++", "Mathematics II", "Web Design (HTML & CSS)", "Environmental Studies"] },
+      { title: "Semester 3", subjects: ["Database Management Systems", "Java Programming", "Computer Networks", "Discrete Mathematics"] },
+      { title: "Semester 4", subjects: ["Software Engineering", "Python Programming", "Web Technologies (JavaScript)", "Operating Systems"] },
+      { title: "Semester 5", subjects: ["Cloud Computing", "Data Analytics", "Specialisation Elective I", "Minor Project"] },
+      { title: "Semester 6", subjects: ["Artificial Intelligence & ML Fundamentals", "Cyber Security", "Specialisation Elective II", "Major Project"] },
+    ],
+    careers: [
+      { role: "Software Developer", text: "Build applications and websites.", image: P.laptopBoy },
+      { role: "Web Developer", text: "Create responsive, modern web apps.", image: P.code },
+      { role: "Data Analyst", text: "Find insights in business data.", image: P.dataScreen },
+      { role: "Cloud Support Associate", text: "Manage cloud services and deployments.", image: P.server },
+      { role: "System Administrator", text: "Keep systems and networks running.", image: P.typing },
+      { role: "IT Support Engineer", text: "Help teams solve technical problems.", image: P.chairLaptop },
+    ],
+    faqs: faqsFor("BCA", [
+      { q: "What is the difference between the BCA and the BCA with Microsoft?", a: "Both lead to the same UGC-entitled BCA degree. The Microsoft version adds Microsoft learning paths (such as Azure and AI) and certification exam preparation, and has a higher fee. Compare the fees below." },
+    ]),
+  },
+
+  /* MCA + MCA Microsoft */
+  {
+    slug: "mca",
+    courseIds: ["mca", "mca-microsoft"],
+    title: "Online MCA",
+    tagline: "Advance into software engineering, AI and cloud — with an optional Microsoft certification track.",
+    hero: P.typing,
+    overview: [
+      "The Online MCA is a two-year postgraduate degree for graduates who want a professional career in software. It covers advanced programming, algorithms, databases, cloud, machine learning and cyber security.",
+      "Choose the regular MCA, or the MCA with Microsoft certification, which adds Microsoft learning paths and certification preparation in cloud and AI.",
+    ],
+    points: ["Advanced programming & algorithms", "AI/ML and cyber security electives", "Microsoft certification track available", "Industry-style capstone project"],
+    variants: [
+      { courseId: "mca", label: "MCA", badge: "Regular", summary: "The complete two-year MCA with advanced computing subjects and electives.", extras: ["Algorithms, databases & networks", "Electives in AI/ML or cyber security", "Major project"], image: P.typing },
+      { courseId: "mca-microsoft", label: "MCA with Microsoft", badge: "Microsoft certified", summary: "The same UGC-entitled MCA, with Microsoft cloud & AI learning paths and certification preparation.", extras: ["Microsoft Azure & AI learning paths", "Certification exam preparation", "Hands-on cloud labs"], image: P.laptopBoy },
+    ],
+    highlights: [
+      { title: "Industry-relevant electives", text: "AI & machine learning, cloud computing and cyber security — skills in high demand.", image: P.server },
+      { title: "Build a real capstone", text: "Finish with a major project that solves a real problem.", image: P.code },
+      ...commonHighlights,
+    ],
+    skills: ["Advanced Java & Python", "Algorithms", "Cloud computing", "Machine learning", "Cyber security", "Software design"],
+    curriculum: [
+      { title: "Semester 1", subjects: ["Programming in Python", "Data Structures & Algorithms", "Database Systems", "Computer Networks", "Discrete Mathematics"] },
+      { title: "Semester 2", subjects: ["Advanced Java Programming", "Operating Systems", "Software Engineering", "Web Technologies", "Design & Analysis of Algorithms"] },
+      { title: "Semester 3", subjects: ["Machine Learning", "Cloud Computing", "Cyber Security", "Elective I", "Minor Project"] },
+      { title: "Semester 4", subjects: ["Mobile Application Development", "Big Data Analytics", "Elective II", "Major Project"] },
+    ],
+    careers: [
+      { role: "Software Engineer", text: "Design and build large applications.", image: P.typing },
+      { role: "Full Stack Developer", text: "Work across front end and back end.", image: P.code },
+      { role: "Cloud Engineer", text: "Build and manage cloud infrastructure.", image: P.server },
+      { role: "ML Engineer", text: "Create models that learn from data.", image: P.dataScreen },
+      { role: "Cyber Security Analyst", text: "Protect systems from attacks.", image: P.laptopBoy },
+      { role: "Technical Lead", text: "Guide developer teams and architecture.", image: P.meeting },
+    ],
+    faqs: faqsFor("MCA", [
+      { q: "What is the difference between the MCA and the MCA with Microsoft?", a: "Both lead to the same UGC-entitled MCA degree. The Microsoft version adds Microsoft cloud & AI learning paths and certification preparation, and has a higher fee. Compare the fees below." },
+      { q: "Can I do an MCA without a BCA?", a: "Usually yes — graduates with Mathematics at 10+2 or graduation level (B.Sc, B.Com and others) are eligible at most universities. A counsellor can confirm for your degree." },
+    ]),
+  },
+
+  /* ── Single programmes ── */
+  {
+    slug: "ba",
+    courseIds: ["ba"],
+    title: "Online BA",
+    tagline: "A flexible arts degree that opens doors to government jobs, teaching and higher studies.",
+    hero: P.outdoorStudy,
+    overview: [
+      "The Online BA is a three-year undergraduate degree in the humanities and social sciences. Study subjects such as English, History, Political Science, Economics and Sociology, and build strong reading, writing and analytical skills.",
+      "It is one of the most popular degrees for government job aspirants and a direct path to M.A., B.Ed and civil-services preparation.",
+    ],
+    points: ["Lowest-cost online degree", "Ideal for competitive exam preparation", "Choose your subject combination", "Path to MA, B.Ed and more"],
+    highlights: [
+      { title: "Perfect for exam aspirants", text: "Subjects overlap with UPSC, SSC and state PSC syllabi — study for both together.", image: P.library },
+      { title: "Choose your subjects", text: "Combine History, Political Science, Economics, Sociology, English and more.", image: P.books },
+      ...commonHighlights,
+    ],
+    skills: ["Writing & communication", "Critical thinking", "Research", "Social awareness", "General knowledge", "Analysis"],
+    curriculum: [
+      { title: "Semester 1", subjects: ["English Communication", "Hindi / Punjabi Language", "History of India I", "Indian Constitution", "Environmental Studies"] },
+      { title: "Semester 2", subjects: ["English Literature", "Principles of Economics", "Introduction to Sociology", "History of India II"] },
+      { title: "Semester 3", subjects: ["Political Theory", "Indian Economy", "Elective Subject I", "Computer Awareness"] },
+      { title: "Semester 4", subjects: ["Indian Government & Politics", "Social Problems in India", "Elective Subject II", "Personality Development"] },
+      { title: "Semester 5", subjects: ["Modern World History", "Public Administration", "Elective Subject III", "Discipline Elective"] },
+      { title: "Semester 6", subjects: ["International Relations", "Development Economics", "Elective Subject IV", "Project / Dissertation"] },
+    ],
+    careers: [
+      { role: "Government Services", text: "Prepare for SSC, banking and state PSC exams.", image: P.suitsWalk },
+      { role: "Teacher (after B.Ed)", text: "Teach in schools after a B.Ed.", image: P.notebook },
+      { role: "Content Writer", text: "Write for websites, brands and media.", image: P.homeLaptop },
+      { role: "Office Administrator", text: "Manage offices and records.", image: P.deskWoman },
+      { role: "Social Worker", text: "Work with NGOs and communities.", image: P.friends },
+      { role: "Customer Relations", text: "Support customers in service roles.", image: P.blazer },
+    ],
+    faqs: faqsFor("BA"),
+  },
+  {
+    slug: "ba-jmc",
+    courseIds: ["ba-jmc"],
+    title: "Online BA in Journalism & Mass Communication",
+    tagline: "Learn to report, write and create for print, TV, radio and digital media.",
+    hero: P.camera,
+    overview: [
+      "The Online BA (JMC) is a three-year undergraduate degree in journalism and media. Learn reporting, editing, broadcast, advertising, public relations and digital content — the full media toolkit.",
+      "Build a portfolio of articles, videos and campaigns as you study, and graduate ready for newsrooms, agencies and content teams.",
+    ],
+    points: ["Print, broadcast & digital media", "Portfolio-based learning", "Advertising & PR modules", "Internship / project in final year"],
+    highlights: [
+      { title: "Every media format", text: "Print, TV, radio, podcasts and social media — learn how each one tells a story.", image: P.mic },
+      { title: "Build your portfolio", text: "Write, shoot and edit real stories you can show employers.", image: P.camera },
+      ...commonHighlights,
+    ],
+    skills: ["News writing", "Editing", "Video production", "Social media", "Public relations", "Interviewing"],
+    curriculum: [
+      { title: "Semester 1", subjects: ["Introduction to Mass Communication", "Communication Skills", "History of Indian Media", "Computer Applications for Media"] },
+      { title: "Semester 2", subjects: ["Reporting & Editing", "Photojournalism", "Media & Society", "Environmental Studies"] },
+      { title: "Semester 3", subjects: ["Radio Journalism", "Advertising Principles", "Media Laws & Ethics", "Feature Writing"] },
+      { title: "Semester 4", subjects: ["Television Journalism", "Public Relations", "Digital Media", "Media Research Basics"] },
+      { title: "Semester 5", subjects: ["Film Studies", "Corporate Communication", "Data Journalism", "Elective"] },
+      { title: "Semester 6", subjects: ["New Media & Content Strategy", "Media Management", "Internship / Final Project"] },
+    ],
+    careers: [
+      { role: "Journalist / Reporter", text: "Report news for print, TV or online.", image: P.mic },
+      { role: "Content Creator", text: "Create videos, posts and podcasts.", image: P.camera },
+      { role: "Copywriter", text: "Write ads and brand content.", image: P.homeLaptop },
+      { role: "PR Executive", text: "Manage brand reputation and media.", image: P.blazer },
+      { role: "Social Media Manager", text: "Grow brands on social platforms.", image: P.laptopGirl },
+      { role: "News Anchor", text: "Present news on TV and digital.", image: P.deskWoman },
+    ],
+    faqs: faqsFor("BA (JMC)"),
+  },
+  {
+    slug: "bcom",
+    courseIds: ["bcom"],
+    title: "Online B.Com",
+    tagline: "Master accounting, taxation and finance for a career in commerce.",
+    hero: P.calculator,
+    overview: [
+      "The Online B.Com is a three-year undergraduate degree in commerce. Learn accounting, taxation, GST, auditing, banking and business law — the skills every business needs.",
+      "It is a strong foundation for careers in accounts and finance, and for CA, CS, CMA, M.Com and MBA.",
+    ],
+    points: ["Accounting, tax & GST", "Banking & finance basics", "Path to CA, CS, M.Com, MBA", "Practical Tally / accounting software skills"],
+    highlights: [
+      { title: "Accounts & taxation", text: "From journal entries to income tax and GST — the core of every finance job.", image: P.calculator },
+      { title: "Banking & finance", text: "Understand how banks, insurance and markets work.", image: P.bank },
+      ...commonHighlights,
+    ],
+    skills: ["Accounting", "Taxation & GST", "Financial analysis", "Business law", "MS Excel", "Auditing basics"],
+    curriculum: [
+      { title: "Semester 1", subjects: ["Financial Accounting", "Business Economics", "Business Communication", "Environmental Studies"] },
+      { title: "Semester 2", subjects: ["Corporate Accounting", "Business Law", "Business Mathematics", "Computer Applications in Business"] },
+      { title: "Semester 3", subjects: ["Cost Accounting", "Company Law", "Business Statistics", "Banking & Insurance"] },
+      { title: "Semester 4", subjects: ["Income Tax Law & Practice", "Management Accounting", "Financial Markets", "E-Commerce"] },
+      { title: "Semester 5", subjects: ["Goods & Services Tax (GST)", "Auditing", "Financial Management", "Elective"] },
+      { title: "Semester 6", subjects: ["Corporate Tax Planning", "International Business", "Elective", "Project"] },
+    ],
+    careers: [
+      { role: "Accountant", text: "Manage books and financial records.", image: P.calculator },
+      { role: "Tax Consultant", text: "Handle income tax and GST filing.", image: P.handWrite },
+      { role: "Bank Officer", text: "Work in banking operations and sales.", image: P.bank },
+      { role: "Financial Analyst", text: "Analyse business performance.", image: P.charts },
+      { role: "Audit Assistant", text: "Support audits and compliance.", image: P.deskWoman },
+      { role: "Insurance Advisor", text: "Advise clients on insurance plans.", image: P.blazer },
+    ],
+    faqs: faqsFor("B.Com"),
+  },
+  {
+    slug: "mcom",
+    courseIds: ["mcom"],
+    title: "Online M.Com",
+    tagline: "Deepen your expertise in finance, taxation and accounting.",
+    hero: P.charts,
+    overview: [
+      "The Online M.Com is a two-year postgraduate degree for commerce graduates. It covers advanced accounting, corporate taxation, financial management, investment and research.",
+      "Ideal for accounts and finance professionals seeking promotion, and for those preparing for teaching (UGC-NET) or a PhD.",
+    ],
+    points: ["Advanced accounting & tax", "Finance & investment electives", "Eligible for UGC-NET & PhD", "Dissertation / research project"],
+    highlights: [
+      { title: "Finance & taxation focus", text: "Corporate tax planning, GST, financial and portfolio management.", image: P.charts },
+      { title: "Research & teaching path", text: "Builds the research base for UGC-NET, lecturer roles and PhD.", image: P.library },
+      ...commonHighlights,
+    ],
+    skills: ["Advanced accounting", "Tax planning", "Financial management", "Investment analysis", "Research", "Reporting"],
+    curriculum: [
+      { title: "Semester 1", subjects: ["Advanced Financial Accounting", "Managerial Economics", "Organisational Behaviour", "Business Environment"] },
+      { title: "Semester 2", subjects: ["Corporate Tax Planning", "Financial Management", "Research Methodology", "Statistical Analysis"] },
+      { title: "Semester 3", subjects: ["Security Analysis & Portfolio Management", "GST & Customs Law", "International Finance", "Elective"] },
+      { title: "Semester 4", subjects: ["Auditing & Assurance", "Strategic Management", "Elective", "Dissertation"] },
+    ],
+    careers: [
+      { role: "Finance Manager", text: "Lead budgeting and financial planning.", image: P.charts },
+      { role: "Tax Specialist", text: "Advise on corporate and indirect tax.", image: P.calculator },
+      { role: "Lecturer (after NET)", text: "Teach commerce in colleges.", image: P.notebook },
+      { role: "Investment Analyst", text: "Research stocks and portfolios.", image: P.dataScreen },
+      { role: "Senior Accountant", text: "Own company accounts and reporting.", image: P.deskWoman },
+      { role: "Banking Professional", text: "Grow into banking management.", image: P.bank },
+    ],
+    faqs: faqsFor("M.Com"),
+  },
+  ...(
+    [
+      ["ma-english", "Online M.A. English", "Study great literature and master the English language.", P.books, ["British, American and Indian writing in English", "Literary theory and criticism", "Linguistics and English Language Teaching"], ["British Poetry", "British Drama", "Literary Criticism & Theory", "Indian Writing in English", "American Literature", "Linguistics", "Post-Colonial Literature", "Women's Writing", "English Language Teaching", "Dissertation"], [["English Lecturer", P.notebook], ["Content Writer", P.homeLaptop], ["Editor", P.handWrite], ["Translator", P.library], ["Corporate Trainer", P.blazer], ["Communication Specialist", P.deskWoman]]],
+      ["ma-history", "Online M.A. History", "Explore India's and the world's past — and prepare for teaching and civil services.", P.history, ["Ancient, medieval and modern Indian history", "World history and historiography", "Strong overlap with civil-services syllabi"], ["Historiography", "Ancient India", "Medieval India", "Modern India", "World History", "Indian National Movement", "History of Punjab", "Economic History of India", "Contemporary World", "Dissertation"], [["History Lecturer", P.notebook], ["Civil Services Aspirant", P.suitsWalk], ["Archivist", P.libraryShelves], ["Museum Curator", P.history], ["Researcher", P.library], ["Heritage Guide", P.campus]]],
+      ["ma-economics", "Online M.A. Economics", "Understand markets, policy and development with economic analysis.", P.charts, ["Micro and macroeconomic theory", "Quantitative methods and econometrics", "Indian and international economy"], ["Microeconomic Theory", "Macroeconomic Theory", "Quantitative Methods", "Indian Economy", "Public Economics", "International Economics", "Development Economics", "Econometrics", "Monetary Economics", "Dissertation"], [["Economist", P.charts], ["Policy Analyst", P.suit], ["Economics Lecturer", P.notebook], ["Research Associate", P.dataScreen], ["Banking Professional", P.bank], ["Data Analyst", P.laptopBoy]]],
+      ["ma-polsci", "Online M.A. Political Science", "Understand governance, politics and international relations.", P.parliament, ["Political thought, Indian and Western", "Indian government, public administration and foreign policy", "Very useful for UPSC and state PSC exams"], ["Western Political Thought", "Indian Political Thought", "Comparative Politics", "International Relations", "Indian Government & Politics", "Public Administration", "Research Methods", "Indian Foreign Policy", "Human Rights", "Dissertation"], [["Civil Services Aspirant", P.suitsWalk], ["Political Analyst", P.suit], ["Lecturer", P.notebook], ["Policy Researcher", P.library], ["Journalist", P.mic], ["NGO Programme Officer", P.friends]]],
+      ["ma-sociology", "Online M.A. Sociology", "Study society, communities and social change in India.", P.city, ["Sociological theory, classical and contemporary", "Indian society, rural and urban sociology", "Research methods and fieldwork"], ["Classical Sociological Theory", "Indian Society", "Research Methodology", "Rural Sociology", "Urban Sociology", "Social Stratification", "Gender & Society", "Sociology of Development", "Contemporary Theory", "Dissertation"], [["Social Researcher", P.library], ["NGO Manager", P.friends], ["Lecturer", P.notebook], ["HR Professional", P.deskWoman], ["Community Development Officer", P.campus], ["Counsellor", P.blazer]]],
+      ["ma-hindi", "Online M.A. Hindi", "हिंदी भाषा और साहित्य में स्नातकोत्तर — teach, write and translate.", P.hindiBooks, ["History of Hindi literature, poetry and prose", "Linguistics and literary criticism", "Functional Hindi, media writing and translation"], ["History of Hindi Literature", "Ancient & Medieval Hindi Poetry", "Modern Hindi Poetry", "Hindi Prose: Novel & Story", "Drama & Theatre", "Hindi Linguistics", "Literary Criticism", "Functional Hindi", "Media Writing & Translation", "Dissertation"], [["Hindi Lecturer", P.notebook], ["Hindi Officer (Rajbhasha)", P.suit], ["Translator", P.library], ["Content Writer", P.homeLaptop], ["Journalist", P.mic], ["Editor", P.handWrite]]],
+      ["ma-jmc", "Online M.A. Journalism & Mass Communication", "Lead in news, digital media and corporate communication.", P.mic, ["Communication theory and media research", "Broadcast, digital and data journalism", "Advertising, PR and corporate communication"], ["Communication Theories", "Print Journalism", "Broadcast Journalism", "Media Laws & Ethics", "Digital & Social Media", "Advertising & Brand Communication", "Corporate Communication & PR", "Media Research", "Documentary Production", "Dissertation / Project"], [["Senior Journalist", P.mic], ["Digital Media Manager", P.laptopGirl], ["PR Manager", P.blazer], ["Content Strategist", P.homeLaptop], ["Media Researcher", P.library], ["Producer", P.camera]]],
+      ["msc-maths", "Online M.Sc Mathematics", "Advanced mathematics for teaching, research, analytics and finance.", P.maths, ["Pure mathematics: analysis, algebra and topology", "Applied mathematics: numerical methods and operations research", "Strong base for NET, PhD and data roles"], ["Real Analysis", "Abstract Algebra", "Complex Analysis", "Ordinary Differential Equations", "Topology", "Linear Algebra", "Partial Differential Equations", "Numerical Analysis", "Operations Research", "Project"], [["Mathematics Lecturer", P.notebook], ["Data Analyst", P.dataScreen], ["Actuarial Analyst", P.charts], ["Statistician", P.laptopBoy], ["Quantitative Analyst", P.calculator], ["Researcher", P.library]]],
+      ["msc-data-science", "Online M.Sc Data Science", "Turn data into decisions with statistics, Python and machine learning.", P.dataScreen, ["Statistics, Python and SQL foundations", "Machine learning, deep learning and NLP", "Big data, cloud and a capstone project"], ["Statistics for Data Science", "Python Programming", "Linear Algebra for ML", "Databases & SQL", "Machine Learning", "Data Visualisation", "Big Data Technologies", "Deep Learning", "Natural Language Processing", "Capstone Project"], [["Data Scientist", P.dataScreen], ["Data Analyst", P.laptopBoy], ["ML Engineer", P.typing], ["Business Intelligence Analyst", P.charts], ["Data Engineer", P.server], ["AI Specialist", P.code]]],
+      ["mlib", "Online Master of Library & Information Science", "Manage libraries, information and digital knowledge systems.", P.libraryShelves, ["Knowledge organisation and information retrieval", "Digital libraries and ICT", "Library management and research"], ["Knowledge Organisation", "Information Sources & Services", "Library Management", "ICT in Libraries", "Information Retrieval", "Digital Libraries", "Research Methodology", "Dissertation"], [["Librarian", P.libraryShelves], ["Information Officer", P.deskWoman], ["Documentation Officer", P.handWrite], ["Digital Archivist", P.typing], ["Knowledge Manager", P.meeting], ["Library Lecturer (after NET)", P.notebook]]],
+    ] as const
+  ).map(([id, title, tagline, hero, points, subjects, careers]) => pgArts(id, title, tagline, hero, [...points], [...subjects], careers.map(([r, i]) => [r, i] as [string, string]))),
+  ...(
+    [
+      ["dba", "Online Diploma in Business Administration", "A one-year diploma to start your business and management career.", P.handWrite, ["Principles of Management", "Business Communication", "Accounting for Managers", "Marketing Basics"], ["Human Resource Basics", "Business Environment", "Entrepreneurship", "Project"], [["Office Executive", P.deskWoman], ["Sales Executive", P.suit], ["Business Assistant", P.meeting], ["Entrepreneur", P.chairLaptop]]],
+      ["dca", "Online Diploma in Computer Applications", "A one-year diploma in practical computer and office skills.", P.laptopDesk, ["Computer Fundamentals", "MS Office (Word, Excel, PowerPoint)", "Internet & Email", "Programming Basics"], ["Database Basics", "Web Design", "Accounting Software (Tally)", "Project"], [["Computer Operator", P.typing], ["Data Entry Executive", P.homeLaptop], ["Office Assistant", P.deskWoman], ["IT Support", P.laptopBoy]]],
+      ["decce", "Online Diploma in Early Childhood Care & Education", "A one-year diploma to teach and care for young children.", P.kids, ["Child Development", "Early Childhood Care", "Health & Nutrition", "Play-Based Learning"], ["Curriculum Planning", "Child Psychology", "Inclusive Education", "Practicum"], [["Pre-school Teacher", P.kids], ["Day-care Supervisor", P.friends], ["Teaching Assistant", P.notebook], ["Pre-school Entrepreneur", P.chairLaptop]]],
+    ] as const
+  ).map(([id, title, tagline, hero, s1, s2, careers]) => diploma(id, title, tagline, hero, [...s1], [...s2], careers.map(([r, i]) => [r, i] as [string, string]))),
+];
+
+/* ── Builders for similar programmes ───────────────────────────────────── */
+function pgArts(id: string, title: string, tagline: string, hero: string, points: string[], subjects: string[], careers: [string, string][]): ProgrammeContent {
+  const name = title.replace(/^Online /, "");
+  const sems = id === "mlib" ? 2 : 4; // M.Lib is 1 year at some universities
+  const perSem = Math.ceil(subjects.length / sems);
+  return {
+    slug: id,
+    courseIds: [id],
+    title,
+    tagline,
+    hero,
+    overview: [
+      `The ${title} is a UGC-entitled postgraduate programme. ${tagline}`,
+      "Learn on the university's LMS with live and recorded lectures, e-library access and assignments — and take exams on weekends, so you can keep working while you study.",
+    ],
+    points: [...points, "Eligible for UGC-NET and PhD"],
+    highlights: [
+      { title: "In-depth subject knowledge", text: points[0], image: hero },
+      { title: "Research & teaching path", text: "Prepare for UGC-NET, lecturer roles and a PhD with research methods and a dissertation.", image: P.library },
+      ...commonHighlights,
+    ],
+    skills: ["Subject expertise", "Research", "Academic writing", "Critical analysis", "Presentation", "Teaching skills"],
+    curriculum: Array.from({ length: sems }, (_, i) => i).map((i) => ({ title: `Semester ${i + 1}`, subjects: subjects.slice(i * perSem, (i + 1) * perSem) })).filter((s) => s.subjects.length),
+    careers: careers.map(([role, image]) => ({ role, text: careerText(role), image })),
+    faqs: faqsFor(name),
+  };
+}
+
+function diploma(id: string, title: string, tagline: string, hero: string, s1: string[], s2: string[], careers: [string, string][]): ProgrammeContent {
+  const name = title.replace(/^Online /, "");
+  return {
+    slug: id,
+    courseIds: [id],
+    title,
+    tagline,
+    hero,
+    overview: [
+      `The ${title} is a one-year, job-oriented programme. ${tagline}`,
+      "It is open to anyone who has passed 10+2, is quick to complete, and can be a stepping stone to a full degree.",
+    ],
+    points: ["Complete in just 1 year", "Practical, job-ready skills", "Open after 10+2", "Low fees, easy instalments"],
+    highlights: [
+      { title: "Job-ready in one year", text: "Short, practical and focused on skills employers ask for.", image: hero },
+      { title: "Learn by doing", text: "Assignments and a final project help you apply every module.", image: P.writingGirl },
+      ...commonHighlights,
+    ],
+    skills: ["Practical skills", "Communication", "Computer literacy", "Teamwork"],
+    curriculum: [
+      { title: "Semester 1", subjects: s1 },
+      { title: "Semester 2", subjects: s2 },
+    ],
+    careers: careers.map(([role, image]) => ({ role, text: careerText(role), image })),
+    faqs: faqsFor(name),
+  };
+}
+
+function careerText(role: string) {
+  const r = role.toLowerCase();
+  if (/lecturer|teacher|teaching/.test(r)) return "Teach in colleges and schools (NET / B.Ed as required).";
+  if (/civil|government|officer/.test(r)) return "Work in government departments and services.";
+  if (/writer|editor|content|copy/.test(r)) return "Create and edit content for media and brands.";
+  if (/journalist|anchor|producer|media/.test(r)) return "Tell stories across news and digital media.";
+  if (/research|analyst|scientist|statistic|economist/.test(r)) return "Analyse information and support decisions.";
+  if (/librar|archiv|document|knowledge|information/.test(r)) return "Organise and manage information resources.";
+  if (/entrepreneur/.test(r)) return "Start and grow your own venture.";
+  return "Grow into a professional role in your field.";
+}
+
+/* ── Lookups ────────────────────────────────────────────────────────────── */
+export const getProgramme = (slug: string) => programmes.find((p) => p.slug === slug);
+
+/** Programme page slug for any course id (variants map to their merged page). */
+export const programmeSlugFor = (courseId: string) => programmes.find((p) => p.courseIds.includes(courseId))?.slug;

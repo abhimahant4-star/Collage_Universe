@@ -36,8 +36,8 @@ export const site = {
   mobilePattern: /^(?:\+?91[\s-]?|0)?[6-9]\d{9}$/,
   mobileHint: "10-digit mobile number, e.g. 98765 43210",
 
-  /** Shows a small notice in the footer while sample college data is in use. */
-  showSampleNotice: true,
+  /** "Partner universities" figure shown in the home page stats (set by the client). */
+  partnerUniversities: 12,
 } as const;
 
 export type Site = typeof site;
