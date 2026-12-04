@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import { colleges } from "@/data/colleges";
 import ScrollReveal from "./ScrollReveal";
 import MobileActionBar from "./MobileActionBar";
+import FloatingActions from "./FloatingActions";
 
 const collegeLinks = colleges.map((c) => ({ href: `/universities/${c.slug}`, name: c.name, city: c.city }));
 
@@ -23,6 +24,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <Footer />
       <div className="h-14 lg:hidden" aria-hidden />
       <MobileActionBar />
+      <FloatingActions />
       <ScrollReveal />
     </>
   );
