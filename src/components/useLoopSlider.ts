@@ -10,7 +10,7 @@ export const SLIDE_SPEED = 800; // ms slide animation
  * slide 0 at position n, so the loop always moves left without rewinding.
  * `pos` drives `translateX(-pos * 100%)`; `active` is the real slide index.
  */
-export function useLoopSlider(n: number, { interval = SLIDE_INTERVAL, paused = false }: { interval?: number; paused?: boolean } = {}) {
+export function useLoopSlider(n: number, { interval = SLIDE_INTERVAL, paused = false, autoplayAlways = false }: { interval?: number; paused?: boolean; /** keep auto-advancing even with prefers-reduced-motion */ autoplayAlways?: boolean } = {}) {
   const [pos, setPos] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [reduced, setReduced] = useState(false);
@@ -72,10 +72,10 @@ export function useLoopSlider(n: number, { interval = SLIDE_INTERVAL, paused = f
   // Keyed on the visible slide, so the silent clone-to-first reset does not restart the timer.
   const active = n > 0 ? pos % n : 0;
   useEffect(() => {
-    if (n < 2 || paused || reduced) return;
+    if (n < 2 || paused || (reduced && !autoplayAlways)) return;
     const t = setTimeout(next, interval);
     return () => clearTimeout(t);
-  }, [active, n, paused, reduced, interval, next]);
+  }, [active, n, paused, reduced, autoplayAlways, interval, next]);
 
   return {
     pos,

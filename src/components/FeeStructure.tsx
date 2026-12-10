@@ -4,6 +4,7 @@ import type { Course, FeeSet, ProgrammeLevel } from "@/data/courses";
 import { inr } from "@/lib/format";
 import Image from "next/image";
 import { cardImage } from "@/data/images";
+import { imageUrl } from "@/data/colleges";
 
 const LEVEL_TITLE: Record<ProgrammeLevel, string> = {
   Undergraduate: "UG Programmes",
@@ -15,7 +16,8 @@ const ORDER: ProgrammeLevel[] = ["Undergraduate", "Diploma", "Postgraduate"];
 const cell = (n?: number) => (n ? inr(n) : "—");
 
 /** Programme-wise fee tables, administrative charges and fee notes. */
-export default function FeeStructure({ college }: { college: College }) {
+export default function FeeStructure({ college, photos = [] }: { college: College; photos?: string[] }) {
+  const feePhoto = (i: number) => (photos[i] ? imageUrl(photos[i]) : cardImage("fees"));
   const priced = college.courses.filter((c) => c.fees);
   const groups = ORDER.map((level) => ({ level, courses: priced.filter((c) => c.level === level) })).filter((g) => g.courses.length);
 
@@ -27,7 +29,7 @@ export default function FeeStructure({ college }: { college: College }) {
         <div className="card flex flex-col items-start gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:pr-6">
           <div className="flex items-center gap-4">
             <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl">
-              <Image src={cardImage("fees")} alt="" fill sizes="80px" className="object-cover" />
+              <Image src={feePhoto(0)} alt="" fill sizes="80px" className="object-cover" />
               <span className="absolute bottom-1 right-1 grid size-6 place-items-center rounded-md bg-gold text-navy shadow"><Info className="size-3.5" aria-hidden /></span>
             </span>
             <p className="text-muted">{college.feeNotes?.[0] ?? "Fee details are shared on request."}</p>
@@ -59,7 +61,7 @@ export default function FeeStructure({ college }: { college: College }) {
           {college.hasFees && college.feeNotes?.length ? (
             <div className="card self-start overflow-hidden">
               <div className="relative h-28 overflow-hidden">
-                <Image src={cardImage("fees")} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+                <Image src={feePhoto(1)} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
                 <div className="absolute inset-0 bg-linear-to-t from-navy/70 to-transparent" aria-hidden />
               </div>
               <div className="p-6">

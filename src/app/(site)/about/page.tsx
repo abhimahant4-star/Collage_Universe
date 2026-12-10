@@ -6,7 +6,8 @@ import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import { FaqList, PageHero, SectionHeading } from "@/components/ui";
 import { benefitIcons } from "@/components/icons";
 import { imageUrl } from "@/data/colleges";
-import { cardImage, heroImages } from "@/data/images";
+import { heroPhoto } from "@/data/images";
+import { photosFor } from "@/data/photoPlan";
 import { benefits, generalFaqs } from "@/data/content";
 import { site } from "@/data/site";
 import ParticlesBg from "@/components/ParticlesBg";
@@ -26,13 +27,15 @@ const howWeHelp = [
   { title: "Support till the end", text: "24×7 help during your studies, then job assistance and WES guidance after your degree." },
 ];
 
+const PH = photosFor("about");
+
 export default function AboutPage() {
   return (
     <>
       <PageHero
         title="Online degrees, made simple"
         text={`${site.name} helps students and working professionals earn recognised online degrees from trusted universities — with honest guidance at every step.`}
-        image={heroImages("about")}
+        image={PH.list("hero").map((id) => heroPhoto(id))}
         captions={[
           { title: "Your partner in online education", text: `${site.name} helps students and working professionals earn recognised online degrees from trusted universities.` },
           { title: "Honest counselling, no pressure", text: "Compare universities, programmes and fees with a counsellor who puts your goals first." },
@@ -65,10 +68,10 @@ export default function AboutPage() {
           </div>
           <div data-reveal="right" className="grid grid-cols-2 gap-4">
             <div className="relative aspect-[3/4] overflow-hidden rounded-3xl">
-              <Image src={imageUrl("1427504494785-3a9ca7044f45")} alt="Students attending a lecture" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+              <Image src={imageUrl(PH.list("intro")[0])} alt="Students attending a lecture" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
             </div>
             <div className="relative mt-10 aspect-[3/4] overflow-hidden rounded-3xl">
-              <Image src={imageUrl("1521587760476-6c12a4b040da")} alt="A university library with rows of books" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+              <Image src={imageUrl(PH.list("intro")[1])} alt="A university library with rows of books" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
             </div>
           </div>
         </div>
@@ -80,9 +83,9 @@ export default function AboutPage() {
         <ParticlesBg />
         <div className="container-x grid gap-6 md:grid-cols-3">
           {[
-            { img: cardImage("mission"), Icon: Target, title: "Our Mission", text: "To make recognised higher education accessible to every learner — wherever they live and whatever their schedule." },
-            { img: cardImage("vision"), Icon: Eye, title: "Our Vision", text: "To be India’s most trusted guide for online degrees, known for transparency, genuine care and student success." },
-            { img: cardImage("promise"), Icon: HandHeart, title: "Our Promise", text: "Honest advice, no pressure, and 24×7 support — from your first enquiry until you are job-ready." },
+            { img: imageUrl(PH.list("values")[0]), Icon: Target, title: "Our Mission", text: "To make recognised higher education accessible to every learner — wherever they live and whatever their schedule." },
+            { img: imageUrl(PH.list("values")[1]), Icon: Eye, title: "Our Vision", text: "To be India’s most trusted guide for online degrees, known for transparency, genuine care and student success." },
+            { img: imageUrl(PH.list("values")[2]), Icon: HandHeart, title: "Our Promise", text: "Honest advice, no pressure, and 24×7 support — from your first enquiry until you are job-ready." },
           ].map(({ img, Icon, title, text }, i) => (
             <div key={title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card card-hover group relative overflow-hidden">
               <div className="relative h-44 overflow-hidden">
@@ -111,7 +114,7 @@ export default function AboutPage() {
             {howWeHelp.map((s, i) => (
               <li key={s.title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card card-hover group overflow-hidden">
                 <div className="relative h-32 overflow-hidden">
-                  <Image src={cardImage((["counselling", "fees", "apply", "support"] as const)[i % 4])} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={imageUrl(PH.list("howWeHelp")[i])} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
                   <span className="absolute bottom-2 left-5 font-display text-4xl font-bold text-gold">0{i + 1}</span>
                 </div>
@@ -136,10 +139,17 @@ export default function AboutPage() {
               const Icon = benefitIcons[f.icon];
               return (
                 <li key={f.title} data-reveal style={{ "--reveal-delay": `${(i % 4) * 90}ms` } as React.CSSProperties} className="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md">
+                  {f.icon === "digilocker" ? (
+                    <div className="relative grid h-28 place-items-center overflow-hidden bg-white">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- official DigiLocker logo */}
+                      <img src="/logos/digilocker.svg" alt="DigiLocker logo" className="h-12 w-auto transition-transform duration-700 group-hover:scale-110" />
+                    </div>
+                  ) : (
                   <div className="relative h-28 overflow-hidden">
-                    <Image src={imageUrl(f.image)} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <Image src={imageUrl(PH.list("benefits")[i])} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
                   </div>
+                  )}
                   <span className="absolute left-5 top-[92px] grid size-10 place-items-center rounded-xl bg-gold text-navy shadow-lg"><Icon className="size-5" aria-hidden /></span>
                   <div className="p-6 pt-8">
                     <h3 className="font-semibold text-white">{f.title}</h3>

@@ -3,7 +3,11 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import { socialLinks } from "@/components/Footer";
 import { PageHero } from "@/components/ui";
-import { cardImage, heroImages } from "@/data/images";
+import { heroPhoto } from "@/data/images";
+import { imageUrl } from "@/data/colleges";
+import { photosFor } from "@/data/photoPlan";
+
+const PH = photosFor("contact");
 import Image from "next/image";
 import { site } from "@/data/site";
 import ParticlesBg from "@/components/ParticlesBg";
@@ -18,11 +22,11 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const items = [
-    { img: cardImage("phone"), Icon: Phone, label: "Phone", value: site.contact.phone, href: site.contact.phoneHref },
-    { img: cardImage("whatsapp"), Icon: MessageCircle, label: "WhatsApp", value: site.contact.whatsapp, href: `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}` },
-    { img: cardImage("email"), Icon: Mail, label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
-    { img: cardImage("office"), Icon: MapPin, label: "Office address", value: site.contact.address },
-    { img: cardImage("hours"), Icon: Clock, label: "Office hours", value: site.contact.hours },
+    { img: imageUrl(PH.list("items")[0]), Icon: Phone, label: "Phone", value: site.contact.phone, href: site.contact.phoneHref },
+    { img: imageUrl(PH.list("items")[1]), Icon: MessageCircle, label: "WhatsApp", value: site.contact.whatsapp, href: `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}` },
+    { img: imageUrl(PH.list("items")[2]), Icon: Mail, label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
+    { img: imageUrl(PH.list("items")[3]), Icon: MapPin, label: "Office address", value: site.contact.address },
+    { img: imageUrl(PH.list("items")[4]), Icon: Clock, label: "Office hours", value: site.contact.hours },
   ];
 
   return (
@@ -30,7 +34,7 @@ export default function ContactPage() {
       <PageHero
         title="Contact Us"
         text="Have a question about universities, courses or admissions? Reach out — we're happy to help."
-        image={heroImages("contact")}
+        image={PH.list("hero").map((id) => heroPhoto(id))}
         captions={[
           { title: "Talk to a counsellor 24×7", text: "Have a question about universities, courses or admissions? Reach out — we're happy to help." },
           { title: "Call, WhatsApp or email", text: "Choose the way that suits you — our team replies quickly, day or night." },

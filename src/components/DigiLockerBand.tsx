@@ -6,7 +6,7 @@ import { imageUrl } from "@/data/colleges";
  * "Access your degree on DigiLocker" band with a phone mockup.
  * Pass `university` on university pages to personalise the copy.
  */
-export default function DigiLockerBand({ university }: { university?: string }) {
+export default function DigiLockerBand({ university, bg = "1790339616267-3e7bd8aab5eb" }: { university?: string; bg?: string }) {
   const docs = [
     { t: "Degree certificate", d: university ?? "Online degree" },
     { t: "Semester marksheets", d: "All semesters" },
@@ -15,7 +15,7 @@ export default function DigiLockerBand({ university }: { university?: string }) 
 
   return (
     <section aria-label="DigiLocker" className="section relative isolate overflow-hidden bg-navy">
-      <Image src={imageUrl("1790339616267-3e7bd8aab5eb")} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-20" />
+      <Image src={imageUrl(bg)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-20" />
       <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/95 to-royal/60" aria-hidden />
       <div className="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         {/* Phone mockup */}

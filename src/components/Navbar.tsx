@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import Logo from "./Logo";
+import RecognitionTicker from "./RecognitionTicker";
 import { site } from "@/data/site";
 import { socialLinks } from "./social";
 
 export type NavCollege = { href: string; name: string; city: string };
 
 /** Pages that render an enquiry form with id="enquiry". */
-const hasForm = (p: string) => p === "/" || p === "/about" || p === "/contact" || p.startsWith("/universities") || p.startsWith("/programmes/");
+const hasForm = (p: string) => p === "/" || p === "/about" || p === "/contact" || p.startsWith("/universities");
 
 export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] }) {
   const pathname = usePathname();
@@ -105,11 +106,6 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
               About Us
             </Link>
           </li>
-          <li>
-            <Link href="/programmes" className={linkCls("/programmes")} aria-current={isActive("/programmes") ? "page" : undefined}>
-              Programmes
-            </Link>
-          </li>
           <li className="relative" ref={dropRef}>
             <button
               type="button"
@@ -122,7 +118,7 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
               <ChevronDown className={`size-4 transition-transform ${dropdown ? "rotate-180" : ""}`} aria-hidden />
             </button>
             {dropdown && (
-              <div id="colleges-menu" className="animate-rise absolute left-1/2 top-full mt-3 w-[min(44rem,90vw)] -translate-x-1/2 rounded-2xl border border-line bg-white p-3 shadow-[var(--shadow-lift)]">
+              <div id="colleges-menu" className="animate-rise absolute left-1/2 z-30 top-full mt-3 w-[min(44rem,90vw)] -translate-x-1/2 rounded-2xl border border-line bg-white p-3 shadow-[var(--shadow-lift)]">
                 <ul className="grid grid-cols-2 gap-1">
                   {collegeLinks.map((c) => (
                     <li key={c.href}>
@@ -164,13 +160,14 @@ export default function Navbar({ collegeLinks }: { collegeLinks: NavCollege[] })
         </div>
       </nav>
 
+      <RecognitionTicker />
+
       {/* Mobile menu */}
       {open && (
         <div id="mobile-menu" className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-white lg:hidden">
           <ul className="container-x grid gap-1 py-4">
             <li><Link href="/" className="block rounded-lg px-3 py-3 font-medium hover:bg-surface">Home</Link></li>
             <li><Link href="/about" className="block rounded-lg px-3 py-3 font-medium hover:bg-surface">About Us</Link></li>
-            <li><Link href="/programmes" className="block rounded-lg px-3 py-3 font-medium hover:bg-surface">Programmes</Link></li>
             <li>
               <button
                 type="button"

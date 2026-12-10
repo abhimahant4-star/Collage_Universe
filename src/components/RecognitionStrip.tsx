@@ -24,6 +24,13 @@ const items = [
     ),
   },
   {
+    key: "nirf",
+    photo: "1635246500840-4e3358bcd50d",
+    title: "NIRF Ranked",
+    text: "Partner universities ranked by NIRF",
+    mark: <img src="/logos/nirf.png" alt="National Institutional Ranking Framework (NIRF) logo" className="h-10 w-auto max-w-full object-contain sm:h-12" />,
+  },
+  {
     key: "wes",
     photo: "1790339614314-9514a4e40628",
     title: "WES Support",
@@ -44,24 +51,24 @@ const items = [
   },
 ];
 
-/** Small band of recognition highlights: UGC, NAAC, WES and UG & PG. */
-export default function RecognitionStrip() {
+/** Small band of recognition highlights: UGC, NAAC, NIRF, WES and UG & PG. */
+export default function RecognitionStrip({ photos = [] }: { photos?: string[] }) {
   return (
     <section aria-label="Recognition and approvals" className="relative bg-[#eef3ff] pb-4 pt-12 sm:pt-14">
       <div className="container-x">
         <p data-reveal className="text-center font-display text-2xl font-bold text-navy sm:text-3xl">
           Recognised, accredited &amp; <span className="text-royal">trusted</span>
         </p>
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-5">
           {items.map((it, i) => (
             <li
               key={it.key}
               data-reveal
               style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}
-              className={`card card-hover group relative overflow-hidden ${it.key === "wes" ? "ring-2 ring-gold" : ""}`}
+              className={`card card-hover group relative overflow-hidden ${it.key === "wes" ? "ring-2 ring-gold" : ""} ${i === items.length - 1 ? "col-span-2 lg:col-span-1" : ""}`}
             >
               <div className="relative h-24 overflow-hidden sm:h-28">
-                <Image src={imageUrl(it.photo)} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                <Image src={imageUrl(photos[i] ?? it.photo)} alt="" fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-linear-to-t from-navy/70 to-navy/10" aria-hidden />
               </div>
               <div className="relative -mt-8 px-3 pb-4 text-center sm:px-4 sm:pb-5">

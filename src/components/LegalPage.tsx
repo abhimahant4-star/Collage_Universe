@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/ui";
-import { heroImages } from "@/data/images";
+import { heroPhoto } from "@/data/images";
+import { photosFor } from "@/data/photoPlan";
 import ParticlesBg from "@/components/ParticlesBg";
 import Aurora from "@/components/Aurora";
 
@@ -7,7 +8,7 @@ import Aurora from "@/components/Aurora";
 export default function LegalPage({ title, sections }: { title: string; sections: { h: string; p: string }[] }) {
   return (
     <>
-      <PageHero title={title} image={heroImages("legal")}
+      <PageHero title={title} image={photosFor(/privacy/i.test(title) ? "legal:privacy" : "legal:terms").list("hero").map((id) => heroPhoto(id))}
         captions={[
           { title: "Your privacy matters", text: "How we collect, use and protect the details you share with us." },
           { title: "Clear and transparent", text: "The terms that apply when you use this website and our counselling services." },

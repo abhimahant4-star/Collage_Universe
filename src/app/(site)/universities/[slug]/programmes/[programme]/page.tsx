@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProgrammeDetail from "@/components/ProgrammeDetail";
 import { colleges, getCollege } from "@/data/colleges";
-import { getProgramme, programmes } from "@/data/programmes";
+import { getProgramme, hasProgrammePages, programmes } from "@/data/programmes";
 
 type Params = Promise<{ slug: string; programme: string }>;
 
@@ -10,7 +10,7 @@ export const dynamicParams = false;
 
 /** One page per programme a university actually offers. */
 export function generateStaticParams() {
-  return colleges.flatMap((u) =>
+  return colleges.filter((u) => hasProgrammePages(u.slug)).flatMap((u) =>
     programmes
       .filter((p) => p.courseIds.some((id) => u.courses.some((c) => c.id === id)))
       .map((p) => ({ slug: u.slug, programme: p.slug })),
@@ -21,7 +21,7 @@ async function load(params: Params) {
   const { slug, programme } = await params;
   const uni = getCollege(slug);
   const p = getProgramme(programme);
-  if (!uni || !p || !p.courseIds.some((id) => uni.courses.some((c) => c.id === id))) return null;
+  if (!uni || !hasProgrammePages(uni.slug) || !p || !p.courseIds.some((id) => uni.courses.some((c) => c.id === id))) return null;
   return { uni, p };
 }
 

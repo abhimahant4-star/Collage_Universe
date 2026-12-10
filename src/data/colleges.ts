@@ -61,6 +61,16 @@ export type CollegeInput = {
   history?: string;
   /** Auto-generated from programmes and fees when omitted */
   highlights?: string[];
+  /** Small label shown beside the logo, e.g. "Online" when the wordmark lacks it. */
+  logoTag?: string;
+  /** Single campus photo for the university page header (defaults to the first campus photo). */
+  hero?: string;
+  /** Show the header photo on the right half only (for photos too small to fill the full width sharply). */
+  heroSide?: boolean;
+  /** University-specific cards for the "Why consider" section (four recommended). */
+  whyCards?: { title: string; text: string }[];
+  /** Override the lowest per-semester fee shown as "Fees from". */
+  feesFrom?: number;
   infrastructure?: string;
   facilities?: FacilityKey[];
   courses: CourseRef[];
@@ -101,10 +111,13 @@ export type College = Omit<CollegeInput, "courses" | "admission" | "image" | "hi
   minSemesterFee?: number;
 };
 
-const unsplash = (id: string) =>
+/** Photo id → URL. "px:<id>" = Pexels, plain id = Unsplash, "/…" or "http…" = as is. */
+const unsplash = (id: string, width = 1600) =>
   id.startsWith("/") || id.startsWith("http")
     ? id
-    : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=75`;
+    : id.startsWith("px:")
+      ? `https://images.pexels.com/photos/${id.slice(3)}/pexels-photo-${id.slice(3)}.jpeg?auto=compress&cs=tinysrgb&w=${width}`
+      : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=75`;
 
 const defaultAdmission: AdmissionInfo = {
   process: [
@@ -190,7 +203,7 @@ function build(input: CollegeInput, sample: boolean): College {
   const semFees = courses.map((c) => c.fees?.semester).filter((n): n is number => !!n);
   const hasFees = semFees.length > 0;
   const hasEbd = courses.some((c) => c.fees?.ebd);
-  const minSemesterFee = hasFees ? Math.min(...semFees) : undefined;
+  const minSemesterFee = hasFees ? (input.feesFrom ?? Math.min(...semFees)) : undefined;
   const ugCount = courses.filter((c) => c.level !== "Postgraduate").length;
   const pgCount = courses.length - ugCount;
 
@@ -211,7 +224,9 @@ function build(input: CollegeInput, sample: boolean): College {
     courses,
     categories: Array.from(new Set(courses.map((c) => c.category))),
     admission: { ...defaultAdmission, ...input.admission },
-    faqs: [...(input.faqs ?? []), ...defaultFaqs(input, hasFees, hasEbd)],
+    faqs: input.faqs?.length
+      ? [...input.faqs, ...defaultFaqs(input, hasFees, hasEbd).slice(-1)]
+      : defaultFaqs(input, hasFees, hasEbd),
     highlights,
     facilities: input.facilities ?? [],
     sample,

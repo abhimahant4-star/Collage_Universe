@@ -1,5 +1,5 @@
 /**
- * Programme detail pages (/programmes/<slug>).
+ * Programme detail pages (/universities/<uni>/programmes/<slug>; CU Online only for now).
  *
  * Each page covers one programme from the course catalogue. Four pages merge a
  * regular programme with its industry-certified version (BBA, BCA, MBA, MCA).
@@ -511,3 +511,17 @@ export const getProgramme = (slug: string) => programmes.find((p) => p.slug === 
 
 /** Programme page slug for any course id (variants map to their merged page). */
 export const programmeSlugFor = (courseId: string) => programmes.find((p) => p.courseIds.includes(courseId))?.slug;
+
+/**
+ * Universities whose programmes get their own detail pages. The client is
+ * focusing on CU Online for now; add a slug here to give another university
+ * programme pages (they are generated automatically).
+ */
+export const PROGRAMME_PAGE_UNIVERSITIES = ["cu-online"];
+export const hasProgrammePages = (uniSlug: string) => PROGRAMME_PAGE_UNIVERSITIES.includes(uniSlug);
+
+/** Where a programme link should go for a university: its programme page, or its course list. */
+export const programmeHref = (uniSlug: string, courseId: string) => {
+  const slug = programmeSlugFor(courseId);
+  return slug && hasProgrammePages(uniSlug) ? `/universities/${uniSlug}/programmes/${slug}` : `/universities/${uniSlug}#courses`;
+};

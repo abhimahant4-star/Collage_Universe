@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
       // old /colleges/<sample> URLs and renamed sample slugs
       { source: "/colleges/:slug((?:northbridge|riverstone|lakeview|greenvale|highpoint|heritage-valley|pinecrest|westbrook)-.*)", destination: "/#universities", permanent: false },
       { source: "/universities/:slug((?:greenvale|highpoint|heritage-valley|westbrook)-college.*)", destination: "/#universities", permanent: false },
+      // General programme pages were removed — CU Online keeps programme pages
+      { source: "/programmes", destination: "/#programmes", permanent: false },
+      { source: "/programmes/:slug(mba|bba|bca|mca|ba-jmc|ma-jmc|msc-data-science|ma-english|ma-economics|msc-maths)", destination: "/universities/cu-online/programmes/:slug", permanent: false },
+      { source: "/programmes/:slug", destination: "/#programmes", permanent: false },
+      // DBU, LPU and GKU have no programme pages — send to their course list
+      { source: "/universities/:uni(dbu-online|lpu-online|guru-kashi-university)/programmes/:slug", destination: "/universities/:uni#courses", permanent: false },
       // The "all universities" list page was removed — send visitors to the home page section
       { source: "/universities", destination: "/#universities", permanent: false },
       { source: "/colleges", destination: "/#universities", permanent: false },
@@ -30,7 +36,10 @@ const nextConfig: NextConfig = {
     qualities: [75, 85],
     // Placeholder photography is served from Unsplash. Add your own image host
     // here (or move images into /public) when you replace the sample content.
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "images.pexels.com" },
+    ],
   },
 };
 

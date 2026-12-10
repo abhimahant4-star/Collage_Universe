@@ -71,7 +71,7 @@ export default function HeroBackdrop({ images, label = "Header photos" }: { imag
                   onClick={() => s.goTo(i)}
                   aria-label={`Show slide ${i + 1}`}
                   aria-current={i === s.active ? "true" : undefined}
-                  className="grid h-9 place-items-center px-0.5"
+                  className="grid h-9 min-w-6 place-items-center px-1"
                 >
                   <span className={`block h-1.5 rounded-full transition-all ${i === s.active ? "w-7 bg-gold" : "w-3 bg-white/45 hover:bg-white/75"}`} />
                 </button>

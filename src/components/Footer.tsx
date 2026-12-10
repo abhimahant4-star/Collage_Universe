@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, LockKeyhole, Mail, MapPin, Phone } from "lucide-react";
 import { socialLinks } from "./social";
 export { socialLinks };
 import Logo from "./Logo";
@@ -11,22 +11,22 @@ const popularCourses = [
   { id: "mca", label: "Online MCA" },
   { id: "bba", label: "Online BBA" },
   { id: "bca", label: "Online BCA" },
-  { id: "bcom", label: "Online B.Com" },
-  { id: "mcom", label: "Online M.Com" },
-  { id: "ba", label: "Online B.A." },
   { id: "ma-english", label: "Online M.A. English" },
-]
-
+  { id: "ma-jmc", label: "Online M.A. JMC" },
+  { id: "msc-data-science", label: "Online M.Sc Data Science" },
+  { id: "ba-jmc", label: "Online B.A. JMC" },
+];
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-navy-900 text-slate-300">
+    <footer className="bg-navy-900 text-white">
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        {/* Brand + social */}
         <div className="lg:col-span-4">
           <Logo light />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">{site.description}</p>
-          <ul className="mt-6 flex gap-2" aria-label="Social media">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white">{site.description}</p>
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Social media">
             {socialLinks.map(({ href, label, Icon }) => (
               <li key={label}>
                 <a
@@ -34,13 +34,19 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid size-11 place-items-center rounded-lg border border-white/15 text-slate-200 transition-colors hover:border-gold hover:text-gold"
+                  className="grid size-11 place-items-center rounded-lg border border-white/30 text-white transition-colors hover:border-gold hover:text-gold"
                 >
                   <Icon className="size-5" aria-hidden />
                 </a>
               </li>
             ))}
           </ul>
+          <Link
+            href="/admin/login"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg border border-white/30 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-gold hover:text-gold"
+          >
+            <LockKeyhole className="size-4" aria-hidden /> Admin Login
+          </Link>
         </div>
 
         <FooterCol title="Quick Links" className="lg:col-span-2">
@@ -59,34 +65,35 @@ export default function Footer() {
           ))}
         </FooterCol>
 
-        <div className="grid gap-10 sm:col-span-2 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-1 lg:gap-8">
-          <FooterCol title="Popular Courses">
-            <div className="flex flex-wrap gap-2">
-              {popularCourses.map((c) => (
-                <Link key={c.id} href={`/programmes/${c.id}`} className="rounded-full border border-white/15 px-3 py-1.5 text-xs hover:border-gold hover:text-gold">
-                  {c.label}
-                </Link>
-              ))}
-            </div>
-          </FooterCol>
-          <FooterCol title="Contact">
-            <ul className="grid gap-3 text-sm">
-              <li className="flex gap-2.5"><Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden /><a href={site.contact.phoneHref} className="hover:text-white">{site.contact.phone}</a></li>
-              <li className="flex gap-2.5"><Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden /><a href={`mailto:${site.contact.email}`} className="break-all hover:text-white">{site.contact.email}</a></li>
-              <li className="flex gap-2.5"><MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden /><span>{site.contact.address}</span></li>
-              <li className="flex gap-2.5"><Clock className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden /><span>{site.contact.hours}</span></li>
-            </ul>
-          </FooterCol>
-        </div>
+        <FooterCol title="Contact" className="lg:col-span-3">
+          <ul className="grid gap-3 text-sm text-white">
+            <li className="flex gap-2.5"><Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden /><a href={site.contact.phoneHref} className="hover:text-gold">{site.contact.phone}</a></li>
+            <li className="flex gap-2.5"><Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden /><a href={`mailto:${site.contact.email}`} className="break-all hover:text-gold">{site.contact.email}</a></li>
+            <li className="flex gap-2.5"><MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden /><span>{site.contact.address}</span></li>
+            <li className="flex gap-2.5"><Clock className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden /><span>{site.contact.hours}</span></li>
+          </ul>
+        </FooterCol>
+
+        {/* Full-width row so no column is left with empty space */}
+        <FooterCol title="Popular Courses" className="sm:col-span-2 lg:col-span-12">
+          <div className="flex flex-wrap gap-2">
+            {popularCourses.map((c) => (
+              <Link key={c.id} href={`/universities/cu-online/programmes/${c.id}`} className="rounded-full border border-white/30 px-3 py-1.5 text-xs text-white transition-colors hover:border-gold hover:text-gold">
+                {c.label}
+              </Link>
+            ))}
+          </div>
+        </FooterCol>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-3 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-white/20">
+        <div className="container-x flex flex-col gap-3 py-6 text-xs text-white sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} {site.name}. All rights reserved.</p>
-          <p className="text-slate-400">Fees are as shared by the universities and may change.</p>
-          <div className="flex gap-5">
-            <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white">Terms & Conditions</Link>
+          <p>Fees are as shared by the universities and may change.</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-1 [&>a]:inline-block [&>a]:py-1.5">
+            <Link href="/privacy-policy" className="hover:text-gold">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-gold">Terms & Conditions</Link>
+            <Link href="/admin/login" className="hover:text-gold">Admin</Link>
           </div>
         </div>
       </div>
@@ -105,7 +112,7 @@ function FooterCol({ title, children, className = "" }: { title: string; childre
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="block py-1.5 text-sm transition-colors hover:text-gold">
+    <Link href={href} className="block py-1.5 text-sm text-white transition-colors hover:text-gold">
       {children}
     </Link>
   );

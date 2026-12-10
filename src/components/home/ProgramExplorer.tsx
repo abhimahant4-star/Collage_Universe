@@ -126,8 +126,8 @@ export default function ProgramExplorer({ programs }: { programs: ProgramCard[] 
             {showAll ? "Show fewer programmes" : `Show all ${all.length} ${tab.toLowerCase()} programmes`}
           </button>
         )}
-        <Link href="/programmes" className="btn-outline">
-          View all programmes & fees <ArrowRight className="size-4" aria-hidden />
+        <Link href="/universities/cu-online#courses" className="btn-outline">
+          Explore CU Online programmes <ArrowRight className="size-4" aria-hidden />
         </Link>
       </div>
     </div>

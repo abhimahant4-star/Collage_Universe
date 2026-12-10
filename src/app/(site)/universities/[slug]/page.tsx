@@ -6,8 +6,10 @@ import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import CollegeCard from "@/components/CollegeCard";
 import FeeStructure from "@/components/FeeStructure";
 import CampusGallery from "@/components/CampusGallery";
-import HeroBackdrop, { HeroCaption, HeroSlides } from "@/components/HeroBackdrop";
+import { HeroCaption } from "@/components/HeroBackdrop";
 import DigiLockerBand from "@/components/DigiLockerBand";
+import HarvardCertificate from "@/components/HarvardCertificate";
+import CuDegreeSample from "@/components/CuDegreeSample";
 import AlumniLogos from "@/components/AlumniLogos";
 import ParticlesBg from "@/components/ParticlesBg";
 import Aurora from "@/components/Aurora";
@@ -17,7 +19,8 @@ import { Breadcrumbs, CollegeLogo, FaqList, SectionHeading } from "@/components/
 import { categoryIcons, facilityInfo } from "@/components/icons";
 import { colleges, getCollege, imageUrl, relatedColleges } from "@/data/colleges";
 import { categoryById } from "@/data/categories";
-import { programmeSlugFor } from "@/data/programmes";
+import { hasProgrammePages, programmeHref, programmeSlugFor } from "@/data/programmes";
+import { photosFor } from "@/data/photoPlan";
 import Link from "next/link";
 import type { ProgrammeLevel } from "@/data/courses";
 import { site } from "@/data/site";
@@ -48,6 +51,8 @@ const LEVELS: ProgrammeLevel[] = ["Undergraduate", "Postgraduate", "Diploma"];
 export default async function CollegePage({ params }: { params: Params }) {
   const college = getCollege((await params).slug);
   if (!college) notFound();
+  const PH = photosFor(`uni:${college.slug}`);
+  const courseIdx = (id: string) => college.courses.findIndex((c) => c.id === id);
 
   const related = relatedColleges(college);
   const levels = LEVELS.filter((l) => college.courses.some((c) => c.level === l));
@@ -58,7 +63,9 @@ export default async function CollegePage({ params }: { params: Params }) {
     title: "Academic Programmes",
     text: `${college.courses.length} programmes across ${college.categories.length} ${college.categories.length === 1 ? "stream" : "streams"}: ${college.categories.map((c) => categoryById(c).short).join(", ")}.`,
   };
-  const highlightCards = college.sample
+  const highlightCards = college.whyCards?.length
+    ? college.whyCards.map((w, i) => ({ img: "", Icon: highlightVisual(`${w.title} ${w.text}`, i).Icon, title: w.title, text: w.text }))
+    : college.sample
     ? [
         { img: college.campus[0]?.src ?? cardImage("facilities"), Icon: Building2, title: "Campus Facilities", text: `${college.facilities.length} facilities including ${college.facilities.slice(0, 3).map((f) => facilityInfo[f].label.toLowerCase()).join(", ")}.` },
         programmesCard,
@@ -107,16 +114,26 @@ export default async function CollegePage({ params }: { params: Params }) {
   return (
     <>
       {/* A. Hero */}
-      <HeroSlides count={college.campus.length}>
       <section className="relative isolate overflow-hidden bg-navy">
-        <HeroBackdrop images={college.campus.map((p) => p.src)} label={`${college.shortName} campus photos`} />
+        <div className={`absolute inset-y-0 right-0 -z-20 ${college.heroSide ? "w-full lg:w-[56%]" : "w-full"}`}>
+          <Image
+            src={college.hero ?? college.campus[0]?.src ?? college.image}
+            alt={`${college.shortName} campus`}
+            fill
+            priority
+            quality={85}
+            sizes={college.heroSide ? "(min-width: 1024px) 56vw, 100vw" : "100vw"}
+            className={`object-cover ${college.heroSide ? "object-[50%_82%]" : "object-center"}`}
+          />
+          {college.heroSide && <div className="absolute inset-y-0 left-0 hidden w-2/5 bg-linear-to-r from-navy to-transparent lg:block" aria-hidden />}
+        </div>
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy/85 via-navy/45 to-transparent" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-navy/60 to-transparent" aria-hidden />
         <ParticlesBg variant="dark" />
         <div className="container-x flex min-h-[560px] items-center pb-24 pt-14 sm:min-h-[600px] lg:pb-28">
           <div className="animate-rise max-w-3xl">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Universities", href: "/#universities" }, { label: college.shortName }]} />
-            <div className="mt-6 flex items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
               <CollegeLogo college={college} size="lg" />
               <div className="flex flex-wrap gap-2">
                 <span className="rounded-full border border-white/25 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-200">{college.type}</span>
@@ -145,7 +162,6 @@ export default async function CollegePage({ params }: { params: Params }) {
           </div>
         </div>
       </section>
-      </HeroSlides>
 
       {/* In-page navigation */}
       <nav aria-label="On this page" className="sticky top-[4.5rem] z-30 border-b border-line bg-white/95 backdrop-blur md:top-[6.75rem]">
@@ -211,9 +227,9 @@ export default async function CollegePage({ params }: { params: Params }) {
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                   {popular.map(({ c, slug }) => (
                     <li key={c.id}>
-                      <Link href={`/universities/${college.slug}/programmes/${slug}`} className="card card-hover group flex items-center gap-4 overflow-hidden p-2 pr-4">
+                      <Link href={programmeHref(college.slug, c.id)} className="card card-hover group flex items-center gap-4 overflow-hidden p-2 pr-4">
                         <span className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl">
-                          <Image src={courseImage(c.id, c.category)} alt="" fill sizes="96px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                          <Image src={imageUrl(PH.list("popular")[courseIdx(c.id)])} alt="" fill sizes="96px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block font-display text-lg font-bold text-navy">Online {c.short}</span>
@@ -232,14 +248,15 @@ export default async function CollegePage({ params }: { params: Params }) {
           <aside data-reveal="right" className="grid content-start gap-6">
             <div className="card group overflow-hidden">
               <div className="relative h-32 overflow-hidden">
-                  <Image src={college.campus[2]?.src ?? college.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={imageUrl(PH.one("keyHighlightsHeader"))} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-linear-to-t from-navy/70 via-navy/10 to-transparent" aria-hidden />
                 </div>
               <div className="p-6">
               <h3 className="text-lg font-semibold text-navy">Key highlights</h3>
               <ul className="mt-4 grid gap-2.5">
                 {college.highlights.map((h, i) => {
-                  const { img, Icon } = highlightVisual(h, i);
+                  const { Icon } = highlightVisual(h, i);
+                  const img = imageUrl(PH.list("keyHighlights")[i]);
                   return (
                     <li key={h} className="group/h flex items-center gap-3.5 rounded-xl border border-line bg-surface/60 p-2 pr-3 text-sm transition-colors hover:border-gold/60 hover:bg-gold-50/60">
                       <span className="relative h-14 w-18 shrink-0 overflow-hidden rounded-lg">
@@ -256,7 +273,7 @@ export default async function CollegePage({ params }: { params: Params }) {
             {college.facilities.length > 0 && (
             <div className="card group overflow-hidden">
               <div className="relative h-32 overflow-hidden">
-                  <Image src={college.campus[3]?.src ?? cardImage("facilities")} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={imageUrl(PH.one("facilitiesHeader"))} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-linear-to-t from-navy/70 via-navy/10 to-transparent" aria-hidden />
                 </div>
               <div className="p-6">
@@ -277,6 +294,9 @@ export default async function CollegePage({ params }: { params: Params }) {
           </aside>
         </div>
       </section>
+
+      {college.slug === "cu-online" && <CuDegreeSample />}
+      {college.slug === "cu-online" && <HarvardCertificate />}
 
       {/* Campus photos */}
       <section id="campus" className="section scroll-mt-40 relative isolate overflow-hidden bg-tint-warm">
@@ -311,7 +331,7 @@ export default async function CollegePage({ params }: { params: Params }) {
                   return (
                     <li key={c.id} data-reveal className="card card-hover group flex flex-col overflow-hidden">
                       <div className="relative h-36 overflow-hidden">
-                        <Image src={courseImage(c.id, c.category)} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <Image src={imageUrl(PH.list("courses")[courseIdx(c.id)])} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                         <div className="absolute inset-0 bg-linear-to-t from-navy/80 via-navy/20 to-transparent" aria-hidden />
                         <p className="absolute bottom-3 left-5 font-display text-2xl font-bold text-white">{c.short}</p>
                         {c.fees?.ebd && <span className="absolute right-3 top-3 rounded-full bg-gold px-2.5 py-1 text-xs font-bold text-navy">Early bird discount</span>}
@@ -323,12 +343,12 @@ export default async function CollegePage({ params }: { params: Params }) {
                         </span>
                         <div className="min-w-0">
                           <h4 className="text-lg font-semibold leading-snug text-navy">
-                            {programmeSlugFor(c.id) ? <Link href={`/universities/${college.slug}/programmes/${programmeSlugFor(c.id)}`} className="hover:text-royal hover:underline">{c.name}</Link> : c.name}
+                            {programmeSlugFor(c.id) && hasProgrammePages(college.slug) ? <Link href={`/universities/${college.slug}/programmes/${programmeSlugFor(c.id)}`} className="hover:text-royal hover:underline">{c.name}</Link> : c.name}
                           </h4>
                           <p className="mt-0.5 text-sm text-muted">{c.degree}</p>
                         </div>
                       </div>
-                      <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-4">
+                      <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-4">
                         <dt className="flex items-center gap-1.5 font-medium text-ink"><Clock className="size-4 text-muted" aria-hidden /> Duration</dt>
                         <dd className="text-muted">{c.duration}</dd>
                         <dt className="flex items-center gap-1.5 font-medium text-ink"><FileText className="size-4 text-muted" aria-hidden /> Eligibility</dt>
@@ -363,7 +383,7 @@ export default async function CollegePage({ params }: { params: Params }) {
                         ) : (
                           <p className="text-sm text-muted">Fee on request</p>
                         )}
-                        {programmeSlugFor(c.id) && (
+                        {programmeSlugFor(c.id) && hasProgrammePages(college.slug) && (
                           <Link href={`/universities/${college.slug}/programmes/${programmeSlugFor(c.id)}`} className="btn-outline min-h-10 px-4 py-2 text-xs">Programme details & syllabus</Link>
                         )}
                         <a href="#enquiry" className="inline-flex items-center gap-1.5 text-sm font-semibold text-royal hover:underline">
@@ -393,14 +413,14 @@ export default async function CollegePage({ params }: { params: Params }) {
           />
           </div>
           <div className="mt-12" data-reveal>
-            <FeeStructure college={college} />
+            <FeeStructure college={college} photos={PH.list("fees")} />
           </div>
         </div>
       </section>
 
       {/* Apply: enquiry form */}
       <section id="apply" className="section relative isolate scroll-mt-40 overflow-hidden bg-navy">
-        <Image src={college.campus[2]?.src ?? college.image} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-35" />
+        <Image src={imageUrl(PH.one("applyBg"))} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-35" />
         <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/90 to-royal/50" aria-hidden />
         <ParticlesBg variant="dark" />
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
@@ -410,9 +430,9 @@ export default async function CollegePage({ params }: { params: Params }) {
             <p className="mt-5 text-lg text-slate-300">Get the latest fees, eligibility check and step-by-step admission help — free, from a {site.name} counsellor.</p>
             <ul className="mt-8 grid gap-3">
               {[
-                { img: college.campus[0]?.src ?? college.image, t: "Choose the right programme", d: `${college.courses.length} programmes to compare` },
-                { img: cardImage("fees"), t: college.hasFees ? `Fees from ${inr(college.minSemesterFee!)} / semester` : "Get the latest fee structure", d: college.hasEbd ? "Early bird discount available" : "Semester, annual or lump-sum payment" },
-                { img: cardImage("support"), t: "Free counselling, 24×7 support", d: "Call, WhatsApp or email — any time" },
+                { img: imageUrl(PH.list("applyTiles")[0]), t: "Choose the right programme", d: `${college.courses.length} programmes to compare` },
+                { img: imageUrl(PH.list("applyTiles")[1]), t: college.hasFees ? `Fees from ${inr(college.minSemesterFee!)} / semester` : "Get the latest fee structure", d: college.hasEbd ? "Early bird discount available" : "Semester, annual or lump-sum payment" },
+                { img: imageUrl(PH.list("applyTiles")[2]), t: "Free counselling, 24×7 support", d: "Call, WhatsApp or email — any time" },
               ].map((x, i) => (
                 <li key={x.t} data-reveal style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties} className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-3 pr-4 backdrop-blur">
                   <span className="relative h-14 w-18 shrink-0 overflow-hidden rounded-xl">
@@ -450,7 +470,7 @@ export default async function CollegePage({ params }: { params: Params }) {
             {college.admission.process.map((s, i) => (
               <li key={s.title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card card-hover group relative overflow-hidden">
                 <div className="relative h-32 overflow-hidden">
-                  <Image src={cardImage((["enquiry", "counselling", "apply", "selection"] as const)[i % 4])} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={imageUrl(PH.list("steps")[i])} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-linear-to-t from-navy/60 to-transparent" aria-hidden />
                 </div>
                 <span className="absolute left-5 top-[108px] grid size-10 place-items-center rounded-full bg-gold font-display font-bold text-navy shadow-lg ring-4 ring-white">{i + 1}</span>
@@ -462,16 +482,16 @@ export default async function CollegePage({ params }: { params: Params }) {
             ))}
           </ol>
           <div data-reveal className="mt-8 grid gap-5 lg:grid-cols-3">
-            <InfoList image={cardImage("eligibility")} title="Eligibility requirements" items={college.admission.eligibility} />
-            <InfoList image={cardImage("important")} title="Important information" items={college.admission.important} />
-            <InfoList image={cardImage("documents")} title="Required documents" items={college.admission.documents} />
+            <InfoList image={imageUrl(PH.list("infoLists")[0])} title="Eligibility requirements" items={college.admission.eligibility} />
+            <InfoList image={imageUrl(PH.list("infoLists")[1])} title="Important information" items={college.admission.important} />
+            <InfoList image={imageUrl(PH.list("infoLists")[2])} title="Required documents" items={college.admission.documents} />
           </div>
         </div>
       </section>
 
       {/* E. Highlights */}
       <section id="highlights" className="section relative isolate scroll-mt-40 overflow-hidden bg-navy">
-        <Image src={college.campus[1]?.src ?? college.image} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
+        <Image src={imageUrl(PH.one("highlightsBg"))} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/90 to-navy/70" aria-hidden />
         <ParticlesBg variant="dark" />
         <div className="container-x">
@@ -482,7 +502,7 @@ export default async function CollegePage({ params }: { params: Params }) {
             {highlightCards.map(({ img, Icon, title, text }, i) => (
               <li key={title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md">
                 <div className="relative h-28 overflow-hidden">
-                  <Image src={img} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <Image src={imageUrl(PH.list("highlightCards")[i] ?? "1682962232755-f1d051ddb638")} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
                 </div>
                 <span className="absolute left-5 top-[92px] grid size-10 place-items-center rounded-xl bg-gold text-navy shadow-lg"><Icon className="size-5" aria-hidden /></span>
@@ -517,7 +537,7 @@ export default async function CollegePage({ params }: { params: Params }) {
             </div>
             <div className="card group overflow-hidden">
               <div className="relative h-56 overflow-hidden">
-                <Image src={college.campus[3]?.src ?? college.campus[0]?.src ?? college.image} alt={`${college.shortName} campus`} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src={imageUrl(PH.one("faqCard"))} alt={`${college.shortName} campus`} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
                 <p className="absolute bottom-4 left-5 right-5 font-display text-2xl font-bold text-white">Start your application today</p>
               </div>
@@ -531,7 +551,7 @@ export default async function CollegePage({ params }: { params: Params }) {
       </section>
 
       {/* DigiLocker */}
-      <DigiLockerBand university={college.shortName} />
+      <DigiLockerBand university={college.shortName} bg={PH.one("digilockerBg")} />
 
       {/* Our alumni work at */}
       <AlumniLogos text={`Learners from ${college.shortName} and our other partner universities work with leading companies in India and abroad.`} />
@@ -560,6 +580,10 @@ export default async function CollegePage({ params }: { params: Params }) {
 /** Picks a photo and icon that match a highlight line. */
 function highlightVisual(text: string, i: number) {
   const t = text.toLowerCase();
+  if (/hiring|placement/.test(t)) return { img: imageUrl("1770627016447-cb9d29ed0398"), Icon: Building2 };
+  if (/scholarship/.test(t)) return { img: imageUrl("1501504905252-473c47e087f8"), Icon: GraduationCap };
+  if (/emi|book your seat/.test(t)) return { img: imageUrl("1434030216411-0b793f4b4173"), Icon: Wallet };
+  if (/on-demand|on demand/.test(t)) return { img: imageUrl("1434030216411-0b793f4b4173"), Icon: CalendarCheck };
   if (/naac|ugc|accredit|entitled|recogni/.test(t)) return { img: imageUrl("1790339611806-1f50a1c443a6"), Icon: BadgeCheck };
   if (/microsoft|pwc|certif|harvard|capm/.test(t)) return { img: imageUrl("1654262609484-76d1a8f3b016"), Icon: Award };
   if (/discount|ebd|early bird/.test(t)) return { img: imageUrl("1501504905252-473c47e087f8"), Icon: Percent };

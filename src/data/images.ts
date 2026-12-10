@@ -51,7 +51,12 @@ export const HERO_IMAGES = {
 } as const;
 
 /** Full-width header photo at high resolution (2560px, quality 85). */
-export const heroPhoto = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=2560&q=85`;
+export const heroPhoto = (id: string) =>
+  id.startsWith("/") || id.startsWith("http")
+    ? id
+    : id.startsWith("px:")
+      ? `https://images.pexels.com/photos/${id.slice(3)}/pexels-photo-${id.slice(3)}.jpeg?auto=compress&cs=tinysrgb&w=2560`
+      : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=2560&q=85`;
 
 export const heroImages = (key: keyof typeof HERO_IMAGES) => HERO_IMAGES[key].map((id) => heroPhoto(id));
 

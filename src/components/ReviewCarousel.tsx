@@ -14,6 +14,8 @@ export type ReviewCard = {
   cover?: string;
   coverAlt?: string;
   badge?: string;
+  /** Background photo for cards without the student's own photo */
+  headerPhoto?: string;
   /** Pre-rendered university logo */
   logo?: React.ReactNode;
 };
@@ -47,7 +49,7 @@ function Card({ r, i }: { r: ReviewCard; i: number }) {
         </div>
       ) : (
         <div className="relative -mx-5 -mt-5 mb-4 grid h-40 place-items-center overflow-hidden rounded-t-2xl bg-navy" aria-hidden>
-          <Image src={`https://images.unsplash.com/photo-${HEADER_PHOTOS[i % HEADER_PHOTOS.length]}?auto=format&fit=crop&w=600&q=70`} alt="" fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 50vw, 80vw" className="object-cover opacity-35 transition-transform duration-700 group-hover:scale-105" />
+          <Image src={r.headerPhoto ?? `https://images.unsplash.com/photo-${HEADER_PHOTOS[i % HEADER_PHOTOS.length]}?auto=format&fit=crop&w=600&q=70`} alt="" fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 50vw, 80vw" className="object-cover opacity-35 transition-transform duration-700 group-hover:scale-105" />
           <div className="absolute inset-0 bg-linear-to-br from-navy/70 via-navy/40 to-royal/50" />
           <span className={`relative grid size-18 place-items-center rounded-full font-display text-2xl font-bold shadow-xl ring-4 ring-gold ring-offset-2 ring-offset-navy/40 ${AVATAR_COLOURS[i % AVATAR_COLOURS.length]}`}>
             {initials(r.name)}

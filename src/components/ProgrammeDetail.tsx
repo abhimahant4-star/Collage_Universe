@@ -15,8 +15,11 @@ import { admissionSteps } from "@/data/content";
 import { programmes, type ProgrammeContent } from "@/data/programmes";
 import { cuProgrammes } from "@/data/cuProgrammes";
 import { cuOverview } from "@/data/cuOverview";
+import HarvardCertificate, { hasHarvardCertificate } from "@/components/HarvardCertificate";
 import { photoFor } from "@/data/visuals";
 import DigiLockerCard from "./DigiLockerCard";
+import { photosFor } from "@/data/photoPlan";
+import { knowMoreFor, specialisationsFor, whoFor } from "@/data/programmeSections";
 import { site } from "@/data/site";
 import { inr } from "@/lib/format";
 
@@ -46,22 +49,18 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
   const offered = p.variants?.filter((v) => offers.some((o) => o.c.id === v.courseId)) ?? [];
   const variants = offered.length > 1 ? offered : undefined;
   const title = uni ? `${p.title} — ${uni.shortName}` : p.title;
+  // Photos come from the site-wide photo plan (no repeats on this page)
+  const PH = uni ? photosFor(`prog:${uni.slug}:${p.slug}`) : undefined;
+  const pic = (slot: string, i: number | undefined, fallback: string) => imageUrl((i === undefined ? PH?.one(slot) : PH?.list(slot)[i]) ?? fallback);
   const short = p.title.replace(/^Online /, "");
   // Chandigarh University publishes detailed programme facts — used only on CU pages
   const cu = uni?.slug === "cu-online" ? cuProgrammes[p.slug] : undefined;
   const ov = uni?.slug === "cu-online" ? cuOverview[p.slug] : undefined;
   const ref = cuProgrammes[p.slug];
-  const specList = cu?.specialisations.length
-    ? cu.specialisations
-    : (!uni && ref?.specialisations.length ? ref.specialisations.map((x) => x.name) : specialisations).map((name) => ({ name, electives: [] as { sem: string; subjects: string[] }[] }));
+  const specList = specialisationsFor(cu, ref, !!uni, specialisations);
   const curriculum = cu?.curriculum.length ? cu.curriculum : p.curriculum.map((c) => ({ title: c.title, credits: undefined as number | undefined, subjects: c.subjects.map((name) => ({ name, credits: undefined as number | undefined })) }));
   const totalCredits = curriculum.reduce((n, c) => n + (c.credits ?? 0), 0);
-  const knowMore = (() => {
-    const own = cu?.sections ?? [];
-    if (own.length >= 4) return own;
-    const have = new Set(own.map((x) => x.heading));
-    return [...own, ...genericSections(base.level).filter((g) => !have.has(g.heading))].slice(0, 6);
-  })();
+  const knowMore = knowMoreFor(cu, base.level);
   const careers = cu?.careers.length ? cu.careers.map((c) => ({ role: c.role, text: `Average salary ${c.salary}`, image: photoFor(c.role), salary: c.salary })) : p.careers.map((c) => ({ ...c, salary: undefined as string | undefined }));
   const overviewText = ov?.text ?? p.overview;
   const overviewPoints = ov?.points ?? p.points;
@@ -89,7 +88,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
     <>
       <PageHero
         title={title}
-        image={uni ? [heroPhoto(p.hero), ...uni.campus.slice(0, 2).map((c) => c.src)] : [heroPhoto(p.hero), heroPhoto(p.highlights[0].image), heroPhoto(p.highlights[1].image)]}
+        image={uni ? [heroPhoto(PH?.one("hero") ?? p.hero), ...uni.campus.slice(0, 2).map((c) => c.src)] : [heroPhoto(p.hero), heroPhoto(p.highlights[0].image), heroPhoto(p.highlights[1].image)]}
         captions={[
           { title: base.name + (variants ? ` & ${variants[1].label}` : "") + (uni ? ` at ${uni.shortName}` : ""), text: p.tagline },
           { title: p.highlights[0].title, text: p.highlights[0].text },
@@ -170,10 +169,12 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
         </div>
       </section>
 
+      {uni?.slug === "cu-online" && hasHarvardCertificate(p.slug) && <HarvardCertificate />}
+
       {/* Learning in numbers (CU) */}
       {cu && cu.stats.length > 0 && (
         <section aria-label="Programme in numbers" className="relative isolate overflow-hidden bg-navy py-14">
-          <Image src={imageUrl("1675664535418-959dd68004fd")} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
+          <Image src={pic("statsBg", undefined, "1675664535418-959dd68004fd")} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
           <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/90 to-royal/60" aria-hidden />
           <dl className="container-x grid grid-cols-2 gap-6 lg:grid-cols-4">
             {cu.stats.map((st, i) => {
@@ -193,7 +194,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
       {/* Programme options (merged pages) */}
       {variants && (
         <section id="options" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
-          <Image src={imageUrl(variants[1].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-20" />
+          <Image src={pic("optionsBg", undefined, variants[1].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-20" />
           <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/95 to-royal/50" aria-hidden />
           <ParticlesBg variant="dark" />
           <div className="container-x">
@@ -207,7 +208,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
                 return (
                   <article key={v.courseId} data-reveal={i ? "right" : "left"} className={`group overflow-hidden rounded-3xl bg-white shadow-xl ${i ? "ring-4 ring-gold" : ""}`}>
                     <div className="relative h-52 overflow-hidden">
-                      <Image src={imageUrl(v.image)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                      <Image src={pic("options", i, v.image)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                       <div className="absolute inset-0 bg-linear-to-t from-navy/85 to-transparent" aria-hidden />
                       <span className={`absolute left-5 top-5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${i ? "bg-gold text-navy" : "bg-white/90 text-navy"}`}>{v.badge}</span>
                       <h3 className="absolute bottom-4 left-6 right-6 font-display text-3xl font-bold text-white">{v.label}</h3>
@@ -250,7 +251,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
             {p.highlights.map((h, i) => (
               <li key={h.title} data-reveal style={delay(i % 3, 100)} className="card card-hover group overflow-hidden">
                 <div className="relative h-44 overflow-hidden">
-                  <Image src={imageUrl(h.image)} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <Image src={pic("highlights", i, h.image)} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-linear-to-t from-navy/80 via-navy/15 to-transparent" aria-hidden />
                   <span className="absolute left-4 top-4 grid size-9 place-items-center rounded-xl bg-gold font-display text-sm font-bold text-navy shadow">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="absolute bottom-4 left-5 right-5 font-display text-xl font-bold text-white">{h.title}</h3>
@@ -263,11 +264,11 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
           {/* Skills + specialisations */}
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             <div data-reveal="left" className="card overflow-hidden">
-              <div className="relative h-32"><Image src={imageUrl(p.highlights[1].image)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /><div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden /><h3 className="absolute bottom-3 left-6 text-lg font-semibold text-white">Skills you will build</h3></div>
+              <div className="relative h-32"><Image src={pic("skills", undefined, p.highlights[1].image)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /><div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden /><h3 className="absolute bottom-3 left-6 text-lg font-semibold text-white">Skills you will build</h3></div>
               <ul className="flex flex-wrap gap-2 p-6">{p.skills.map((s) => <li key={s} className="rounded-full bg-royal-50 px-3.5 py-1.5 text-sm font-medium text-royal-700">{s}</li>)}</ul>
             </div>
             <div data-reveal="right" className="card overflow-hidden">
-              <div className="relative h-32"><Image src={imageUrl(p.highlights[0].image)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /><div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden /><h3 className="absolute bottom-3 left-6 text-lg font-semibold text-white">Who should apply</h3></div>
+              <div className="relative h-32"><Image src={pic("who", undefined, p.highlights[0].image)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /><div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden /><h3 className="absolute bottom-3 left-6 text-lg font-semibold text-white">Who should apply</h3></div>
               <ul className="flex flex-wrap gap-2 p-6">
                 {whoFor(base.level).map((s) => (
                   <li key={s} className="inline-flex items-center gap-1.5 rounded-full bg-gold-50 px-3.5 py-1.5 text-sm font-medium text-amber-900"><Sparkles className="size-3.5" aria-hidden /> {s}</li>
@@ -281,7 +282,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
       {/* Specialisations */}
       {specList.length > 0 && (
         <section id="specialisations" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
-          <Image src={imageUrl(p.hero)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-15" />
+          <Image src={pic("specsBg", undefined, p.hero)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-15" />
           <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy via-navy/95 to-navy" aria-hidden />
           <ParticlesBg variant="dark" />
           <div className="container-x">
@@ -292,7 +293,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
               {specList.map((sp, i) => (
                 <li key={sp.name} data-reveal style={delay(i % 4, 60)} className="group overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur">
                   <div className="relative h-28 overflow-hidden">
-                    <Image src={imageUrl(photoFor(sp.name, i))} alt="" fill sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <Image src={pic("specs", i, photoFor(sp.name, i))} alt="" fill sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-linear-to-t from-navy/90 via-navy/30 to-transparent" aria-hidden />
                     <p className="absolute bottom-3 left-4 right-4 flex items-start gap-2 font-semibold leading-snug text-white">
                       <CheckCircle2 className="mt-0.5 size-4.5 shrink-0 text-gold" aria-hidden /> {sp.name}
@@ -332,7 +333,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
             {curriculum.map((sem, i) => (
               <li key={sem.title} data-reveal style={delay(i % 3, 100)} className="card group flex flex-col overflow-hidden">
                 <div className="relative h-28 overflow-hidden">
-                  <Image src={imageUrl(semPool[i % semPool.length])} alt="" fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <Image src={pic("curriculum", i, semPool[i % semPool.length])} alt="" fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-linear-to-t from-navy/85 to-navy/20" aria-hidden />
                   <p className="absolute bottom-3 left-5 font-display text-2xl font-bold text-white">{sem.title}</p>
                   <span className="absolute right-4 top-4 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-bold text-navy">{sem.credits ? `${sem.credits} credits` : `${sem.subjects.length} subjects`}</span>
@@ -402,7 +403,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
             ].map((x, i) => (
               <div key={x.t} data-reveal style={delay(i)} className="card flex items-center gap-4 p-3 pr-4">
                 <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl">
-                  <Image src={imageUrl(x.img)} alt="" fill sizes="80px" className="object-cover" />
+                  <Image src={pic("fees", i, x.img)} alt="" fill sizes="80px" className="object-cover" />
                   <span className="absolute bottom-1 right-1 grid size-6 place-items-center rounded-md bg-gold text-navy shadow"><x.Icon className="size-3.5" aria-hidden /></span>
                 </span>
                 <span><span className="block font-semibold text-navy">{x.t}</span><span className="text-xs text-muted">{x.d}</span></span>
@@ -425,7 +426,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
             {knowMore.map((sec, i) => (
               <li key={sec.heading} data-reveal style={delay(i % 3, 100)} className="card card-hover group overflow-hidden">
                 <div className="relative h-36 overflow-hidden">
-                  <Image src={imageUrl(photoFor(sec.heading, i))} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <Image src={pic("knowMore", i, photoFor(sec.heading, i))} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-linear-to-t from-navy/85 via-navy/25 to-transparent" aria-hidden />
                   <h3 className="absolute bottom-3 left-5 right-5 font-display text-xl font-bold text-white">{sec.heading}</h3>
                 </div>
@@ -442,7 +443,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
 
       {/* Careers */}
       <section id="careers" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
-        <Image src={imageUrl(careers[0].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-15" />
+        <Image src={pic("careersBg", undefined, careers[0].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-15" />
         <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy via-navy/95 to-navy" aria-hidden />
         <ParticlesBg variant="dark" />
         <div className="container-x">
@@ -452,7 +453,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {careers.map((c, i) => (
               <li key={c.role} data-reveal style={delay(i % 3, 100)} className="group relative isolate min-h-56 overflow-hidden rounded-2xl border border-white/10">
-                <Image src={imageUrl(c.image)} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-110" />
+                <Image src={pic("careers", i, c.image)} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy via-navy/60 to-transparent" aria-hidden />
                 <div className="flex h-full flex-col justify-end p-6">
                   <span className="grid size-10 place-items-center rounded-xl bg-gold text-navy"><BriefcaseBusiness className="size-5" aria-hidden /></span>
@@ -481,7 +482,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
               return (
                 <li key={s.title} data-reveal style={delay(i, 110)} className="card card-hover group relative overflow-hidden">
                   <div className="relative h-36 overflow-hidden">
-                    <Image src={imageUrl(stepImgs[i])} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <Image src={pic("steps", i, stepImgs[i])} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-linear-to-t from-navy/75 to-transparent" aria-hidden />
                     <span className="absolute left-4 top-4 grid size-9 place-items-center rounded-full bg-gold font-display font-bold text-navy">{i + 1}</span>
                   </div>
@@ -499,7 +500,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
 
       {/* Apply */}
       <section id="apply" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
-        <Image src={imageUrl(p.highlights[0].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
+        <Image src={pic("applyBg", undefined, p.highlights[0].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
         <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/90 to-royal/50" aria-hidden />
         <ParticlesBg variant="dark" />
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
@@ -526,7 +527,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
           <div data-reveal="left">
             <SectionHeading align="left" eyebrow="FAQ" title={`${p.title} FAQs`} text="Still have questions? Our counsellors are available 24×7." />
             <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-3xl lg:block">
-              <Image src={imageUrl(p.highlights[1].image)} alt="" fill sizes="35vw" className="object-cover" />
+              <Image src={pic("faq", undefined, p.highlights[1].image)} alt="" fill sizes="35vw" className="object-cover" />
             </div>
           </div>
           <div data-reveal="right"><FaqList items={p.faqs} /></div>
@@ -544,7 +545,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
                 <li key={r.slug} data-reveal style={delay(i, 100)}>
                   <Link href={uni ? uniLink(uni, r.slug) : `/programmes/${r.slug}`} className="card card-hover group block overflow-hidden">
                     <div className="relative h-44 overflow-hidden">
-                      <Image src={imageUrl(r.hero)} alt="" fill sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                      <Image src={pic("related", i, r.hero)} alt="" fill sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                       <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
                       <p className="absolute bottom-4 left-5 right-5 font-display text-xl font-bold text-white">{r.title}</p>
                     </div>
@@ -560,19 +561,3 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
   );
 }
 
-function genericSections(level: string) {
-  return [
-    { heading: "Key Highlights", labels: ["UGC-entitled online degree", "Live & recorded classes on the LMS", "Exams on weekends", "Degree & marksheets on DigiLocker", "Free counselling and 24×7 support"] },
-    { heading: "Ideal Candidates", labels: whoFor(level) },
-    { heading: "Teaching Methodology", labels: ["Live Interactive Classes", "Recorded Video Lectures", "Learning Management System (LMS)", "Case Studies & Assignments", "Industry Expert Sessions"] },
-    { heading: "Benefits & Advantages", labels: ["Study anytime, anywhere", "Keep earning while you learn", "Same value as a regular degree", "No need to relocate", "Lower overall cost"] },
-    { heading: "Documents Required", labels: ["Aadhaar card / ID proof", "Address proof", "Class 10 & 12 marksheets", ...(level === "Postgraduate" ? ["Graduation marksheet & degree"] : []), "Passport-size photograph"] },
-    { heading: "Career Assistance", labels: ["Resume building", "Mock interviews", "LinkedIn profile help", "Job opportunity guidance"] },
-  ];
-}
-
-function whoFor(level: string) {
-  if (level === "Postgraduate") return ["Graduates in a related field", "Working professionals seeking promotion", "Government job aspirants", "Future lecturers & researchers"];
-  if (level === "Diploma") return ["Students after 10+2", "Job seekers wanting quick skills", "Working people upskilling", "Small business owners"];
-  return ["Students after 10+2", "Working professionals without a degree", "Government job aspirants", "Anyone restarting their studies"];
-}
