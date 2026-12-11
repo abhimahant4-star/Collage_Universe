@@ -1,17 +1,25 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
-import CrestMark from "./CrestMark";
 
+/**
+ * College Universe logo with a transparent background.
+ * Light backgrounds: public/logos/college-universe-logo.png (navy + gold).
+ * Navy backgrounds (`light`): public/logos/college-universe-logo-on-dark.png (white + gold).
+ */
 export default function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="group inline-flex items-center gap-2.5" aria-label={`${site.name} — home`}>
-      <CrestMark onDark={light} className="size-11" />
-      <span className="leading-tight">
-        <span className={`block font-display text-xl font-bold ${light ? "text-white" : "text-navy"}`}>{site.name}</span>
-        <span className={`block text-[11px] font-medium uppercase tracking-[0.14em] ${light ? "text-slate-300" : "text-muted"}`}>
-          {site.tagline}
-        </span>
-      </span>
+    <Link href="/" className="group inline-flex shrink-0 items-center" aria-label={`${site.name} — home`}>
+      <Image
+        src={light ? "/logos/college-universe-logo-on-dark.png" : "/logos/college-universe-logo.png"}
+        alt={`${site.name} — Learn, Grow, Achieve`}
+        width={1445}
+        height={375}
+        priority={!light}
+        quality={85}
+        sizes={light ? "240px" : "(min-width: 640px) 216px, 170px"}
+        className={`w-auto ${light ? "h-14" : "h-11 sm:h-14"}`}
+      />
     </Link>
   );
 }
