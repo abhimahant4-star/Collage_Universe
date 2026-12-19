@@ -16,12 +16,7 @@ const items = [
     photo: "1544456203-0af5a69f5789",
     title: "NAAC Accredited",
     text: "Partner universities up to A++ grade",
-    mark: (
-      <span className="flex h-full items-center gap-2">
-        <img src="/logos/naac.png" alt="National Assessment and Accreditation Council (NAAC) logo" className="h-10 w-auto sm:h-12" />
-        <span className="rounded-md bg-gold px-1.5 py-0.5 text-sm font-black leading-none text-navy" aria-label="Grade A plus plus">A++</span>
-      </span>
-    ),
+    mark: <img src="/logos/naac-grade-a-plus.png" alt="NAAC Grade A+ accredited university logo" className="h-10 w-auto max-w-full object-contain sm:h-12" />,
   },
   {
     key: "nirf",

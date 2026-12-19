@@ -3,7 +3,7 @@ import { GraduationCap } from "lucide-react";
 
 const items = [
   { key: "ugc", logo: "/logos/ugc.png", alt: "UGC logo", label: "UGC Entitled" },
-  { key: "naac", logo: "/logos/naac.png", alt: "NAAC logo", label: "NAAC Accredited", badge: "A++" },
+  { key: "naac", logo: "/logos/naac-grade-a-plus.png", alt: "NAAC Grade A+ logo", label: "NAAC Accredited" },
   { key: "nirf", logo: "/logos/nirf.png", alt: "NIRF logo", label: "NIRF Ranked" },
   { key: "wes", logo: "/logos/wes.svg", alt: "WES logo", label: "WES Recognised · USA & Canada" },
   { key: "ugpg", label: "UG & PG Degrees" },
@@ -20,7 +20,6 @@ function Item({ it, hidden }: { it: (typeof items)[number]; hidden?: boolean }) 
         )}
       </span>
       <span className="whitespace-nowrap text-xs font-semibold text-navy">{it.label}</span>
-      {it.badge && <span className="rounded bg-gold px-1 py-px text-[10px] font-black leading-tight text-navy">{it.badge}</span>}
       <span className="ml-6 size-1 rounded-full bg-gold" aria-hidden />
     </li>
   );

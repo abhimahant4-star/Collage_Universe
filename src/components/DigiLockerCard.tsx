@@ -37,7 +37,7 @@ export default function DigiLockerCard({ uni }: { uni?: College }) {
             {/* eslint-disable-next-line @next/next/no-img-element -- recognition logos */}
             <li className="grid h-9 place-items-center rounded-lg bg-white px-2 ring-1 ring-line"><img src="/logos/ugc.png" alt="UGC" className="h-6 w-auto" /></li>
             {/* eslint-disable-next-line @next/next/no-img-element -- recognition logos */}
-            <li className="grid h-9 place-items-center rounded-lg bg-white px-2 ring-1 ring-line"><img src="/logos/naac.png" alt="NAAC" className="h-6 w-auto" /></li>
+            <li className="grid h-9 place-items-center rounded-lg bg-white px-2 ring-1 ring-line"><img src="/logos/naac-grade-a-plus.png" alt="NAAC Grade A+" className="h-6 w-auto" /></li>
           </ul>
           <a href="#enquiry" className="btn-gold mt-5 min-h-10 px-5 py-2 text-sm">Apply Now</a>
         </div>
