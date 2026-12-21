@@ -78,19 +78,19 @@ export function CollegeLogo({
   );
 }
 
-export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
+export function Breadcrumbs({ items, tone = "light" }: { items: { label: string; href?: string }[]; /** "dark" text for light backgrounds */ tone?: "light" | "dark" }) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1 text-sm text-slate-300">
+      <ol className={`flex flex-wrap items-center gap-1 text-sm ${tone === "dark" ? "text-muted" : "text-slate-300"}`}>
         {items.map((item, i) => (
           <li key={item.label} className="flex items-center gap-1">
             {i > 0 && <ChevronRight className="size-4 text-slate-400" aria-hidden />}
             {item.href ? (
-              <Link href={item.href} className="inline-block py-2 hover:text-white">
+              <Link href={item.href} className={`inline-block py-2 ${tone === "dark" ? "hover:text-royal" : "hover:text-white"}`}>
                 {item.label}
               </Link>
             ) : (
-              <span aria-current="page" className="text-white">
+              <span aria-current="page" className={tone === "dark" ? "font-semibold text-navy" : "text-white"}>
                 {item.label}
               </span>
             )}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { BadgeCheck, MapPin } from "lucide-react";
 import { inr } from "@/lib/format";
 import type { College } from "@/data/colleges";
 import { CollegeLogo } from "./ui";
@@ -19,10 +19,12 @@ export default function CollegeCard({ college, priority = false }: { college: Co
           fill
           priority={priority}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className={`object-cover transition-transform duration-500 ${college.slug === "dbu-online" ? "origin-bottom-right scale-[1.22] group-hover:scale-[1.27]" : "group-hover:scale-105"}`} // DBU: hides the logo printed in the photo corner
         />
         <span className="absolute left-3 top-3 flex gap-1.5">
-          <span className="rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-navy">{college.type}</span>
+          <span className="flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-navy">
+            {college.sample ? college.type : <><BadgeCheck className="size-3.5 text-royal" aria-hidden /> UGC Entitled</>}
+          </span>
           {college.mode && <span className="rounded-full bg-gold px-2.5 py-1 text-xs font-semibold text-navy">{college.mode}</span>}
         </span>
       </Link>

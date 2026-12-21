@@ -1,5 +1,6 @@
 import { colleges, offeredCourses } from "@/data/colleges";
 import { categories } from "@/data/categories";
+import { FilePenLine } from "lucide-react";
 import EnquiryFormClient, { type FormOptions } from "./EnquiryFormClient";
 
 type Props = {
@@ -11,6 +12,8 @@ type Props = {
   compact?: boolean;
   /** Smallest version (labels as placeholders, one column) for the homepage slider. */
   mini?: boolean;
+  /** Gold band with an icon behind the title, for the university pages. */
+  band?: boolean;
   /** Anchor id so "Apply Now" / "Enquire Now" links can scroll to the form. */
   id?: string;
   className?: string;
@@ -26,6 +29,7 @@ export default function AdmissionEnquiryForm({
   subtitle = "Share your details and an admission counsellor will call you back.",
   compact = false,
   mini = false,
+  band = false,
   id = "enquiry",
   className = "",
 }: Props) {
@@ -41,8 +45,20 @@ export default function AdmissionEnquiryForm({
 
   return (
     <div id={id} className={`card scroll-mt-28 ${mini ? "p-5" : "p-5 sm:p-7"} ${className}`}>
-      <h2 className={`font-display font-semibold ${mini ? "text-center text-xl leading-snug" : "text-2xl"}`}>{title}</h2>
-      {subtitle && <p className={`mt-1.5 text-sm text-muted ${mini ? "text-center" : ""}`}>{subtitle}</p>}
+      {band ? (
+        <div className="-mx-5 -mt-5 mb-1 flex items-center gap-4 rounded-t-[inherit] bg-linear-to-r from-gold to-[#ffd877] px-5 py-4 text-navy sm:-mx-7 sm:-mt-7 sm:px-7">
+          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy text-gold shadow-md"><FilePenLine className="size-6" aria-hidden /></span>
+          <div>
+            <h2 className="font-display text-xl font-bold leading-tight sm:text-2xl">{title}</h2>
+            {subtitle && <p className="mt-0.5 text-sm font-medium text-navy/85">{subtitle}</p>}
+          </div>
+        </div>
+      ) : (
+        <>
+          <h2 className={`font-display font-semibold ${mini ? "text-center text-xl leading-snug" : "text-2xl"}`}>{title}</h2>
+          {subtitle && <p className={`mt-1.5 text-sm text-muted ${mini ? "text-center" : ""}`}>{subtitle}</p>}
+        </>
+      )}
       <EnquiryFormClient options={options} defaultCollege={defaultCollege} compact={compact || mini} mini={mini} formId={id} />
     </div>
   );
