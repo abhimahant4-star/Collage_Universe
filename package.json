@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "node node_modules/next/dist/bin/next dev",
-    "build": "node node_modules/next/dist/bin/next build",
+    "dev": "node scripts/image-sizes.mjs && node node_modules/next/dist/bin/next dev",
+    "build": "node scripts/image-sizes.mjs && node node_modules/next/dist/bin/next build",
     "start": "node node_modules/next/dist/bin/next start",
     "typecheck": "tsc --noEmit",
     "db:check": "node --env-file=.env.local scripts/check-db.mjs"

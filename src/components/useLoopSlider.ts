@@ -6,6 +6,27 @@ export const SLIDE_INTERVAL = 4000; // ms between slides
 export const SLIDE_SPEED = 800; // ms slide animation
 
 /**
+ * How many slides may load their photo: only the first while the page is
+ * loading, then always one ahead of the slide on screen.
+ */
+export function usePhotoReach(pos: number) {
+  const [loaded, setLoaded] = useState(false);
+  const reach = useRef(0);
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout>;
+    const go = () => (t = setTimeout(() => setLoaded(true), 800));
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("load", go);
+    };
+  }, []);
+  reach.current = Math.max(reach.current, pos, loaded ? pos + 1 : 0);
+  return reach.current;
+}
+
+/**
  * Infinite right-to-left slider state. Renders slides 0..n-1 plus a clone of
  * slide 0 at position n, so the loop always moves left without rewinding.
  * `pos` drives `translateX(-pos * 100%)`; `active` is the real slide index.

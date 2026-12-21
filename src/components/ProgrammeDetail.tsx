@@ -170,7 +170,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
       {/* Learning in numbers (CU) */}
       {cu && cu.stats.length > 0 && (
         <section aria-label="Programme in numbers" className="relative isolate overflow-hidden bg-navy py-14">
-          <Image src={pic("statsBg", undefined, "1675664535418-959dd68004fd")} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
+          <Image src={pic("statsBg", undefined, "1675664535418-959dd68004fd")} alt="" fill sizes="50vw" className="-z-20 object-cover opacity-25" />
           <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/90 to-royal/60" aria-hidden />
           <dl className="container-x grid grid-cols-2 gap-6 lg:grid-cols-4">
             {cu.stats.map((st, i) => {
@@ -229,7 +229,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
       {/* Programme options (merged pages) */}
       {variants && (
         <section id="options" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
-          <Image src={pic("optionsBg", undefined, variants[1].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-20" />
+          <Image src={pic("optionsBg", undefined, variants[1].image)} alt="" fill sizes="50vw" className="-z-20 object-cover opacity-20" />
           <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/95 to-royal/50" aria-hidden />
           <div className="container-x">
             <div data-reveal>
@@ -307,7 +307,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
       {/* Specialisations */}
       {specList.length > 0 && (
         <section id="specialisations" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
-          <Image src={pic("specsBg", undefined, p.hero)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-15" />
+          <Image src={pic("specsBg", undefined, p.hero)} alt="" fill sizes="50vw" className="-z-20 object-cover opacity-15" />
           <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy via-navy/95 to-navy" aria-hidden />
           <div className="container-x">
             <div data-reveal>
@@ -445,7 +445,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
 
       {/* Careers */}
       <section id="careers" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
-        <Image src={pic("careersBg", undefined, careers[0].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-15" />
+        <Image src={pic("careersBg", undefined, careers[0].image)} alt="" fill sizes="50vw" className="-z-20 object-cover opacity-15" />
         <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy via-navy/95 to-navy" aria-hidden />
         <div className="container-x">
           <div data-reveal>
@@ -499,7 +499,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
 
       {/* Apply */}
       <section id="apply" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
-        <Image src={pic("applyBg", undefined, p.highlights[0].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
+        <Image src={pic("applyBg", undefined, p.highlights[0].image)} alt="" fill sizes="50vw" className="-z-20 object-cover opacity-30" />
         <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/90 to-royal/50" aria-hidden />
         <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
           <div data-reveal="left">

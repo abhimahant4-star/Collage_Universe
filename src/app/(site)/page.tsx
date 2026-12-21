@@ -84,9 +84,9 @@ const programs: CourseCard[] = programmes
 const partner = (slug: string) => partners.find((u) => u.slug === slug)!;
 const fromFee = (slug: string) => inr(partner(slug).minSemesterFee!);
 const uniLogo = (slug: string) => ({ src: partner(slug).logo!, alt: `${partner(slug).name} logo` });
-const UGC = { src: "/logos/ugc.png", alt: "University Grants Commission (UGC) logo" };
-const NAAC_A_PLUS = { src: "/logos/naac-grade-a-plus.png", alt: "NAAC Grade A+" };
-const NIRF = { src: "/logos/nirf.png", alt: "NIRF logo" };
+const UGC = { src: "/img/logos/ugc-256.webp", alt: "University Grants Commission (UGC) logo" };
+const NAAC_A_PLUS = { src: "/img/logos/naac-grade-a-plus-384.webp", alt: "NAAC Grade A+" };
+const NIRF = { src: "/img/logos/nirf-256.webp", alt: "NIRF logo" };
 
 /* One message per slide. Rankings: CU from onlinecu.in (QS Asia 2027, NIRF 2025); the rest from the university data. */
 const slides: Slide[] = [
@@ -590,7 +590,7 @@ export default function HomePage() {
 
       {/* 13. Enquiry form */}
       <section id="enquiry-section" className="section relative isolate scroll-mt-24 overflow-hidden bg-navy">
-        <Image src={imageUrl(HOME.one("counsellingBg"))} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
+        <Image src={imageUrl(HOME.one("counsellingBg"))} alt="" fill sizes="50vw" className="-z-20 object-cover opacity-25" />
         <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/90 to-royal/40" aria-hidden />
         <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
           <div data-reveal="left">

@@ -32,14 +32,19 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [75, 85],
-    // Placeholder photography is served from Unsplash. Add your own image host
-    // here (or move images into /public) when you replace the sample content.
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "images.pexels.com" },
-    ],
+    // Photos do not go through Vercel's image resizer (see src/lib/imageLoader.ts).
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
+    // Keep in step with WIDTHS in scripts/image-sizes.mjs
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [96, 256, 384],
+  },
+  // Let browsers and Vercel's network keep photos and logos for a week
+  async headers() {
+    return ["img", "logos", "campus", "reviews", "certificates", "docs"].map((dir) => ({
+      source: `/${dir}/:path*`,
+      headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+    }));
   },
 };
 

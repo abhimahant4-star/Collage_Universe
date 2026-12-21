@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { createContext, useContext, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { useLoopSlider } from "./useLoopSlider";
+import { useLoopSlider, usePhotoReach } from "./useLoopSlider";
 
 export type HeroCaptionItem = { title: string; text?: string };
 
@@ -34,6 +34,7 @@ export default function HeroBackdrop({ images, label = "Header photos" }: { imag
   const paused = ctx ? ctx.paused : ownPaused;
   const setPaused = ctx ? ctx.setPaused : setOwnPaused;
   const n = images.length;
+  const reach = usePhotoReach(s.pos);
   const slides = n > 1 ? [...images, images[0]] : images;
 
   return (
@@ -41,8 +42,8 @@ export default function HeroBackdrop({ images, label = "Header photos" }: { imag
       <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
         <div className="flex h-full w-full" style={s.trackStyle} onTransitionEnd={(e) => e.target === e.currentTarget && s.onTransitionEnd()}>
           {slides.map((src, i) => (
-            <div key={i} className="relative h-full w-full shrink-0 overflow-hidden">
-              <Image
+            <div key={i} className="relative h-full w-full shrink-0 overflow-hidden bg-navy">
+              {i <= reach && <Image
                 src={src}
                 alt=""
                 fill
@@ -51,7 +52,7 @@ export default function HeroBackdrop({ images, label = "Header photos" }: { imag
                 quality={85}
                 sizes="100vw"
                 className={`object-cover ${i === s.pos && !s.reduced ? "animate-kenburns" : ""}`}
-              />
+              />}
             </div>
           ))}
         </div>

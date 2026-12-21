@@ -2,9 +2,9 @@
 import { GraduationCap } from "lucide-react";
 
 const items = [
-  { key: "ugc", logo: "/logos/ugc.png", alt: "UGC logo", label: "UGC Entitled" },
-  { key: "naac", logo: "/logos/naac-grade-a-plus.png", alt: "NAAC Grade A+ logo", label: "NAAC Accredited" },
-  { key: "nirf", logo: "/logos/nirf.png", alt: "NIRF logo", label: "NIRF Ranked" },
+  { key: "ugc", logo: "/img/logos/ugc-256.webp", alt: "UGC logo", label: "UGC Entitled" },
+  { key: "naac", logo: "/img/logos/naac-grade-a-plus-384.webp", alt: "NAAC Grade A+ logo", label: "NAAC Accredited" },
+  { key: "nirf", logo: "/img/logos/nirf-256.webp", alt: "NIRF logo", label: "NIRF Ranked" },
   { key: "wes", logo: "/logos/wes.svg", alt: "WES logo", label: "WES Recognised · USA & Canada" },
   { key: "ugpg", label: "UG & PG Degrees" },
 ];

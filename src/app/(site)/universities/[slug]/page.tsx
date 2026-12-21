@@ -320,7 +320,7 @@ export default async function CollegePage({ params }: { params: Params }) {
 
       {/* Highlights */}
       <section id="highlights" className="section relative isolate scroll-mt-40 overflow-hidden bg-navy">
-        <Image src={imageUrl(PH.one("highlightsBg"))} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
+        <Image src={imageUrl(PH.one("highlightsBg"))} alt="" fill sizes="50vw" className="-z-20 object-cover opacity-30" />
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/90 to-navy/70" aria-hidden />
         <div className="container-x">
           <div data-reveal>
@@ -398,7 +398,7 @@ export default async function CollegePage({ params }: { params: Params }) {
 
       {/* Apply: enquiry form */}
       <section id="apply" className="section relative isolate scroll-mt-40 overflow-hidden bg-navy">
-        <Image src={imageUrl(PH.one("applyBg"))} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-35" />
+        <Image src={imageUrl(PH.one("applyBg"))} alt="" fill sizes="50vw" className="-z-20 object-cover opacity-35" />
         <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/90 to-royal/50" aria-hidden />
         <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
           <div data-reveal="left">

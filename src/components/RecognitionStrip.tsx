@@ -3,9 +3,9 @@ import { GraduationCap } from "lucide-react";
 
 const LOGO = "max-h-full w-auto max-w-full object-contain";
 const items = [
-  { title: "UGC Entitled", text: "Online degrees under UGC regulations", mark: <img src="/logos/ugc.png" alt="University Grants Commission (UGC) logo" className={LOGO} /> },
-  { title: "NAAC Accredited", text: "Partner universities up to A++ grade", mark: <img src="/logos/naac-grade-a-plus.png" alt="NAAC Grade A+ accredited university logo" className={LOGO} /> },
-  { title: "NIRF Ranked", text: "Partner universities ranked by NIRF", mark: <img src="/logos/nirf.png" alt="National Institutional Ranking Framework (NIRF) logo" className={LOGO} /> },
+  { title: "UGC Entitled", text: "Online degrees under UGC regulations", mark: <img src="/img/logos/ugc-256.webp" alt="University Grants Commission (UGC) logo" className={LOGO} /> },
+  { title: "NAAC Accredited", text: "Partner universities up to A++ grade", mark: <img src="/img/logos/naac-grade-a-plus-384.webp" alt="NAAC Grade A+ accredited university logo" className={LOGO} /> },
+  { title: "NIRF Ranked", text: "Partner universities ranked by NIRF", mark: <img src="/img/logos/nirf-256.webp" alt="National Institutional Ranking Framework (NIRF) logo" className={LOGO} /> },
   { title: "WES Support", text: "Degree evaluation for USA & Canada", mark: <img src="/logos/wes.svg" alt="World Education Services (WES) logo" className={LOGO} /> },
   {
     title: "UG & PG Degrees",

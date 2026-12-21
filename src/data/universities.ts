@@ -455,7 +455,7 @@ export const universityData: CollegeInput[] = [
         "credit": "Photo: Desh Bhagat University"
       }
     ],
-    logo: "/logos/universities/dbu.png",
+    logo: "/img/logos/universities/dbu-384.webp",
     hero: "/campus/dbu-online/4.webp",
     name: "DBU Online – Desh Bhagat University",
     shortName: "DBU Online",

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { useLoopSlider } from "../useLoopSlider";
+import { useLoopSlider, usePhotoReach } from "../useLoopSlider";
 import AwardMedal from "./AwardMedal";
 
 export type Slide = {
@@ -43,6 +43,7 @@ export default function HeroSlider({ slides, form }: { slides: Slide[]; form: Re
   const [hold, setHold] = useState(false); // someone is typing in the form
   const loop = useLoopSlider(slides.length, { paused: paused || hold, interval: INTERVAL });
   const track = slides.length > 1 ? [...slides, slides[0]] : slides;
+  const reach = usePhotoReach(loop.pos);
   const touchX = useRef<number | null>(null);
   const autoplay = !paused && !hold && !loop.reduced && slides.length > 1;
   const arrow = "grid size-11 place-items-center rounded-full bg-white text-navy shadow-md ring-1 ring-line transition hover:bg-gold";
@@ -82,7 +83,7 @@ export default function HeroSlider({ slides, form }: { slides: Slide[]; form: Re
               >
                 {/* Campus photo: strip on top on phones, right side on larger screens */}
                 <div className="relative -z-20 h-48 w-full shrink-0 overflow-hidden sm:absolute sm:inset-y-0 sm:right-0 sm:h-full sm:w-1/2 lg:w-[62%]" aria-hidden>
-                  <Image
+                  {i <= reach && <Image
                     src={s.image}
                     alt=""
                     fill
@@ -92,7 +93,7 @@ export default function HeroSlider({ slides, form }: { slides: Slide[]; form: Re
                     sizes="(min-width: 1024px) 62vw, (min-width: 640px) 50vw, 100vw"
                     style={{ objectPosition: s.position ?? "center" }}
                     className={`object-cover ${s.cropCorner ? "origin-bottom-right scale-[1.22]" : ""}`}
-                  />
+                  />}
                   <div className="absolute inset-0 bg-linear-to-t from-(--tint) to-transparent to-45% sm:from-navy/45 sm:to-50%" />
                 </div>
                 {/* Curved panel behind the text, edged in the accent colour and gold */}
