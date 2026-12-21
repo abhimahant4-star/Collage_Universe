@@ -1,6 +1,5 @@
 import { alumniCompanies } from "@/data/alumni";
 import Aurora from "./Aurora";
-import ParticlesBg from "./ParticlesBg";
 import { SectionHeading } from "./ui";
 
 /** "Our Alumni Work At" — a wall of employer logos. */
@@ -8,7 +7,6 @@ export default function AlumniLogos({ text }: { text?: string }) {
   return (
     <section aria-label="Our alumni work at" className="section relative isolate overflow-hidden bg-tint">
       <Aurora />
-      <ParticlesBg />
       <div className="container-x">
         <div data-reveal>
           <SectionHeading

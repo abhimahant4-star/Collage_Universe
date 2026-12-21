@@ -5,8 +5,8 @@ import {
   IndianRupee, Laptop, Layers, MessagesSquare, Percent, Sparkles, FileText, Target,
 } from "lucide-react";
 import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
-import ParticlesBg from "@/components/ParticlesBg";
 import Aurora from "@/components/Aurora";
+import { FeeRows } from "@/components/FeeStructure";
 import { CollegeLogo, FaqList, PageHero, SectionHeading } from "@/components/ui";
 import { colleges, imageUrl, type College } from "@/data/colleges";
 import { courseById as getCourse } from "@/data/courses";
@@ -70,10 +70,10 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
   ).slice(0, 3);
   const nav = [
     ["overview", "Overview"],
-    ...(variants ? [["options", "Programme options"]] : []),
     ["highlights", "Highlights"],
-    ...(specList.length ? [["specialisations", "Specialisations"]] : []),
+    ...(variants ? [["options", "Programme options"]] : []),
     ["curriculum", "Syllabus"],
+    ...(specList.length ? [["specialisations", "Specialisations"]] : []),
     ["fees", "Fees"],
     ["know-more", "Know more"],
     ["careers", "Careers"],
@@ -125,7 +125,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
       </PageHero>
 
       {/* In-page navigation */}
-      <nav aria-label="On this page" className="sticky top-[4.5rem] z-30 border-b border-line bg-white/95 backdrop-blur md:top-[6.75rem]">
+      <nav aria-label="On this page" className="sticky top-[6.5rem] z-30 border-b border-line bg-white/95 backdrop-blur">
         <ul className="container-x flex gap-1 overflow-x-auto py-2 text-sm font-semibold">
           {nav.map(([id, label]) => (
             <li key={id}><a href={`#${id}`} className="block whitespace-nowrap rounded-full px-3.5 py-2 text-muted hover:bg-surface hover:text-navy">{label}</a></li>
@@ -134,10 +134,8 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
       </nav>
 
       {/* Overview */}
-      <section id="overview" className="section relative isolate scroll-mt-36 overflow-hidden bg-tint">
-        <Aurora />
-        <ParticlesBg />
-        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
+      <section id="overview" className="section scroll-mt-36 bg-white">
+        <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div data-reveal="left">
             <SectionHeading align="left" eyebrow="Programme overview" title={ov?.heading ?? `Your path to a recognised ${p.title.replace(/^Online /, "online ")}`} />
             <div className="mt-6 space-y-4 text-lg text-muted">{overviewText.map((t) => <p key={t}>{t}</p>)}</div>
@@ -150,11 +148,11 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
           <div data-reveal="right" className="grid gap-4">
             <DigiLockerCard uni={uni} />
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="card p-5">
+              <div className="tile p-5">
                 <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-royal"><Target className="size-4" aria-hidden /> Minimum eligibility</p>
                 <p className="mt-2 text-sm text-ink">{cu?.eligibility || base.eligibility}</p>
               </div>
-              <div className="card p-5">
+              <div className="tile p-5">
                 <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-royal"><Layers className="size-4" aria-hidden /> At a glance</p>
                 <ul className="mt-2 grid gap-1 text-sm text-ink">
                   <li><strong>Duration:</strong> {duration}</li>
@@ -168,8 +166,6 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
           </div>
         </div>
       </section>
-
-      {uni?.slug === "cu-online" && hasHarvardCertificate(p.slug) && <HarvardCertificate />}
 
       {/* Learning in numbers (CU) */}
       {cu && cu.stats.length > 0 && (
@@ -191,17 +187,55 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
         </section>
       )}
 
+      {/* Highlights */}
+      <section id="highlights" className="section relative isolate scroll-mt-36 overflow-hidden bg-tint">
+        <Aurora flip />
+        <div className="container-x">
+          <div data-reveal>
+            <SectionHeading eyebrow="Programme highlights" title={`Why choose the ${p.title}?`} />
+          </div>
+          <ul className="swipe-row mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {p.highlights.map((h, i) => (
+              <li key={h.title} data-reveal style={delay(i % 3, 100)} className="card card-hover group overflow-hidden">
+                <div className="relative h-44 overflow-hidden">
+                  <Image src={pic("highlights", i, h.image)} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-linear-to-t from-navy/80 via-navy/15 to-transparent" aria-hidden />
+                  <span className="absolute left-4 top-4 grid size-9 place-items-center rounded-xl bg-gold font-display text-sm font-bold text-navy shadow">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="absolute bottom-4 left-5 right-5 font-display text-xl font-bold text-white">{h.title}</h3>
+                </div>
+                <p className="p-5 text-sm text-muted">{h.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          {/* Skills + specialisations */}
+          <div className="mt-14 grid gap-6 lg:grid-cols-2">
+            <div data-reveal="left" className="card overflow-hidden">
+              <div className="relative h-32"><Image src={pic("skills", undefined, p.highlights[1].image)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /><div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden /><h3 className="absolute bottom-3 left-6 text-lg font-semibold text-white">Skills you will build</h3></div>
+              <ul className="flex flex-wrap gap-2 p-6">{p.skills.map((s) => <li key={s} className="rounded-full bg-royal-50 px-3.5 py-1.5 text-sm font-medium text-royal-700">{s}</li>)}</ul>
+            </div>
+            <div data-reveal="right" className="card overflow-hidden">
+              <div className="relative h-32"><Image src={pic("who", undefined, p.highlights[0].image)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /><div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden /><h3 className="absolute bottom-3 left-6 text-lg font-semibold text-white">Who should apply</h3></div>
+              <ul className="flex flex-wrap gap-2 p-6">
+                {whoFor(base.level).map((s) => (
+                  <li key={s} className="inline-flex items-center gap-1.5 rounded-full bg-gold-50 px-3.5 py-1.5 text-sm font-medium text-amber-900"><Sparkles className="size-3.5" aria-hidden /> {s}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Programme options (merged pages) */}
       {variants && (
         <section id="options" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
           <Image src={pic("optionsBg", undefined, variants[1].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-20" />
           <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/95 to-royal/50" aria-hidden />
-          <ParticlesBg variant="dark" />
           <div className="container-x">
             <div data-reveal>
               <SectionHeading light eyebrow="Two ways to study" title={`Choose your ${p.title.replace(/^Online /, "")}`} text="Both options lead to the same UGC-entitled degree. Pick the one that fits your goals and budget." />
             </div>
-            <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <div className="swipe-row mt-12 grid gap-6 lg:grid-cols-2">
               {variants.map((v, i) => {
                 const from = variantFrom(v.courseId);
                 const vUnis = offers.filter((o) => o.c.id === v.courseId).map((o) => o.u);
@@ -239,97 +273,13 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
         </section>
       )}
 
-      {/* Highlights */}
-      <section id="highlights" className="section relative isolate scroll-mt-36 overflow-hidden bg-tint-warm">
-        <Aurora flip />
-        <ParticlesBg />
-        <div className="container-x">
-          <div data-reveal>
-            <SectionHeading eyebrow="Programme highlights" title={`Why choose the ${p.title}?`} />
-          </div>
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {p.highlights.map((h, i) => (
-              <li key={h.title} data-reveal style={delay(i % 3, 100)} className="card card-hover group overflow-hidden">
-                <div className="relative h-44 overflow-hidden">
-                  <Image src={pic("highlights", i, h.image)} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-linear-to-t from-navy/80 via-navy/15 to-transparent" aria-hidden />
-                  <span className="absolute left-4 top-4 grid size-9 place-items-center rounded-xl bg-gold font-display text-sm font-bold text-navy shadow">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="absolute bottom-4 left-5 right-5 font-display text-xl font-bold text-white">{h.title}</h3>
-                </div>
-                <p className="p-5 text-sm text-muted">{h.text}</p>
-              </li>
-            ))}
-          </ul>
-
-          {/* Skills + specialisations */}
-          <div className="mt-14 grid gap-6 lg:grid-cols-2">
-            <div data-reveal="left" className="card overflow-hidden">
-              <div className="relative h-32"><Image src={pic("skills", undefined, p.highlights[1].image)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /><div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden /><h3 className="absolute bottom-3 left-6 text-lg font-semibold text-white">Skills you will build</h3></div>
-              <ul className="flex flex-wrap gap-2 p-6">{p.skills.map((s) => <li key={s} className="rounded-full bg-royal-50 px-3.5 py-1.5 text-sm font-medium text-royal-700">{s}</li>)}</ul>
-            </div>
-            <div data-reveal="right" className="card overflow-hidden">
-              <div className="relative h-32"><Image src={pic("who", undefined, p.highlights[0].image)} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /><div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden /><h3 className="absolute bottom-3 left-6 text-lg font-semibold text-white">Who should apply</h3></div>
-              <ul className="flex flex-wrap gap-2 p-6">
-                {whoFor(base.level).map((s) => (
-                  <li key={s} className="inline-flex items-center gap-1.5 rounded-full bg-gold-50 px-3.5 py-1.5 text-sm font-medium text-amber-900"><Sparkles className="size-3.5" aria-hidden /> {s}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Specialisations */}
-      {specList.length > 0 && (
-        <section id="specialisations" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
-          <Image src={pic("specsBg", undefined, p.hero)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-15" />
-          <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy via-navy/95 to-navy" aria-hidden />
-          <ParticlesBg variant="dark" />
-          <div className="container-x">
-            <div data-reveal>
-              <SectionHeading light eyebrow={`${specList.length} specialisations`} title={`Online ${short} with in-demand specialisations`} text={cu ? "Choose the area that matches your career goals — tap a specialisation to see its elective subjects." : "Specialisations vary by university — ask a counsellor for the current list."} />
-            </div>
-            <ul className="mt-12 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {specList.map((sp, i) => (
-                <li key={sp.name} data-reveal style={delay(i % 4, 60)} className="group overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur">
-                  <div className="relative h-28 overflow-hidden">
-                    <Image src={pic("specs", i, photoFor(sp.name, i))} alt="" fill sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-linear-to-t from-navy/90 via-navy/30 to-transparent" aria-hidden />
-                    <p className="absolute bottom-3 left-4 right-4 flex items-start gap-2 font-semibold leading-snug text-white">
-                      <CheckCircle2 className="mt-0.5 size-4.5 shrink-0 text-gold" aria-hidden /> {sp.name}
-                    </p>
-                  </div>
-                  {sp.electives.length > 0 && (
-                    <details className="group/d px-4 py-3 text-sm text-slate-200 [&_summary::-webkit-details-marker]:hidden">
-                      <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-gold">
-                        View elective subjects <span className="transition-transform group-open/d:rotate-45" aria-hidden>+</span>
-                      </summary>
-                      <div className="mt-3 grid gap-3">
-                        {sp.electives.map((e) => (
-                          <div key={e.sem}>
-                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Semester {e.sem.replace(/\D/g, "")}</p>
-                            <ul className="mt-1.5 grid gap-1">{e.subjects.map((x) => <li key={x} className="flex gap-2"><BookOpen className="mt-0.5 size-3.5 shrink-0 text-gold" aria-hidden /> {x}</li>)}</ul>
-                          </div>
-                        ))}
-                      </div>
-                    </details>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
       {/* Curriculum */}
-      <section id="curriculum" className="section relative isolate scroll-mt-36 overflow-hidden bg-tint">
-        <Aurora />
-        <ParticlesBg />
+      <section id="curriculum" className="section scroll-mt-36 bg-white">
         <div className="container-x">
           <div data-reveal>
             <SectionHeading eyebrow="Syllabus & curriculum" title={`${p.title} syllabus`} text={totalCredits ? `What you will study, semester by semester — ${totalCredits} credits in total.` : "What you will study, semester by semester."} />
           </div>
-          <ol className={`mt-12 grid gap-6 sm:grid-cols-2 ${curriculum.length > 4 ? "lg:grid-cols-3" : curriculum.length > 2 ? "lg:grid-cols-4" : ""}`}>
+          <ol className={`swipe-row mt-12 grid gap-6 sm:grid-cols-2 ${curriculum.length > 4 ? "lg:grid-cols-3" : curriculum.length > 2 ? "lg:grid-cols-4" : ""}`}>
             {curriculum.map((sem, i) => (
               <li key={sem.title} data-reveal style={delay(i % 3, 100)} className="card group flex flex-col overflow-hidden">
                 <div className="relative h-28 overflow-hidden">
@@ -354,16 +304,68 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
         </div>
       </section>
 
+      {/* Specialisations */}
+      {specList.length > 0 && (
+        <section id="specialisations" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
+          <Image src={pic("specsBg", undefined, p.hero)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-15" />
+          <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy via-navy/95 to-navy" aria-hidden />
+          <div className="container-x">
+            <div data-reveal>
+              <SectionHeading light eyebrow={`${specList.length} specialisations`} title={`Online ${short} with in-demand specialisations`} text={cu ? "Choose the area that matches your career goals — tap a specialisation to see its elective subjects." : "Specialisations vary by university — ask a counsellor for the current list."} />
+            </div>
+            <ul className="swipe-row swipe-rows-3 mt-12 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {specList.map((sp, i) => (
+                <li key={sp.name} data-reveal style={delay(i % 4, 60)} className="group overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur">
+                  <div className="relative h-28 overflow-hidden">
+                    <Image src={pic("specs", i, photoFor(sp.name, i))} alt="" fill sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-linear-to-t from-navy/90 via-navy/30 to-transparent" aria-hidden />
+                    <p className="absolute bottom-3 left-4 right-4 flex items-start gap-2 font-semibold leading-snug text-white">
+                      <CheckCircle2 className="mt-0.5 size-4.5 shrink-0 text-gold" aria-hidden /> {sp.name}
+                    </p>
+                  </div>
+                  {sp.electives.length > 0 && (
+                    <details className="group/d px-4 py-1.5 text-sm text-slate-200 [&_summary::-webkit-details-marker]:hidden">
+                      <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between font-semibold text-gold">
+                        View elective subjects <span className="transition-transform group-open/d:rotate-45" aria-hidden>+</span>
+                      </summary>
+                      <div className="mb-2 mt-2 grid gap-3">
+                        {sp.electives.map((e) => (
+                          <div key={e.sem}>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Semester {e.sem.replace(/\D/g, "")}</p>
+                            <ul className="mt-1.5 grid gap-1">{e.subjects.map((x) => <li key={x} className="flex gap-2"><BookOpen className="mt-0.5 size-3.5 shrink-0 text-gold" aria-hidden /> {x}</li>)}</ul>
+                          </div>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* Fees */}
-      <section id="fees" className="section relative isolate scroll-mt-36 overflow-hidden bg-tint-warm">
+      <section id="fees" className="section relative isolate scroll-mt-36 overflow-hidden bg-tint">
         <Aurora flip />
-        <ParticlesBg />
         <div className="container-x">
           <div data-reveal>
             <SectionHeading eyebrow="Fee structure" title={uni ? `${p.title} fees at ${uni.shortName}` : `${p.title} fees by university`} text={uni ? "Semester, annual and full-programme fees." : "Compare semester, annual and full-programme fees from our partner universities."} />
           </div>
           <div data-reveal className="card mt-12 overflow-hidden">
-            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Fee comparison table (scrolls sideways on small screens)">
+            {/* Phones and small tablets: one readable block per programme */}
+            <ul className="divide-y divide-line md:hidden">
+              {offers.map(({ u, c }) => (
+                <li key={u.slug + c.id} className="p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="font-semibold text-navy">{variants ? c.short : u.shortName}</p>
+                    <CollegeLogo college={u} size="sm" />
+                  </div>
+                  {c.fees ? <FeeRows fees={c.fees} className="mt-3" /> : <p className="mt-2 text-sm text-muted">Fees on request</p>}
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto md:block" tabIndex={0} role="region" aria-label="Fee comparison table (scrolls sideways on small screens)">
               <table className="w-full min-w-[720px] text-sm">
                 <caption className="sr-only">{p.title} fees in Indian Rupees by university</caption>
                 <thead className="bg-navy text-white">
@@ -388,7 +390,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
                       <td className="px-4 py-3.5 text-right tabular-nums">{c.fees?.annual ? inr(c.fees.annual) : "—"}</td>
                       <td className="px-4 py-3.5 text-right font-bold tabular-nums text-navy">{c.fees?.total ? inr(c.fees.total) : "On request"}</td>
                       {hasEbd && <td className="bg-gold-50/60 px-4 py-3.5 text-right font-bold tabular-nums text-green-800">{c.fees?.ebd?.total ? inr(c.fees.ebd.total) : "—"}</td>}
-                      <td className="px-4 py-3.5 text-right"><Link href={uni ? `/universities/${u.slug}#fees` : uniLink(u, p.slug)} className="whitespace-nowrap text-sm font-semibold text-royal hover:underline">Details →</Link></td>
+                      <td className="px-4 py-3.5 text-right"><Link href={uni ? `/universities/${u.slug}#fees` : uniLink(u, p.slug)} className="inline-block whitespace-nowrap py-2 text-sm font-semibold text-royal hover:underline">Details →</Link></td>
                     </tr>
                   ))}
                 </tbody>
@@ -401,7 +403,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
               { img: "1434030216411-0b793f4b4173", Icon: Percent, t: hasEbd ? "Early bird discount" : "No hidden costs", d: hasEbd ? "Save more by paying early — ask your counsellor." : "We share the complete fee breakdown before you pay." },
               { img: "1770627016447-cb9d29ed0398", Icon: MessagesSquare, t: "Free fee guidance", d: "A counsellor helps you pick the best-value option." },
             ].map((x, i) => (
-              <div key={x.t} data-reveal style={delay(i)} className="card flex items-center gap-4 p-3 pr-4">
+              <div key={x.t} data-reveal style={delay(i)} className="tile card-hover flex items-center gap-4 p-4">
                 <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl">
                   <Image src={pic("fees", i, x.img)} alt="" fill sizes="80px" className="object-cover" />
                   <span className="absolute bottom-1 right-1 grid size-6 place-items-center rounded-md bg-gold text-navy shadow"><x.Icon className="size-3.5" aria-hidden /></span>
@@ -414,15 +416,15 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
         </div>
       </section>
 
+      {uni?.slug === "cu-online" && hasHarvardCertificate(p.slug) && <HarvardCertificate />}
+
       {/* Know more */}
-      <section id="know-more" className="section relative isolate scroll-mt-36 overflow-hidden bg-tint">
-        <Aurora />
-        <ParticlesBg />
+      <section id="know-more" className="section scroll-mt-36 bg-white">
         <div className="container-x">
           <div data-reveal>
             <SectionHeading eyebrow="Know more" title={`Know more about the ${title}`} text="Everything you need to know before you apply." />
           </div>
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="swipe-row mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {knowMore.map((sec, i) => (
               <li key={sec.heading} data-reveal style={delay(i % 3, 100)} className="card card-hover group overflow-hidden">
                 <div className="relative h-36 overflow-hidden">
@@ -445,12 +447,11 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
       <section id="careers" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
         <Image src={pic("careersBg", undefined, careers[0].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-15" />
         <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy via-navy/95 to-navy" aria-hidden />
-        <ParticlesBg variant="dark" />
         <div className="container-x">
           <div data-reveal>
             <SectionHeading light eyebrow="Career opportunities" title={`What can you become after an ${p.title.replace(/^Online /, "online ")}?`} text="Popular job roles for graduates of this programme." />
           </div>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="swipe-row swipe-tablet mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {careers.map((c, i) => (
               <li key={c.role} data-reveal style={delay(i % 3, 100)} className="group relative isolate min-h-56 overflow-hidden rounded-2xl border border-white/10">
                 <Image src={pic("careers", i, c.image)} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-110" />
@@ -469,14 +470,12 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
       </section>
 
       {/* Admission process */}
-      <section id="admission" className="section relative isolate scroll-mt-36 overflow-hidden bg-tint">
-        <Aurora />
-        <ParticlesBg />
+      <section id="admission" className="section scroll-mt-36 bg-white">
         <div className="container-x">
           <div data-reveal>
             <SectionHeading eyebrow="Admission process" title={`How to apply for the ${p.title}`} />
           </div>
-          <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="swipe-row mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {admissionSteps.map((s, i) => {
               const Icon = StepIcons[i];
               return (
@@ -502,8 +501,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
       <section id="apply" className="section relative isolate scroll-mt-36 overflow-hidden bg-navy">
         <Image src={pic("applyBg", undefined, p.highlights[0].image)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
         <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/90 to-royal/50" aria-hidden />
-        <ParticlesBg variant="dark" />
-        <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
+        <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
           <div data-reveal="left">
             <p className="eyebrow text-gold"><span className="h-px w-6 bg-gold" aria-hidden /> Admissions open</p>
             <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-5xl">Apply for the {p.title}</h2>
@@ -520,10 +518,8 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="section relative isolate scroll-mt-36 overflow-hidden bg-tint-warm">
-        <Aurora flip />
-        <ParticlesBg />
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+      <section id="faq" className="section scroll-mt-36 bg-white">
+        <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div data-reveal="left">
             <SectionHeading align="left" eyebrow="FAQ" title={`${p.title} FAQs`} text="Still have questions? Our counsellors are available 24×7." />
             <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-3xl lg:block">
@@ -540,7 +536,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni?:
           <Aurora />
           <div className="container-x">
             <div data-reveal><SectionHeading eyebrow="Explore more" title="Related programmes" /></div>
-            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="swipe-row swipe-tablet mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r, i) => (
                 <li key={r.slug} data-reveal style={delay(i, 100)}>
                   <Link href={uni ? uniLink(uni, r.slug) : `/programmes/${r.slug}`} className="card card-hover group block overflow-hidden">

@@ -18,10 +18,10 @@ export type Review = {
   rating: 1 | 2 | 3 | 4 | 5;
   text: string;
   photo?: string;
-  /** Larger photo (e.g. at convocation) — the first review with one is shown as the featured card */
+  /** Full photo of the student (portrait), shown large on the card */
   cover?: string;
   coverAlt?: string;
-  /** Small gold badge on the featured photo */
+  /** Small gold badge on the photo */
   badge?: string;
   sample?: boolean;
 };

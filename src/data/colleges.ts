@@ -180,7 +180,7 @@ const defaultFaqs = (c: CollegeInput, hasFees: boolean, hasEbd: boolean): Faq[] 
     : []),
   {
     q: "Is there any charge for your admission guidance?",
-    a: "Placeholder answer — update this to reflect your service terms (for example, whether counselling is free of charge).",
+    a: "No. Our admission counselling is free. You only pay the programme fees set by the university, and we explain the full fee details before you apply.",
   },
 ];
 

@@ -34,7 +34,7 @@ export default function CountUp({ to, suffix = "", duration = 1400 }: { to: numb
   }, [to, duration]);
 
   return (
-    <span ref={ref} className="tabular-nums">
+    <span ref={ref} className="lining-nums tabular-nums">
       {value}
       {suffix}
     </span>

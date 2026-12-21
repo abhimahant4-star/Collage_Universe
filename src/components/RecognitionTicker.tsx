@@ -30,14 +30,14 @@ export default function RecognitionTicker() {
   // Four copies of the list: the animation slides by half the track, so the loop is seamless.
   const track = [0, 1, 2, 3].flatMap((n) => items.map((it) => ({ it, n })));
   return (
-    <div className="marquee relative overflow-hidden border-t border-line bg-[#eef3ff]" aria-label="Recognitions and approvals">
+    <div className="marquee relative overflow-hidden border-t border-line bg-[#f3f6fd]" aria-label="Recognitions and approvals">
       <ul className="animate-ticker flex h-8 w-max items-center">
         {track.map(({ it, n }) => (
           <Item key={`${it.key}-${n}`} it={it} hidden={n > 0} />
         ))}
       </ul>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r from-[#eef3ff] to-transparent" aria-hidden />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l from-[#eef3ff] to-transparent" aria-hidden />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r from-[#f3f6fd] to-transparent" aria-hidden />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l from-[#f3f6fd] to-transparent" aria-hidden />
     </div>
   );
 }

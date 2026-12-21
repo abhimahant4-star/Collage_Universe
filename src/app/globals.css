@@ -62,7 +62,7 @@
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
 }
 @utility section {
-  @apply py-16 sm:py-20 lg:py-24;
+  @apply py-14 sm:py-16 lg:py-20;
 }
 @utility eyebrow {
   @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-royal;
@@ -107,15 +107,15 @@
 /* Brand-tinted section backgrounds (same base colour so sections join seamlessly) */
 @utility bg-tint {
   background:
-    radial-gradient(60% 55% at 0% 0%, rgb(37 99 235 / 0.16), transparent 70%),
-    radial-gradient(50% 50% at 100% 100%, rgb(244 185 66 / 0.22), transparent 70%),
-    #eef3ff;
+    radial-gradient(60% 55% at 0% 0%, rgb(37 99 235 / 0.07), transparent 70%),
+    radial-gradient(50% 50% at 100% 100%, rgb(244 185 66 / 0.09), transparent 70%),
+    #f3f6fd;
 }
 @utility bg-tint-warm {
   background:
-    radial-gradient(55% 55% at 100% 0%, rgb(244 185 66 / 0.24), transparent 70%),
-    radial-gradient(55% 50% at 0% 100%, rgb(37 99 235 / 0.15), transparent 70%),
-    #eef3ff;
+    radial-gradient(55% 55% at 100% 0%, rgb(244 185 66 / 0.09), transparent 70%),
+    radial-gradient(55% 50% at 0% 100%, rgb(37 99 235 / 0.07), transparent 70%),
+    #f3f6fd;
 }
 
 /* Slowly drifting colour glows (see components/Aurora.tsx) */
@@ -179,3 +179,109 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-ticker { animation-duration: 32s !important; animation-iteration-count: infinite !important; }
 }
+
+/* Phones: cards in a swipeable row. From 640px up the element's own grid classes apply.
+   Unlayered on purpose, so it wins over the grid utilities. */
+@media (max-width: 639.98px) {
+  .swipe-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem 1.25rem;
+    scrollbar-width: none;
+  }
+  .swipe-row > * { flex: 0 0 80%; scroll-snap-align: start; }
+  /* Many small cards: three rows that swipe together */
+  .swipe-row.swipe-rows-3 { display: grid; grid-template-rows: repeat(3, auto); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; }
+}
+/* Tablets: odd numbers of cards swipe too, so no card is left alone on its own line. */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .swipe-row.swipe-tablet {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-block: 0.25rem 1.25rem;
+    scrollbar-width: none;
+  }
+  .swipe-row.swipe-tablet > * { flex: 0 0 44%; scroll-snap-align: start; }
+}
+
+/* Small info cards in the theme colours. The tone (navy, gold, royal) changes from card to card. */
+@layer components {
+  .tile {
+    --tone: var(--color-navy);
+    --tone-2: #2f5c96;
+    --on-tone: var(--color-gold);
+    --soft: #3b82c4; /* background tint; navy itself mixes to grey */
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in srgb, var(--soft) 28%, white);
+    background: linear-gradient(135deg, white 25%, color-mix(in srgb, var(--soft) 16%, white));
+    box-shadow: var(--shadow-card);
+  }
+  .tile::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--tone), var(--tone-2)); }
+  .tile::after { content: ""; position: absolute; z-index: -1; right: -2.25rem; bottom: -2.25rem; width: 6.5rem; height: 6.5rem; border-radius: 50%; background: color-mix(in srgb, var(--soft) 14%, transparent); transition: transform 0.4s; }
+  .tile:hover::after { transform: scale(1.5); }
+  .tile:nth-child(6n + 2), .tile:nth-child(6n + 4) { --tone: var(--color-gold-600); --tone-2: var(--color-gold); --on-tone: var(--color-navy); --soft: var(--color-gold); }
+  .tile:nth-child(6n + 3), .tile:nth-child(6n + 5) { --tone: var(--color-royal); --tone-2: #60a5fa; --on-tone: white; --soft: var(--color-royal); }
+  .tile-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 0.85rem;
+    color: var(--on-tone, var(--color-gold));
+    background: linear-gradient(135deg, var(--tone, var(--color-navy)), var(--tone-2, #2f5c96));
+    box-shadow: 0 6px 14px -6px var(--tone, var(--color-navy));
+    transition: transform 0.3s;
+  }
+  .tile:hover .tile-icon { transform: scale(1.08) rotate(-4deg); }
+}
+
+/* Hero slider: the visible slide's lines and award seal arrive one after another */
+.slide-in > * { animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.slide-in > :nth-child(2) { animation-delay: 0.08s; }
+.slide-in > :nth-child(3) { animation-delay: 0.16s; }
+.slide-in > :nth-child(4) { animation-delay: 0.24s; }
+.slide-in > :nth-child(n + 5) { animation-delay: 0.32s; }
+@keyframes medal-in { from { opacity: 0; transform: scale(0.5) rotate(-25deg); } 70% { transform: scale(1.06) rotate(3deg); } to { opacity: 1; transform: none; } }
+.medal-in { animation: medal-in 0.8s 0.25s cubic-bezier(0.34, 1.2, 0.64, 1) both; }
+@keyframes medal-shine { 0%, 55% { transform: translateX(-130%) skewX(-20deg); } 100% { transform: translateX(260%) skewX(-20deg); } }
+.medal-shine::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 45%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.4), transparent); animation: medal-shine 3.6s ease-in-out infinite; transform: translateX(-130%); }
+@media (prefers-reduced-motion: reduce) { .slide-in > *, .medal-in, .medal-shine::before { animation: none !important; } }
+
+.themed-scroll { scrollbar-width: thin; scrollbar-color: var(--color-gold) var(--color-surface); }
+
+/* Admission banners: the price tag sways gently from its string */
+@keyframes sway { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+.price-tag { transform-origin: 50% 0; animation: sway 2.6s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .price-tag { animation: none !important; } }
+
+/* Navbar */
+@utility nav-link {
+  @apply relative flex h-18 cursor-pointer items-center px-3 text-[15px] font-semibold text-navy transition-colors hover:text-royal xl:px-3.5;
+  &::after {
+    content: "";
+    @apply absolute inset-x-3 bottom-3.5 h-[3px] origin-left scale-x-0 rounded-full bg-gold transition-transform duration-300;
+  }
+  &:hover::after { transform: scaleX(1); }
+}
+@utility nav-link-active {
+  @apply text-royal;
+  &::after { transform: scaleX(1); }
+}
+@utility nav-link-open {
+  @apply text-royal;
+  &::after { transform: scaleX(1); }
+}
+@utility apply-btn {
+  @apply h-11 items-center gap-3 rounded-full bg-linear-to-r from-[#ffd272] to-gold pl-5 pr-2 text-sm font-bold text-navy shadow-[0_8px_18px_-6px_rgb(217_154_30/0.7)] transition-shadow hover:shadow-[0_10px_24px_-6px_rgb(217_154_30/0.95)];
+}
+@keyframes mega-in { from { opacity: 0; transform: translateY(-8px); } }
+.mega { animation: mega-in 0.2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .mega { animation: none; } }

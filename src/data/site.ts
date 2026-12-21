@@ -10,9 +10,9 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   contact: {
-    phone: "+91 98765 43210",
-    phoneHref: "tel:+919876543210",
-    whatsapp: "+91 98765 43210",
+    phone: "+91 97000 99420",
+    phoneHref: "tel:+919700099420",
+    whatsapp: "+91 97000 99420",
     email: "admissions@example.com",
     address: "Office No. 000, Sample Business Centre, Main Road, Your City – 000000",
     hours: "Monday – Saturday, 9:30 AM – 6:30 PM",

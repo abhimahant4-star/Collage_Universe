@@ -20,12 +20,12 @@ export default function DigiLockerCard({ uni }: { uni?: College }) {
               {["Degree", "Marksheets"].map((d) => (
                 <li key={d} className="flex items-center gap-1.5 rounded-lg bg-surface p-1.5">
                   <FileCheck2 className="size-3.5 shrink-0 text-royal" aria-hidden />
-                  <span className="flex-1 truncate text-[10px] font-semibold text-navy">{d}</span>
+                  <span className="flex-1 truncate text-xs font-semibold text-navy">{d}</span>
                   <CheckCircle2 className="size-3 shrink-0 text-success" aria-hidden />
                 </li>
               ))}
             </ul>
-            <p className="mt-2 flex items-center justify-center gap-1 rounded-md bg-green-50 py-1 text-[9px] font-semibold text-green-800"><ShieldCheck className="size-2.5" aria-hidden /> Verified</p>
+            <p className="mt-2 flex items-center justify-center gap-1 rounded-md bg-green-50 py-1 text-xs font-semibold text-green-800"><ShieldCheck className="size-2.5" aria-hidden /> Verified</p>
           </div>
         </div>
         <div>

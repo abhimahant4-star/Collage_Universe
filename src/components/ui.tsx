@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import ParticlesBg from "./ParticlesBg";
+import { useId } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import HeroBackdrop, { HeroCaption, HeroSlides, type HeroCaptionItem } from "./HeroBackdrop";
 import type { College } from "@/data/colleges";
 
@@ -86,7 +86,7 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
           <li key={item.label} className="flex items-center gap-1">
             {i > 0 && <ChevronRight className="size-4 text-slate-400" aria-hidden />}
             {item.href ? (
-              <Link href={item.href} className="hover:text-white">
+              <Link href={item.href} className="inline-block py-2 hover:text-white">
                 {item.label}
               </Link>
             ) : (
@@ -126,7 +126,6 @@ export function PageHero({
       <HeroBackdrop images={images} label={`${title} slides`} />
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy/85 via-navy/45 to-transparent" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-navy/60 to-transparent" aria-hidden />
-      <ParticlesBg variant="dark" />
       <div className="container-x pb-24 pt-20 sm:pb-28 sm:pt-24 lg:pb-32 lg:pt-28">
         <Breadcrumbs items={crumbs} />
         <h1 className="animate-rise mt-4 max-w-3xl font-display text-4xl font-bold text-white [text-shadow:0_2px_16px_rgb(0_0_0/0.35)] sm:text-5xl">{title}</h1>
@@ -140,18 +139,26 @@ export function PageHero({
   );
 }
 
+/** Question cards. One answer is open at a time, starting with the first. */
 export function FaqList({ items }: { items: { q: string; a: string }[] }) {
+  const group = useId();
   return (
-    <div className="divide-y divide-line rounded-2xl border border-line bg-white">
-      {items.map((f) => (
-        <details key={f.q} className="group px-5 sm:px-6 [&_summary::-webkit-details-marker]:hidden">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-navy">
-            {f.q}
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-surface text-royal transition-transform group-open:rotate-45" aria-hidden>
-              +
+    <div className="grid gap-3">
+      {items.map((f, i) => (
+        <details
+          key={f.q}
+          name={group}
+          open={i === 0}
+          className="group overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)] transition-colors open:border-gold hover:border-gold [&_summary::-webkit-details-marker]:hidden"
+        >
+          <summary className="flex min-h-15 cursor-pointer list-none items-center gap-4 px-4 py-3.5 font-semibold text-navy group-open:bg-gold-50 sm:px-5">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-royal-50 text-sm font-bold tabular-nums text-royal-700 transition-colors group-open:bg-gold group-open:text-navy" aria-hidden>
+              {String(i + 1).padStart(2, "0")}
             </span>
+            <span className="flex-1">{f.q}</span>
+            <ChevronDown className="size-5 shrink-0 text-gold-600 transition-transform duration-300 group-open:rotate-180" aria-hidden />
           </summary>
-          <p className="pb-5 text-muted">{f.a}</p>
+          <p className="px-4 pb-5 pt-3 text-[15px] leading-7 text-ink sm:pl-[4.5rem] sm:pr-6">{f.a}</p>
         </details>
       ))}
     </div>

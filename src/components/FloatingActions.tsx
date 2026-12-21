@@ -14,7 +14,7 @@ function WhatsAppIcon({ className = "" }: { className?: string }) {
 }
 
 const btn =
-  "group relative grid size-12 place-items-center rounded-full text-white transition-all duration-300 hover:-translate-y-0.5 hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60";
+  "group relative grid size-11 place-items-center lg:size-9 min-[1360px]:size-12 rounded-full text-white transition-all duration-300 hover:-translate-y-0.5 hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60";
 
 /** Tooltip shown to the left of a button on hover / keyboard focus (desktop). */
 function Tip({ children }: { children: React.ReactNode }) {
@@ -27,15 +27,21 @@ function Tip({ children }: { children: React.ReactNode }) {
 
 /**
  * Floating buttons on the right edge: back to top, Instagram, WhatsApp and Call.
- * On phones the bottom action bar already has Call & WhatsApp, so only
- * Instagram and "back to top" show there (sitting above that bar).
+ * Phones and tablets have the bottom action bar, so only "back to top" shows there.
  */
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 500);
-    onScroll();
+    // On phones and tablets it only appears while scrolling up, so it never sits on top of what is being read.
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      setShowTop(y > 500 && (window.innerWidth >= 1024 || y < last));
+      last = y;
+    };
+    setShowTop(last > 500 && window.innerWidth >= 1024);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -43,7 +49,7 @@ export default function FloatingActions() {
   const wa = `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi ${site.name}, I would like admission guidance for an online degree.`)}`;
 
   return (
-    <div className="fixed bottom-20 right-3 z-40 flex flex-col items-center gap-3 sm:right-5 lg:bottom-6">
+    <div className="fixed bottom-20 right-3 z-40 flex flex-col items-center gap-3 lg:bottom-6 lg:right-0.5 min-[1360px]:right-5">
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -60,7 +66,7 @@ export default function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Follow us on Instagram"
-        className={`${btn} bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)] shadow-[0_0_18px_rgb(214_36_159/0.5)]`}
+        className={`${btn} hidden bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)] shadow-[0_0_18px_rgb(214_36_159/0.5)] lg:grid`}
       >
         <Instagram className="size-6" aria-hidden />
         <Tip>Follow us on Instagram</Tip>

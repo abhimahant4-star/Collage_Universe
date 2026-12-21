@@ -4,20 +4,21 @@ import { useId, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CircleAlert, CircleCheck, Loader2, Send } from "lucide-react";
 import { site } from "@/data/site";
+import ThemedSelect from "./ThemedSelect";
 import { validateEnquiry, type EnquiryErrors, type EnquiryInput, type EnquiryResponse } from "@/lib/enquiry";
 
 export type FormOptions = {
   colleges: { value: string; label: string; courses: string[] }[];
-  courseGroups: { label: string; courses: { value: string; label: string }[] }[];
+  courseGroups: { label: string; courses: { value: string; label: string; hint?: string }[] }[];
 };
 
-type Props = { options: FormOptions; defaultCollege?: string; compact?: boolean; formId: string };
+type Props = { options: FormOptions; defaultCollege?: string; compact?: boolean; mini?: boolean; formId: string };
 
 type Status = { kind: "idle" } | { kind: "submitting" } | { kind: "success"; reference: string } | { kind: "error"; message: string };
 
 const FIELD_ORDER: (keyof EnquiryInput)[] = ["name", "mobile", "email", "college", "course", "message"];
 
-export default function EnquiryFormClient({ options, defaultCollege = "", compact = false, formId }: Props) {
+export default function EnquiryFormClient({ options, defaultCollege = "", compact = false, mini = false, formId }: Props) {
   const pathname = usePathname();
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -132,66 +133,66 @@ export default function EnquiryFormClient({ options, defaultCollege = "", compac
       </p>
     ) : null;
 
+  const label = mini ? "sr-only" : "field-label";
+  const gap = mini ? "gap-2.5" : "gap-4";
   const submitting = status.kind === "submitting";
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate aria-busy={submitting} className="mt-5 grid gap-4" data-form={formId}>
+    <form ref={formRef} onSubmit={onSubmit} noValidate aria-busy={submitting} className={`grid grid-cols-1 ${mini ? "mt-4" : "mt-5"} ${gap}`} data-form={formId}>
       <div>
-        <label htmlFor={`${uid}-name`} className="field-label">
+        <label htmlFor={`${uid}-name`} className={label}>
           Student Name <span className="text-danger" aria-hidden>*</span>
         </label>
-        <input {...f("name")} className="field" autoComplete="name" required value={values.name} onChange={(e) => set("name", e.target.value)} onBlur={() => blur("name")} placeholder="Full name" />
+        <input {...f("name")} className="field" autoComplete="name" required value={values.name} onChange={(e) => set("name", e.target.value)} onBlur={() => blur("name")} placeholder={mini ? "Your name *" : "Full name"} />
         {err("name")}
       </div>
 
-      <div className={compact ? "grid gap-4" : "grid gap-4 sm:grid-cols-2"}>
+      <div className={compact ? `grid grid-cols-1 ${gap}` : "grid grid-cols-1 gap-4 sm:grid-cols-2"}>
         <div>
-          <label htmlFor={`${uid}-mobile`} className="field-label">
+          <label htmlFor={`${uid}-mobile`} className={label}>
             Mobile Number <span className="text-danger" aria-hidden>*</span>
           </label>
-          <input {...f("mobile")} className="field" type="tel" inputMode="tel" autoComplete="tel" required value={values.mobile} onChange={(e) => set("mobile", e.target.value)} onBlur={() => blur("mobile")} placeholder="98765 43210" />
-          {err("mobile") ?? <p className="mt-1 text-xs text-muted">{site.mobileHint}</p>}
+          <input {...f("mobile")} className="field" type="tel" inputMode="tel" autoComplete="tel" required value={values.mobile} onChange={(e) => set("mobile", e.target.value)} onBlur={() => blur("mobile")} placeholder={mini ? "Mobile number *" : "98765 43210"} />
+          {err("mobile") ?? (mini ? null : <p className="mt-1 text-xs text-muted">{site.mobileHint}</p>)}
         </div>
         <div>
-          <label htmlFor={`${uid}-email`} className="field-label">
+          <label htmlFor={`${uid}-email`} className={label}>
             Email Address <span className="font-normal text-muted">(optional)</span>
           </label>
-          <input {...f("email")} className="field" type="email" inputMode="email" autoComplete="email" value={values.email} onChange={(e) => set("email", e.target.value)} onBlur={() => blur("email")} placeholder="you@example.com" />
+          <input {...f("email")} className="field" type="email" inputMode="email" autoComplete="email" value={values.email} onChange={(e) => set("email", e.target.value)} onBlur={() => blur("email")} placeholder={mini ? "Email (optional)" : "you@example.com"} />
           {err("email")}
         </div>
       </div>
 
-      <div className={compact ? "grid gap-4" : "grid gap-4 sm:grid-cols-2"}>
+      <div className={mini ? `grid grid-cols-2 ${gap}` : compact ? `grid grid-cols-1 ${gap}` : "grid grid-cols-1 gap-4 sm:grid-cols-2"}>
         <div>
-          <label htmlFor={`${uid}-college`} className="field-label">
+          <label id={`${uid}-college-label`} htmlFor={`${uid}-college`} className={label}>
             Interested University
           </label>
-          <select {...f("college")} className="field pr-9" value={values.college} onChange={(e) => set("college", e.target.value)}>
-            <option value="">Not decided yet</option>
-            {options.colleges.map((c) => (
-              <option key={c.value} value={c.value}>
-                {c.label}
-              </option>
-            ))}
-          </select>
+          <ThemedSelect
+            {...f("college")}
+            labelId={`${uid}-college-label`}
+            value={values.college}
+            onChange={(v) => set("college", v)}
+            placeholder={mini ? "University" : "Not decided yet"}
+            groups={[{ options: options.colleges }]}
+            wide={mini ? "left" : undefined}
+          />
           {err("college")}
         </div>
         <div>
-          <label htmlFor={`${uid}-course`} className="field-label">
+          <label id={`${uid}-course-label`} htmlFor={`${uid}-course`} className={label}>
             Interested Course
           </label>
-          <select {...f("course")} className="field pr-9" value={values.course} onChange={(e) => set("course", e.target.value)}>
-            <option value="">Not decided yet</option>
-            {courseGroups.map((g) => (
-              <optgroup key={g.label} label={g.label}>
-                {g.courses.map((c) => (
-                  <option key={c.value} value={c.value}>
-                    {c.label}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
+          <ThemedSelect
+            {...f("course")}
+            labelId={`${uid}-course-label`}
+            value={values.course}
+            onChange={(v) => set("course", v)}
+            placeholder={mini ? "Course" : "Not decided yet"}
+            groups={courseGroups.map((g) => ({ label: g.label, options: g.courses }))}
+            wide={mini ? "right" : undefined}
+          />
           {err("course")}
         </div>
       </div>

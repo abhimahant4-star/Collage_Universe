@@ -202,6 +202,7 @@ export const universityData: CollegeInput[] = [
     logo: "/logos/universities/guru-kashi-university.webp",
     hero: "/campus/guru-kashi-university/aerial-hq.webp",
     logoTag: "Online",
+    mode: "Online",
     name: "GKU Online – Guru Kashi University",
     shortName: "GKU Online",
     monogram: "GKU",

@@ -9,6 +9,8 @@ type Props = {
   subtitle?: string;
   /** Hide the "Additional details" box for tight layouts such as the hero. */
   compact?: boolean;
+  /** Smallest version (labels as placeholders, one column) for the homepage slider. */
+  mini?: boolean;
   /** Anchor id so "Apply Now" / "Enquire Now" links can scroll to the form. */
   id?: string;
   className?: string;
@@ -23,6 +25,7 @@ export default function AdmissionEnquiryForm({
   title = "Admission Enquiry",
   subtitle = "Share your details and an admission counsellor will call you back.",
   compact = false,
+  mini = false,
   id = "enquiry",
   className = "",
 }: Props) {
@@ -31,16 +34,16 @@ export default function AdmissionEnquiryForm({
     courseGroups: categories
       .map((cat) => ({
         label: cat.name,
-        courses: offeredCourses.filter((c) => c.category === cat.id).map((c) => ({ value: c.id, label: c.short + " — " + c.name })),
+        courses: offeredCourses.filter((c) => c.category === cat.id).map((c) => ({ value: c.id, label: c.short, hint: c.name === c.short ? undefined : c.name })),
       }))
       .filter((g) => g.courses.length),
   };
 
   return (
-    <div id={id} className={`card scroll-mt-28 p-5 sm:p-7 ${className}`}>
-      <h2 className="font-display text-2xl font-semibold">{title}</h2>
-      <p className="mt-1.5 text-sm text-muted">{subtitle}</p>
-      <EnquiryFormClient options={options} defaultCollege={defaultCollege} compact={compact} formId={id} />
+    <div id={id} className={`card scroll-mt-28 ${mini ? "p-5" : "p-5 sm:p-7"} ${className}`}>
+      <h2 className={`font-display font-semibold ${mini ? "text-center text-xl leading-snug" : "text-2xl"}`}>{title}</h2>
+      {subtitle && <p className={`mt-1.5 text-sm text-muted ${mini ? "text-center" : ""}`}>{subtitle}</p>}
+      <EnquiryFormClient options={options} defaultCollege={defaultCollege} compact={compact || mini} mini={mini} formId={id} />
     </div>
   );
 }

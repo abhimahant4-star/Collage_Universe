@@ -1,81 +1,46 @@
 /* eslint-disable @next/next/no-img-element -- official recognition logos */
-import Image from "next/image";
 import { GraduationCap } from "lucide-react";
-import { imageUrl } from "@/data/colleges";
 
+const LOGO = "max-h-full w-auto max-w-full object-contain";
 const items = [
+  { title: "UGC Entitled", text: "Online degrees under UGC regulations", mark: <img src="/logos/ugc.png" alt="University Grants Commission (UGC) logo" className={LOGO} /> },
+  { title: "NAAC Accredited", text: "Partner universities up to A++ grade", mark: <img src="/logos/naac-grade-a-plus.png" alt="NAAC Grade A+ accredited university logo" className={LOGO} /> },
+  { title: "NIRF Ranked", text: "Partner universities ranked by NIRF", mark: <img src="/logos/nirf.png" alt="National Institutional Ranking Framework (NIRF) logo" className={LOGO} /> },
+  { title: "WES Support", text: "Degree evaluation for USA & Canada", mark: <img src="/logos/wes.svg" alt="World Education Services (WES) logo" className={LOGO} /> },
   {
-    key: "ugc",
-    photo: "1635246550194-11af93a2763f",
-    title: "UGC Entitled",
-    text: "Online degrees under UGC regulations",
-    mark: <img src="/logos/ugc.png" alt="University Grants Commission (UGC) logo" className="h-10 w-auto max-w-full object-contain sm:h-12" />,
-  },
-  {
-    key: "naac",
-    photo: "1544456203-0af5a69f5789",
-    title: "NAAC Accredited",
-    text: "Partner universities up to A++ grade",
-    mark: <img src="/logos/naac-grade-a-plus.png" alt="NAAC Grade A+ accredited university logo" className="h-10 w-auto max-w-full object-contain sm:h-12" />,
-  },
-  {
-    key: "nirf",
-    photo: "1635246500840-4e3358bcd50d",
-    title: "NIRF Ranked",
-    text: "Partner universities ranked by NIRF",
-    mark: <img src="/logos/nirf.png" alt="National Institutional Ranking Framework (NIRF) logo" className="h-10 w-auto max-w-full object-contain sm:h-12" />,
-  },
-  {
-    key: "wes",
-    photo: "1790339614314-9514a4e40628",
-    title: "WES Support",
-    text: "Degree evaluation for USA & Canada",
-    mark: <img src="/logos/wes.svg" alt="World Education Services (WES) logo" className="h-10 w-auto max-w-full object-contain sm:h-12" />,
-  },
-  {
-    key: "ugpg",
-    photo: "1682962232755-f1d051ddb638",
     title: "UG & PG Degrees",
     text: "Bachelor's, master's & diploma programmes",
     mark: (
-      <span className="flex h-full items-center gap-1.5 text-navy" role="img" aria-label="UG and PG programmes">
-        <GraduationCap className="size-6 text-royal" aria-hidden />
-        <span className="font-display text-xl font-black">UG &amp; PG</span>
+      <span className="flex items-center gap-2.5" role="img" aria-label="UG and PG programmes">
+        <span className="grid size-12 place-items-center rounded-full bg-navy text-gold ring-2 ring-gold ring-offset-2 sm:size-14"><GraduationCap className="size-7 sm:size-8" aria-hidden /></span>
+        <span className="font-display text-xl font-black leading-none text-navy sm:text-2xl">UG<br />&amp; PG</span>
       </span>
     ),
   },
 ];
 
-/** Small band of recognition highlights: UGC, NAAC, NIRF, WES and UG & PG. */
-export default function RecognitionStrip({ photos = [] }: { photos?: string[] }) {
+/** Recognition band: one white panel with the official logos side by side. */
+export default function RecognitionStrip() {
   return (
-    <section aria-label="Recognition and approvals" className="relative bg-[#eef3ff] pb-4 pt-12 sm:pt-14">
+    <section aria-labelledby="recognised-h" className="relative bg-[#f3f6fd] pb-4 pt-12 sm:pt-14">
       <div className="container-x">
-        <p data-reveal className="text-center font-display text-2xl font-bold text-navy sm:text-3xl">
+        <h2 id="recognised-h" data-reveal className="text-center font-display text-2xl font-bold text-navy sm:text-4xl">
           Recognised, accredited &amp; <span className="text-royal">trusted</span>
-        </p>
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-5">
-          {items.map((it, i) => (
-            <li
-              key={it.key}
-              data-reveal
-              style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}
-              className={`card card-hover group relative overflow-hidden ${it.key === "wes" ? "ring-2 ring-gold" : ""} ${i === items.length - 1 ? "col-span-2 lg:col-span-1" : ""}`}
-            >
-              <div className="relative h-24 overflow-hidden sm:h-28">
-                <Image src={imageUrl(photos[i] ?? it.photo)} alt="" fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-linear-to-t from-navy/70 to-navy/10" aria-hidden />
-              </div>
-              <div className="relative -mt-8 px-3 pb-4 text-center sm:px-4 sm:pb-5">
-                <span className="mx-auto grid h-14 w-36 max-w-full place-items-center rounded-xl bg-white p-2 shadow-lg ring-1 ring-line sm:h-16">
-                  {it.mark}
-                </span>
-                <h3 className="mt-3 text-sm font-bold text-navy sm:text-base">{it.title}</h3>
-                <p className="mt-0.5 text-xs text-muted sm:text-sm">{it.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        </h2>
+        <div data-reveal className="mt-8 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_50px_-24px_rgb(20_43_74/0.35)]">
+          <div className="h-1.5 bg-linear-to-r from-navy via-royal to-gold" aria-hidden />
+          {/* 1px gaps over the line colour draw the dividers */}
+          <ul className="grid grid-cols-2 gap-px bg-line lg:grid-cols-5">
+            {items.map((it) => (
+              <li key={it.title} className="group relative flex flex-col items-center bg-white px-3 py-6 text-center transition-colors duration-300 last:col-span-2 hover:bg-gold-50 sm:px-5 sm:py-8 lg:last:col-span-1">
+                <span className="grid h-16 w-full max-w-40 place-items-center transition-transform duration-300 group-hover:scale-108 sm:h-20 [&>*]:min-h-0">{it.mark}</span>
+                <span className="mt-5 h-1 w-8 rounded-full bg-gold transition-all duration-300 group-hover:w-16" aria-hidden />
+                <h3 className="mt-3 text-base font-bold text-navy sm:text-lg">{it.title}</h3>
+                <p className="mt-1 max-w-52 text-xs text-muted sm:text-sm">{it.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

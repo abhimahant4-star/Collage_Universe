@@ -1,4 +1,4 @@
-import { Info, Receipt } from "lucide-react";
+import { ChevronDown, Info, Receipt } from "lucide-react";
 import type { College } from "@/data/colleges";
 import type { Course, FeeSet, ProgrammeLevel } from "@/data/courses";
 import { inr } from "@/lib/format";
@@ -14,6 +14,33 @@ const LEVEL_TITLE: Record<ProgrammeLevel, string> = {
 const ORDER: ProgrammeLevel[] = ["Undergraduate", "Diploma", "Postgraduate"];
 
 const cell = (n?: number) => (n ? inr(n) : "—");
+
+/** Fees of one programme as rows, for screens too narrow for the wide table. */
+export function FeeRows({ fees, className = "" }: { fees: FeeSet & { ebd?: FeeSet }; className?: string }) {
+  const rows = [["Per semester", fees.semester, fees.ebd?.semester], ["Per year", fees.annual, fees.ebd?.annual], ["Full programme", fees.total, fees.ebd?.total]] as const;
+  return (
+    <table className={`w-full text-sm tabular-nums ${className}`}>
+      {fees.ebd && (
+        <thead>
+          <tr className="text-xs text-muted">
+            <td />
+            <th scope="col" className="pb-1.5 text-right font-medium">Normal</th>
+            <th scope="col" className="pb-1.5 pr-3 text-right font-semibold text-green-800">Early bird</th>
+          </tr>
+        </thead>
+      )}
+      <tbody>
+        {rows.map(([label, normal, early]) => (
+          <tr key={label} className="border-t border-line">
+            <th scope="row" className="py-2.5 text-left font-medium text-ink">{label}</th>
+            <td className="py-2.5 text-right font-semibold text-navy">{cell(normal)}</td>
+            {fees.ebd && <td className="bg-green-50 py-2.5 pr-3 text-right font-bold text-green-800">{cell(early)}</td>}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 /** Programme-wise fee tables, administrative charges and fee notes. */
 export default function FeeStructure({ college, photos = [] }: { college: College; photos?: string[] }) {
@@ -103,7 +130,26 @@ function FeeTable({ title, courses, ebd }: { title: string; courses: Course[]; e
   return (
     <div className="card overflow-hidden">
       <h3 className="border-b border-line px-5 py-4 font-display text-xl font-semibold">{title}</h3>
-      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${title} fee table (scrolls sideways on small screens)`}>
+      {/* Phones and tablets: tap a programme to see its fees */}
+      <div className={`divide-y divide-line ${ebd ? "lg:hidden" : "md:hidden"}`}>
+        {courses.map((c, i) => (
+          <details key={c.id} open={i === 0} className="group [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 group-open:bg-gold-50">
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold leading-snug text-navy">{c.short}</span>
+                <span className="block text-xs text-muted">{c.duration}</span>
+              </span>
+              <span className="shrink-0 text-right leading-tight">
+                <span className="block font-bold tabular-nums text-navy">{cell(c.fees?.semester)}</span>
+                <span className="text-xs text-muted">per semester</span>
+              </span>
+              <ChevronDown className="size-5 shrink-0 text-gold-600 transition-transform group-open:rotate-180" aria-hidden />
+            </summary>
+            {c.fees && <div className="px-4 pb-4 pt-3"><FeeRows fees={c.fees} /></div>}
+          </details>
+        ))}
+      </div>
+      <div className={`hidden overflow-x-auto ${ebd ? "lg:block" : "md:block"}`} tabIndex={0} role="region" aria-label={`${title} fee table (scrolls sideways on small screens)`}>
         <table className="w-full min-w-[640px] text-sm">
           <caption className="sr-only">{title} fees in Indian Rupees</caption>
           <thead className="bg-navy text-white">

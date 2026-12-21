@@ -10,7 +10,6 @@ import { heroPhoto } from "@/data/images";
 import { photosFor } from "@/data/photoPlan";
 import { benefits, generalFaqs } from "@/data/content";
 import { site } from "@/data/site";
-import ParticlesBg from "@/components/ParticlesBg";
 import Aurora from "@/components/Aurora";
 
 export const metadata: Metadata = {
@@ -47,8 +46,7 @@ export default function AboutPage() {
       {/* Who we are */}
       <section className="section relative isolate overflow-hidden bg-tint">
         <Aurora />
-        <ParticlesBg />
-        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
+        <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div data-reveal="left">
             <SectionHeading align="left" eyebrow="Who we are" title="Your partner for online higher education" />
             <div className="mt-6 space-y-4 text-muted">
@@ -80,8 +78,8 @@ export default function AboutPage() {
       {/* Mission & vision */}
       <section className="section relative isolate overflow-hidden bg-tint-warm">
         <Aurora flip />
-        <ParticlesBg />
-        <div className="container-x grid gap-6 md:grid-cols-3">
+        <div className="container-x">
+        <div className="swipe-row grid gap-6 md:grid-cols-3">
           {[
             { img: imageUrl(PH.list("values")[0]), Icon: Target, title: "Our Mission", text: "To make recognised higher education accessible to every learner — wherever they live and whatever their schedule." },
             { img: imageUrl(PH.list("values")[1]), Icon: Eye, title: "Our Vision", text: "To be India’s most trusted guide for online degrees, known for transparency, genuine care and student success." },
@@ -102,15 +100,15 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
+        </div>
       </section>
 
       {/* How we help */}
       <section className="section relative isolate overflow-hidden bg-tint">
         <Aurora />
-        <ParticlesBg />
         <div className="container-x">
           <div data-reveal><SectionHeading eyebrow="How we help" title="From first call to final degree" text="We stay with you through every stage of your online education." /></div>
-          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="swipe-row mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {howWeHelp.map((s, i) => (
               <li key={s.title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card card-hover group overflow-hidden">
                 <div className="relative h-32 overflow-hidden">
@@ -131,10 +129,9 @@ export default function AboutPage() {
       {/* Why students use the platform */}
       <section className="section relative isolate overflow-hidden bg-navy">
         <div className="bg-dots absolute inset-0 -z-10" aria-hidden />
-        <ParticlesBg variant="dark" />
         <div className="container-x">
           <div data-reveal><SectionHeading light eyebrow="Why students choose us" title={`Why use ${site.name}?`} /></div>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="swipe-row mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((f, i) => {
               const Icon = benefitIcons[f.icon];
               return (
@@ -165,8 +162,7 @@ export default function AboutPage() {
       {/* FAQ + form */}
       <section className="section relative isolate overflow-hidden bg-tint-warm">
         <Aurora flip />
-        <ParticlesBg />
-        <div className="container-x grid gap-12 lg:grid-cols-2">
+        <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-2">
           <div data-reveal="left">
             <SectionHeading align="left" eyebrow="FAQ" title="Common questions" />
             <div className="mt-8">

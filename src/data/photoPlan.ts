@@ -140,6 +140,7 @@ function homeSpec(): Spec {
     key: "home",
     reserve: HOME_HERO,
     slots: {
+      // No longer shown. Kept so the photos picked for the other sections do not move.
       recognition: { x: true, each: [["parliament", "policy"], ["library", "certificate"], ["cap", "grad"], ["globe", "airport"], ["degree", "grad"]] },
       programmeCards: { x: true, each: programmes.map((p) => programmeTopics(p.slug)) },
       counsellingBg: { x: true, t: ["group", "stu_laptop"] },
@@ -156,8 +157,9 @@ function homeSpec(): Spec {
       support: { x: true, each: [["support"], ["support", "phone"], ["lms", "online"], ["exam", "notebook"], ["certificate", "notebook"], ["rupee", "calc"]] },
       whyOnline: { x: true, each: [["stu_laptop", "online"], ["m_office", "meeting"], ["code", "presentation"]] },
       reviewsBg: { x: true, t: ["grad", "cap"] },
+      // No longer shown. Kept so the photos picked for the other pages do not move.
       reviewHeaders: { x: true, each: Array.from({ length: 9 }, () => ["grad", "cap", "degree", "campus"] as T) },
-      faq: { x: true, t: ["stu_study", "stu_laptop"] },
+      faq: { x: true, t: ["stu_study", "stu_laptop"] }, // no longer shown; kept so other photos do not move
       cta: { x: true, t: ["stu_laptop", "group"] },
     },
   };
@@ -334,13 +336,20 @@ function plan() {
   return PLAN;
 }
 
+/** Home "career support": a smiling professional with his team instead of a faceless handshake. */
+const CAREER_SWAP: Record<string, string> = { "px:4963359": "px:7581111" };
+
+/** Unsuitable for a course page (man in a party hat): show the homepage MBA photo instead. Swapped here so no other photo moves. */
+const UNSUITABLE = "px:7580800";
+const suitable = (id: string) => CAREER_SWAP[id] ?? (id === UNSUITABLE ? (plan().home.programmeCards as string[])[programmes.findIndex((p) => p.slug === "mba")] : id);
+
 /** Photos for one page. Single slots are a photo id; list slots are arrays (same order as the page's items). */
 export function photosFor(pageKey: string) {
   const p = plan()[pageKey];
   if (!p) throw new Error(`photoPlan: no plan for ${pageKey}`);
   return {
-    one: (slot: string) => p[slot] as string,
-    list: (slot: string) => (p[slot] as string[] | undefined) ?? [],
+    one: (slot: string) => suitable(p[slot] as string),
+    list: (slot: string) => ((p[slot] as string[] | undefined) ?? []).map(suitable),
   };
 }
 

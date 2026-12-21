@@ -17,7 +17,7 @@ export default function DigiLockerBand({ university, bg = "1790339616267-3e7bd8a
     <section aria-label="DigiLocker" className="section relative isolate overflow-hidden bg-navy">
       <Image src={imageUrl(bg)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-20" />
       <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy via-navy/95 to-royal/60" aria-hidden />
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         {/* Phone mockup */}
         <div data-reveal="left" className="relative mx-auto w-full max-w-xs">
           <div className="absolute -inset-10 -z-10 rounded-full bg-royal/40 blur-3xl" aria-hidden />
@@ -26,20 +26,20 @@ export default function DigiLockerBand({ university, bg = "1790339616267-3e7bd8a
             <div className="p-5">
               {/* eslint-disable-next-line @next/next/no-img-element -- DigiLocker logo */}
               <img src="/logos/digilocker.svg" alt="DigiLocker logo" className="mx-auto h-12 w-auto" />
-              <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-muted">Issued documents</p>
+              <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Issued documents</p>
               <ul className="mt-2 grid gap-2">
                 {docs.map((d) => (
                   <li key={d.t} className="flex items-center gap-2.5 rounded-xl border border-line bg-surface p-2.5">
                     <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-royal-50 text-royal"><FileCheck2 className="size-4.5" aria-hidden /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-xs font-semibold text-navy">{d.t}</span>
-                      <span className="block truncate text-[11px] text-muted">{d.d}</span>
+                      <span className="block truncate text-xs text-muted">{d.d}</span>
                     </span>
                     <CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden />
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 flex items-center justify-center gap-1.5 rounded-lg bg-green-50 py-2 text-[11px] font-semibold text-green-800">
+              <p className="mt-4 flex items-center justify-center gap-1.5 rounded-lg bg-green-50 py-2 text-xs font-semibold text-green-800">
                 <ShieldCheck className="size-3.5" aria-hidden /> Verified · Government of India
               </p>
             </div>

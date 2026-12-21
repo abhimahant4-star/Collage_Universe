@@ -10,7 +10,6 @@ import { photosFor } from "@/data/photoPlan";
 const PH = photosFor("contact");
 import Image from "next/image";
 import { site } from "@/data/site";
-import ParticlesBg from "@/components/ParticlesBg";
 import Aurora from "@/components/Aurora";
 
 export const metadata: Metadata = {
@@ -45,14 +44,13 @@ export default function ContactPage() {
 
       <section className="section relative isolate overflow-hidden bg-tint">
         <Aurora />
-        <ParticlesBg />
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+        <div className="container-x grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div data-reveal="left">
             <h2 className="font-display text-3xl font-bold">Get in touch</h2>
             <p className="mt-3 text-muted">Call, message or visit us. For admission enquiries, the quickest way is the form on this page.</p>
             <ul className="mt-8 grid gap-4">
               {items.map(({ img, Icon, label, value, href }) => (
-                <li key={label} className="card card-hover flex items-center gap-4 p-3 pr-5">
+                <li key={label} className="tile card-hover flex items-center gap-4 p-4 pr-5">
                   <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl">
                     <Image src={img} alt="" fill sizes="80px" className="object-cover" />
                     <span className="absolute bottom-1 right-1 grid size-6 place-items-center rounded-md bg-gold text-navy shadow">
@@ -62,7 +60,7 @@ export default function ContactPage() {
                   <div className="min-w-0">
                     <p className="text-sm text-muted">{label}</p>
                     {href ? (
-                      <a href={href} className="break-words font-semibold text-navy hover:text-royal" {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                      <a href={href} className="inline-block break-words py-2 -my-1 font-semibold text-navy hover:text-royal" {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                         {value}
                       </a>
                     ) : (

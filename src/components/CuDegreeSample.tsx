@@ -19,7 +19,7 @@ export default function CuDegreeSample({ applyHref = "#enquiry" }: { applyHref?:
   return (
     <section id="degree" aria-label="Sample CU degree" className="section relative isolate scroll-mt-36 overflow-hidden bg-tint">
       <Aurora />
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div data-reveal="left">
           <SectionHeading align="left" eyebrow="Your degree" title="Get a UGC-entitled, globally recognised degree" />
           <p className="mt-6 text-lg font-semibold text-navy">Online degrees from Chandigarh University are:</p>
