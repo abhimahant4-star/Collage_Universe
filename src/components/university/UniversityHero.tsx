@@ -1,9 +1,8 @@
-import Image from "next/image";
 import { ArrowRight, BadgeCheck, BookOpen, CalendarCheck, CheckCircle2, GraduationCap, MapPin, MonitorPlay } from "lucide-react";
-import AwardMedal from "@/components/home/AwardMedal";
 import { Breadcrumbs, CollegeLogo } from "@/components/ui";
 import { imageUrl, type College } from "@/data/colleges";
 import { inr } from "@/lib/format";
+import HeroFrame from "./HeroFrame";
 import CampusFade, { type CampusPhoto } from "./CampusFade";
 
 type Look = {
@@ -81,8 +80,8 @@ const LOOKS: Record<string, Look> = {
       { src: "/campus/dbu-online/2.webp", alt: "Campus lawns, Desh Bhagat University", cropCorner: true },
     ],
     about: [
-      { src: "/campus/dbu-online/3.webp", alt: "Academic block, Desh Bhagat University", cropCorner: true },
       { src: "/campus/dbu-online/4.webp", alt: "Campus view, Desh Bhagat University" },
+      { src: "/campus/dbu-online/3.webp", alt: "Academic block, Desh Bhagat University", cropCorner: true },
     ],
     student: { id: "px:8837155", position: "48% 50%" },
   },
@@ -118,87 +117,41 @@ export default function UniversityHero({ college }: { college: College }) {
   ];
 
   return (
-    <section className="relative bg-white" style={{ "--accent": accent, "--deep": `color-mix(in srgb, ${accent} 58%, #0a1526)` } as React.CSSProperties}>
-      <div className="relative isolate overflow-hidden bg-linear-to-br from-(--deep) to-(--accent) lg:min-h-[28rem]">
-        {/* Campus photos: strip on top on phones and tablets, right side on desktop */}
-        <div className="relative -z-20 h-56 overflow-hidden sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-1/2 xl:w-[56%]">
-          <CampusFade photos={look.photos} />
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy/50 to-transparent to-50%" aria-hidden />
+    <HeroFrame
+      accent={accent}
+      photo={<CampusFade photos={look.photos} />}
+      medal={look.big}
+      round={{ src: look.student.id.startsWith("/") ? look.student.id : imageUrl(look.student.id), position: look.student.position, caption: "Study from anywhere", Icon: MonitorPlay }}
+      facts={facts}
+    >
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Universities", href: "/#universities" }, { label: college.shortName }]} />
+      <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-3">
+        <CollegeLogo college={college} size="lg" />
+        <div className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 ${college.slug === "guru-kashi-university" ? "" : "sm:grid sm:justify-items-start"}`}>
+          <span className="rounded-full bg-gold px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-navy">Admissions open</span>
+          <span className="flex items-center gap-1.5 text-sm text-white/90"><MapPin className="size-4 text-gold" aria-hidden /> {college.location}</span>
         </div>
-        {/* Coloured panel with a curved gold edge */}
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-y-0 left-0 -z-10 hidden h-full w-[66%] lg:block xl:w-[58%]" aria-hidden>
-          <defs>
-            <linearGradient id="uni-panel" x1="0" y1="0" x2="1" y2="0.6">
-              <stop offset="0" stopColor="var(--deep)" /><stop offset="1" stopColor={accent} />
-            </linearGradient>
-          </defs>
-          <path d="M0 0H84C106 30 100 72 80 100H0Z" fill="#ffffff" fillOpacity="0.35" />
-          <path d="M0 0H82C104 30 98 72 78 100H0Z" fill="#f4b942" />
-          <path d="M0 0H80.500C102.500 30 96.500 72 76.500 100H0Z" fill="url(#uni-panel)" />
-        </svg>
-        {/* Soft rings behind the text */}
-        <svg viewBox="0 0 400 400" className="pointer-events-none absolute -left-40 -top-32 -z-10 size-[34rem] text-white/[0.07] max-lg:hidden" fill="none" stroke="currentColor" strokeWidth="26" aria-hidden>
-          <circle cx="200" cy="200" r="60" /><circle cx="200" cy="200" r="120" /><circle cx="200" cy="200" r="180" />
-        </svg>
-
-        <div className="container-x relative lg:flex lg:min-h-[28rem] lg:items-center">
-          <div className="slide-in min-w-0 pb-20 pt-5 lg:max-w-[33rem] lg:pb-16 lg:pt-3">
-            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Universities", href: "/#universities" }, { label: college.shortName }]} />
-            <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <CollegeLogo college={college} size="lg" />
-              <div className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 ${college.slug === "guru-kashi-university" ? "" : "sm:grid sm:justify-items-start"}`}>
-                <span className="rounded-full bg-gold px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-navy">Admissions open</span>
-                <span className="flex items-center gap-1.5 text-sm text-white/90"><MapPin className="size-4 text-gold" aria-hidden /> {college.location}</span>
-              </div>
-            </div>
-            <h1 className="mt-4 text-balance font-display text-[2.5rem] font-bold leading-[1.05] text-white sm:text-5xl lg:text-[3.1rem]">
-              {short}
-              {full && <span className="mt-1 block text-[1.6rem] leading-tight text-gold sm:text-3xl">{full}</span>}
-            </h1>
-            <ul className="mt-4 grid gap-x-5 gap-y-1.5 text-[0.95rem] font-medium text-white min-[420px]:grid-cols-2">
-              {look.points.map((p) => (
-                <li key={p} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 size-[1.15rem] shrink-0 text-gold" aria-hidden /> {p}</li>
-              ))}
-            </ul>
-            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-4 lg:flex-nowrap xl:gap-x-5">
-              {fee && (
-                <p className="border-l-4 border-gold whitespace-nowrap pl-3 text-white max-sm:w-full">
-                  <span className="block text-xs font-medium text-white/85">Fees from</span>
-                  <span className="text-3xl font-extrabold lining-nums leading-none lg:max-xl:text-2xl">{fee}</span><span className="text-sm text-white/85"> / semester{college.hasEbd ? "*" : ""}</span>
-                </p>
-              )}
-              <a href="#enquiry" className="btn-gold min-h-12 whitespace-nowrap px-5 text-base max-sm:flex-1 max-sm:px-3">Apply Now <ArrowRight className="size-5" aria-hidden /></a>
-              <a href={college.hasFees ? "#fees" : "#courses"} className="btn-ghost-light min-h-12 whitespace-nowrap px-5 text-base max-sm:flex-1 max-sm:px-3">{college.hasFees ? "View Fees" : "View Courses"}</a>
-            </div>
-            {college.hasEbd && <p className="mt-2 text-xs text-white/80">*With the 25% early bird discount, when the fee is deposited in the first 30 days.</p>}
-          </div>
-        </div>
-
-        {/* Key figure on the curve, student photo in a round frame */}
-        <AwardMedal {...look.big} accent={accent} className="medal-in absolute! right-4 top-56 origin-bottom-right -translate-y-[94%] [scale:0.6] sm:right-6 sm:top-80 sm:-translate-y-[70%] sm:[scale:0.85] lg:left-[60%] lg:right-auto lg:top-[3.5rem] lg:w-44! lg:origin-center lg:translate-y-0 lg:[scale:1] xl:left-[52%] xl:top-[4.5rem] xl:w-52!" />
-        <figure className="absolute bottom-16 right-[max(5rem,calc((100vw-80rem)/2+1rem))] hidden lg:block">
-          <span className="relative block size-40 overflow-hidden rounded-full border-[6px] border-white shadow-[var(--shadow-lift)] outline-4 outline-gold xl:size-56">
-            <Image src={look.student.id.startsWith("/") ? look.student.id : imageUrl(look.student.id)} alt="" fill sizes="340px" style={{ objectPosition: look.student.position }} className="object-cover" />
-          </span>
-          <figcaption className="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-4 py-1.5 text-sm font-bold text-navy shadow-lg"><MonitorPlay className="size-4" aria-hidden /> Study from anywhere</figcaption>
-        </figure>
       </div>
-
-      {/* Fact card resting on the header */}
-      <div className="container-x relative z-10 -mt-12">
-        <dl className="grid grid-cols-2 gap-x-3 gap-y-5 rounded-2xl border-b-4 border-(--accent) bg-white px-4 py-5 shadow-[var(--shadow-lift)] sm:px-6 lg:grid-cols-4 lg:divide-x lg:divide-line lg:px-2">
-          {facts.map((f) => (
-            <div key={f.label} className="flex items-center gap-3 lg:px-5">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-(--accent) text-white max-[359px]:hidden"><f.Icon className="size-5" aria-hidden /></span>
-              <div className="flex min-w-0 flex-col">
-                <dt className="order-2 text-xs text-muted sm:text-sm">{f.label}</dt>
-                <dd className="font-bold lining-nums leading-tight text-navy sm:text-xl">{f.value}</dd>
-              </div>
-            </div>
-          ))}
-        </dl>
+      <h1 className="mt-4 text-balance font-display text-[2.5rem] font-bold leading-[1.05] text-white sm:text-5xl lg:text-[3.1rem]">
+        {short}
+        {full && <span className="mt-1 block text-[1.6rem] leading-tight text-gold sm:text-3xl">{full}</span>}
+      </h1>
+      <ul className="mt-4 grid gap-x-5 gap-y-1.5 text-[0.95rem] font-medium text-white min-[420px]:grid-cols-2">
+        {look.points.map((p) => (
+          <li key={p} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 size-[1.15rem] shrink-0 text-gold" aria-hidden /> {p}</li>
+        ))}
+      </ul>
+      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-4 lg:flex-nowrap xl:gap-x-5">
+        {fee && (
+          <p className="border-l-4 border-gold whitespace-nowrap pl-3 text-white max-sm:w-full">
+            <span className="block text-xs font-medium text-white/85">Fees from</span>
+            <span className="text-3xl font-extrabold lining-nums leading-none lg:max-xl:text-2xl">{fee}</span><span className="text-sm text-white/85"> / semester{college.hasEbd ? "*" : ""}</span>
+          </p>
+        )}
+        <a href="#enquiry" className="btn-gold min-h-12 whitespace-nowrap px-5 text-base max-sm:flex-1 max-sm:px-3">Apply Now <ArrowRight className="size-5" aria-hidden /></a>
+        <a href={college.hasFees ? "#fees" : "#courses"} className="btn-ghost-light min-h-12 whitespace-nowrap px-5 text-base max-sm:flex-1 max-sm:px-3">{college.hasFees ? "View Fees" : "View Courses"}</a>
       </div>
-      <div className="h-6" aria-hidden />
-    </section>
+      {college.hasEbd && <p className="mt-2 text-xs text-white/80">*With the 25% early bird discount, when the fee is deposited in the first 30 days.</p>}
+    </HeroFrame>
   );
 }

@@ -15,7 +15,7 @@ function stepIcon(title: string): LucideIcon {
 }
 
 /** How to get admission: joined step cards, then three checklists. No photos, navy and gold only. */
-export default function AdmissionSection({ admission }: { admission: College["admission"] }) {
+export default function AdmissionSection({ admission, eyebrow = "Admission information", title = "How to get admission" }: { admission: College["admission"]; eyebrow?: string; title?: string }) {
   const lists = [
     { Icon: GraduationCap, title: "Eligibility requirements", items: admission.eligibility },
     { Icon: Info, title: "Important information", items: admission.important },
@@ -26,7 +26,7 @@ export default function AdmissionSection({ admission }: { admission: College["ad
     <section id="admission" className="section scroll-mt-14 bg-tint">
       <div className="container-x">
         <div data-reveal>
-          <SectionHeading eyebrow="Admission information" title="How to get admission" />
+          <SectionHeading eyebrow={eyebrow} title={title} />
         </div>
         <ol className={`relative mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 ${cols}`}>
           {/* Line joining the steps */}
@@ -51,11 +51,11 @@ export default function AdmissionSection({ admission }: { admission: College["ad
         </ol>
 
         <div className="swipe-row mt-6 grid gap-5 lg:grid-cols-3">
-          {lists.map(({ Icon, title, items }, i) => (
-            <div key={title} data-reveal style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
+          {lists.map(({ Icon, title: name, items }, i) => (
+            <div key={name} data-reveal style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
               <h3 className="flex items-center gap-3 border-b-[3px] border-gold bg-linear-to-r from-navy to-navy-700 px-5 py-4 text-lg font-bold text-white">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-gold ring-1 ring-white/20"><Icon className="size-5" aria-hidden /></span>
-                {title}
+                {name}
               </h3>
               <ul className="divide-y divide-line px-5 py-2">
                 {items.map((x) => (

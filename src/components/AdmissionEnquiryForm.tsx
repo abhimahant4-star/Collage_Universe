@@ -6,6 +6,8 @@ import EnquiryFormClient, { type FormOptions } from "./EnquiryFormClient";
 type Props = {
   /** College slug to pre-select (used on individual college pages). */
   defaultCollege?: string;
+  /** Course id to pre-select (used on course pages). */
+  defaultCourse?: string;
   title?: string;
   subtitle?: string;
   /** Hide the "Additional details" box for tight layouts such as the hero. */
@@ -25,6 +27,7 @@ type Props = {
  */
 export default function AdmissionEnquiryForm({
   defaultCollege,
+  defaultCourse,
   title = "Admission Enquiry",
   subtitle = "Share your details and an admission counsellor will call you back.",
   compact = false,
@@ -59,7 +62,7 @@ export default function AdmissionEnquiryForm({
           {subtitle && <p className={`mt-1.5 text-sm text-muted ${mini ? "text-center" : ""}`}>{subtitle}</p>}
         </>
       )}
-      <EnquiryFormClient options={options} defaultCollege={defaultCollege} compact={compact || mini} mini={mini} formId={id} />
+      <EnquiryFormClient options={options} defaultCollege={defaultCollege} defaultCourse={defaultCourse} compact={compact || mini} mini={mini} formId={id} />
     </div>
   );
 }

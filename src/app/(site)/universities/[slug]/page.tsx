@@ -13,7 +13,6 @@ import {
   CheckCircle2,
   GraduationCap,
   IndianRupee,
-  Info,
   LifeBuoy,
   MonitorPlay,
   Sparkles,
@@ -25,7 +24,7 @@ import CampusGallery from "@/components/CampusGallery";
 import AdmissionSection from "@/components/university/AdmissionSection";
 import ApplySection from "@/components/university/ApplySection";
 import FaqSection from "@/components/university/FaqSection";
-import AboutPhotos from "@/components/university/AboutPhotos";
+import AboutSection from "@/components/university/AboutSection";
 import WhySection, { reasonIcon, type Reason } from "@/components/university/WhySection";
 import SectionNav from "@/components/university/SectionNav";
 import UniversityHero, { lookFor } from "@/components/university/UniversityHero";
@@ -36,8 +35,8 @@ import CuNumbers from "@/components/CuNumbers";
 import AlumniLogos from "@/components/AlumniLogos";
 import Aurora from "@/components/Aurora";
 import { inr } from "@/lib/format";
-import { SectionHeading } from "@/components/ui";
 import { facilityInfo } from "@/components/icons";
+import { SectionHeading } from "@/components/ui";
 import { colleges, getCollege, imageUrl, relatedColleges } from "@/data/colleges";
 import { categoryById } from "@/data/categories";
 import { hasProgrammePages, programmeSlugFor } from "@/data/programmes";
@@ -133,55 +132,7 @@ export default async function CollegePage({ params }: { params: Params }) {
 
       {/* About */}
       <section id="about" className="section scroll-mt-14 bg-white">
-        <div className="container-x grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-          <div data-reveal="left" className="flex flex-col">
-            <SectionHeading align="left" eyebrow="About the institution" title={`About ${college.shortName}`} />
-            {college.sample && (
-              <p className="mt-5 flex gap-2 rounded-lg border border-gold/40 bg-gold-50 px-4 py-3 text-sm text-ink">
-                <Info className="mt-0.5 size-4 shrink-0 text-gold-600" aria-hidden /> Sample profile — this institution is placeholder content and will be replaced with verified information.
-              </p>
-            )}
-            <div className="mt-6 space-y-4 text-muted [&>p:first-child]:border-l-4 [&>p:first-child]:border-gold [&>p:first-child]:pl-4 [&>p:first-child]:text-lg [&>p:first-child]:font-medium [&>p:first-child]:text-navy">
-              {college.overview.map((p) => <p key={p}>{p}</p>)}
-            </div>
-            {college.history && (
-              <>
-                <h3 className="mt-10 text-xl font-semibold text-navy">History & background</h3>
-                <p className="mt-3 text-muted">{college.history}</p>
-              </>
-            )}
-            {college.infrastructure && (
-              <>
-                <h3 className="mt-10 text-xl font-semibold text-navy">Infrastructure</h3>
-                <p className="mt-3 text-muted">{college.infrastructure}</p>
-              </>
-            )}
-          </div>
-          <aside data-reveal="right" className="grid gap-6">
-            <AboutPhotos photos={look.about} count={college.courses.length} />
-            {college.facilities.length > 0 && (
-            <div className="card group overflow-hidden">
-              <div className="relative h-32 overflow-hidden">
-                  <Image src={imageUrl(PH.one("facilitiesHeader"))} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-linear-to-t from-navy/70 via-navy/10 to-transparent" aria-hidden />
-                </div>
-              <div className="p-6">
-              <h3 className="text-lg font-semibold text-navy">Facilities</h3>
-              <ul className="mt-4 grid grid-cols-2 gap-3">
-                {college.facilities.map((f) => {
-                  const { Icon, label } = facilityInfo[f];
-                  return (
-                    <li key={f} className="flex items-center gap-2.5 rounded-lg bg-surface px-3 py-2.5 text-sm">
-                      <Icon className="size-4 shrink-0 text-royal" aria-hidden /> {label}
-                    </li>
-                  );
-                })}
-              </ul>
-              </div>
-            </div>
-            )}
-          </aside>
-        </div>
+        <AboutSection college={college} />
         <div className="container-x mt-12" data-reveal>
           <div className="rounded-3xl border border-line bg-tint p-5 sm:p-7">
             <h3 className="flex items-center gap-3 font-display text-2xl font-bold text-navy"><span className="h-8 w-1.5 rounded-full bg-gold" aria-hidden /> Key highlights</h3>
@@ -263,14 +214,14 @@ export default async function CollegePage({ params }: { params: Params }) {
 
       <ApplySection college={college} />
 
-      <FaqSection college={college} />
+      <FaqSection about={college.shortName} items={college.faqs} />
 
       {/* Related universities */}
       <section className="section relative isolate overflow-hidden bg-tint">
         <Aurora flip />
         <div className="container-x">
           <div data-reveal>
-            <SectionHeading eyebrow="Explore more" title="Related universities" />
+            <SectionHeading eyebrow="Explore more" title="Related universities" text="Compare programmes, exams and fees before you decide." />
           </div>
           <div className="swipe-row swipe-tablet mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((c, i) => (

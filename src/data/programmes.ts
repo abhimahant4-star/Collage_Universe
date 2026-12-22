@@ -144,7 +144,7 @@ export const programmes: ProgrammeContent[] = [
       { role: "Project Manager", text: "Deliver projects on time and on budget.", image: P.suit },
     ],
     faqs: faqsFor("MBA", [
-      { q: "What is the difference between the MBA and the MBA with triple certificate?", a: "Both lead to the same UGC-entitled MBA degree. The triple-certificate version adds industry credentials from PwC, PMI (CAPM-aligned training) and Harvard Business Publishing, and has a higher fee. Compare the fees below." },
+      { q: "What is the difference between the MBA and the MBA with triple certificate?", a: "Both lead to the same UGC-entitled MBA degree. The triple-certificate version adds industry credentials from PwC, PMI (CAPM-aligned training) and Harvard Business Publishing, and has a higher fee. Compare the fees on this page." },
     ]),
   },
 
@@ -161,7 +161,7 @@ export const programmes: ProgrammeContent[] = [
     ],
     points: ["Start right after 10+2", "Foundation for MBA and management roles", "Microsoft certification track available", "Projects & internships built in"],
     variants: [
-      { courseId: "bba", label: "BBA", badge: "Regular", summary: "The complete three-year BBA with core business subjects and electives.", extras: ["Management, marketing & finance foundations", "Electives in semesters 5 & 6", "Final-year project"], image: P.groupTable },
+      { courseId: "bba", label: "BBA", badge: "Regular", summary: "The complete three-year BBA with core business subjects and electives.", extras: ["Management, marketing & finance foundations", "Electives from semester 3", "Final-year project"], image: P.groupTable },
       { courseId: "bba-microsoft", label: "BBA with Microsoft", badge: "Microsoft certified", summary: "The same UGC-entitled BBA, with Microsoft learning content and certification preparation built in.", extras: ["Microsoft certification preparation", "Hands-on digital & productivity tools", "Stronger profile for corporate roles"], image: P.typing },
     ],
     highlights: [
@@ -187,7 +187,7 @@ export const programmes: ProgrammeContent[] = [
       { role: "Entrepreneur", text: "Start and run your own business.", image: P.chairLaptop },
     ],
     faqs: faqsFor("BBA", [
-      { q: "What is the difference between the BBA and the BBA with Microsoft?", a: "Both lead to the same UGC-entitled BBA degree. The Microsoft version adds Microsoft learning content and certification preparation, and has a higher fee. Compare the fees below." },
+      { q: "What is the difference between the BBA and the BBA with Microsoft?", a: "Both lead to the same UGC-entitled BBA degree. The Microsoft version adds Microsoft learning content and certification preparation, and has a higher fee. Compare the fees on this page." },
     ]),
   },
 
@@ -204,7 +204,7 @@ export const programmes: ProgrammeContent[] = [
     ],
     points: ["Programming from semester 1", "Specialise in data, cloud or full stack", "Microsoft certification track available", "Minor & major projects"],
     variants: [
-      { courseId: "bca", label: "BCA", badge: "Regular", summary: "The complete three-year BCA with programming, databases, web and cloud subjects.", extras: ["C, C++, Java & Python", "Specialisation from semester 5", "Minor and major projects"], image: P.laptopBoy },
+      { courseId: "bca", label: "BCA", badge: "Regular", summary: "The complete three-year BCA with programming, databases, web and cloud subjects.", extras: ["C, C++, Java & Python", "Specialisation from semester 3", "Minor and major projects"], image: P.laptopBoy },
       { courseId: "bca-microsoft", label: "BCA with Microsoft", badge: "Microsoft certified", summary: "The same UGC-entitled BCA, with Microsoft learning paths and certification preparation (e.g. Azure AI).", extras: ["Microsoft Azure & AI learning paths", "Certification exam preparation", "Industry-ready cloud skills"], image: P.typing },
     ],
     highlights: [
@@ -230,7 +230,7 @@ export const programmes: ProgrammeContent[] = [
       { role: "IT Support Engineer", text: "Help teams solve technical problems.", image: P.chairLaptop },
     ],
     faqs: faqsFor("BCA", [
-      { q: "What is the difference between the BCA and the BCA with Microsoft?", a: "Both lead to the same UGC-entitled BCA degree. The Microsoft version adds Microsoft learning paths (such as Azure and AI) and certification exam preparation, and has a higher fee. Compare the fees below." },
+      { q: "What is the difference between the BCA and the BCA with Microsoft?", a: "Both lead to the same UGC-entitled BCA degree. The Microsoft version adds Microsoft learning paths (such as Azure and AI) and certification exam preparation, and has a higher fee. Compare the fees on this page." },
     ]),
   },
 
@@ -271,7 +271,7 @@ export const programmes: ProgrammeContent[] = [
       { role: "Technical Lead", text: "Guide developer teams and architecture.", image: P.meeting },
     ],
     faqs: faqsFor("MCA", [
-      { q: "What is the difference between the MCA and the MCA with Microsoft?", a: "Both lead to the same UGC-entitled MCA degree. The Microsoft version adds Microsoft cloud & AI learning paths and certification preparation, and has a higher fee. Compare the fees below." },
+      { q: "What is the difference between the MCA and the MCA with Microsoft?", a: "Both lead to the same UGC-entitled MCA degree. The Microsoft version adds Microsoft cloud & AI learning paths and certification preparation, and has a higher fee. Compare the fees on this page." },
       { q: "Can I do an MCA without a BCA?", a: "Usually yes — graduates with Mathematics at 10+2 or graduation level (B.Sc, B.Com and others) are eligible at most universities. A counsellor can confirm for your degree." },
     ]),
   },

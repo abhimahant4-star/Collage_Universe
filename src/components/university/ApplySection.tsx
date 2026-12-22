@@ -5,13 +5,13 @@ import { site } from "@/data/site";
 import { inr } from "@/lib/format";
 
 /** Enquiry form next to what happens after it is sent, with call and WhatsApp for people who would rather talk. */
-export default function ApplySection({ college }: { college: College }) {
+export default function ApplySection({ college, programme }: { college: College; programme?: { title: string; courseId: string; facts: { value: string; label: string }[] } }) {
   const steps: { Icon: LucideIcon; title: string; text: string }[] = [
     { Icon: ClipboardPen, title: "Fill in the short form", text: "Only your name and mobile number are needed." },
     { Icon: PhoneCall, title: "Our counsellor calls you", text: "We check your eligibility and answer your questions for free." },
-    { Icon: GraduationCap, title: "Choose and apply", text: "Pick your course and get help with every admission step." },
+    { Icon: GraduationCap, title: "Choose and apply", text: programme ? "Get help with documents, fees and every admission step." : "Pick your course and get help with every admission step." },
   ];
-  const facts = [
+  const facts = programme?.facts ?? [
     { value: String(college.courses.length), label: "programmes" },
     ...(college.hasFees ? [{ value: inr(college.minSemesterFee!), label: college.hasEbd ? "per semester, early bird" : "lowest semester fee" }] : []),
     { value: "Free", label: "counselling" },
@@ -28,13 +28,13 @@ export default function ApplySection({ college }: { college: College }) {
       <div className="container-x grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
         <div data-reveal="left">
           <p className="eyebrow text-gold"><span className="h-px w-6 bg-gold" aria-hidden /> Admissions open</p>
-          <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-5xl">Apply to <span className="text-gold">{college.shortName}</span></h2>
+          <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-5xl">{programme ? "Apply for the" : "Apply to"} <span className="text-gold">{programme?.title ?? college.shortName}</span></h2>
 
           <dl className="mt-6 flex divide-x divide-white/20">
             {facts.map((f) => (
               <div key={f.label} className="flex flex-col px-4 first:pl-0 last:pr-0 sm:px-6">
                 <dt className="order-2 mt-1 text-xs leading-snug text-slate-300 sm:text-sm">{f.label}</dt>
-                <dd className="text-xl font-extrabold lining-nums leading-none text-white sm:text-3xl">{f.value}</dd>
+                <dd className="whitespace-nowrap text-xl font-extrabold lining-nums leading-none text-white sm:text-3xl">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -67,7 +67,7 @@ export default function ApplySection({ college }: { college: College }) {
         </div>
 
         <div data-reveal="right">
-          <AdmissionEnquiryForm band defaultCollege={college.slug} title={`Enquire about ${college.shortName}`} subtitle="Get fees, eligibility and admission help for free." />
+          <AdmissionEnquiryForm band defaultCollege={college.slug} defaultCourse={programme?.courseId} title={`Enquire about ${programme ? `the ${programme.title}` : college.shortName}`} subtitle="Get fees, eligibility and admission help for free." />
         </div>
       </div>
     </section>

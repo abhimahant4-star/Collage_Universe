@@ -1,7 +1,6 @@
 import { useId } from "react";
 import { ArrowRight, BadgeCheck, BookOpen, Briefcase, Building2, CalendarCheck, ChevronDown, Clock, FileCheck2, Globe, GraduationCap, Headphones, IndianRupee, MapPin, MessageCircle, MessageCircleQuestion, MonitorPlay, Phone, type LucideIcon } from "lucide-react";
 import { SectionHeading } from "@/components/ui";
-import type { College } from "@/data/colleges";
 import { site } from "@/data/site";
 
 /** Icon for a question, picked from its words. */
@@ -22,18 +21,18 @@ function questionIcon(q: string): LucideIcon {
 }
 
 /** Questions with one answer open at a time, beside a help card that stays in view. */
-export default function FaqSection({ college }: { college: College }) {
+export default function FaqSection({ about, items }: { about: string; items: { q: string; a: string }[] }) {
   const group = useId();
   const contact = "flex min-h-14 items-center gap-3 rounded-xl border border-white/15 bg-white/[0.07] px-3 py-2.5 transition-colors hover:border-gold hover:bg-white/[0.12]";
   return (
     <section id="faq" className="section scroll-mt-14 bg-white">
       <div className="container-x">
         <div data-reveal>
-          <SectionHeading eyebrow="FAQ" title="Frequently asked questions" text={`Quick answers about ${college.shortName}.`} />
+          <SectionHeading eyebrow="FAQ" title="Frequently asked questions" text={`Quick answers about ${about}.`} />
         </div>
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1.7fr_1fr] lg:gap-10">
           <div data-reveal="left" className="grid content-start gap-3">
-            {college.faqs.map((f, i) => {
+            {items.map((f, i) => {
               const Icon = questionIcon(f.q);
               return (
                 <details key={f.q} name={group} open={i === 0} className="group overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)] transition-colors open:border-navy hover:border-gold open:hover:border-navy [&_summary::-webkit-details-marker]:hidden">
@@ -53,7 +52,7 @@ export default function FaqSection({ college }: { college: College }) {
               <MessageCircleQuestion className="absolute -right-8 -top-8 -z-10 size-40 text-white/[0.06]" aria-hidden />
               <span className="grid size-14 place-items-center rounded-2xl bg-gold text-navy shadow-lg"><Headphones className="size-7" aria-hidden /></span>
               <h3 className="mt-5 font-display text-2xl font-bold leading-tight text-white">Still have a question?</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">Ask our counsellor about {college.shortName} fees, eligibility or documents. It is free.</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">Ask our counsellor about {about} fees, eligibility or documents. It is free.</p>
               <div className="mt-5 grid gap-3 sm:max-lg:grid-cols-2">
                 <a href={site.contact.phoneHref} className={contact}>
                   <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-royal"><Phone className="size-4" aria-hidden /></span>

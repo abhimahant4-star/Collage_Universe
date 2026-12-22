@@ -12,17 +12,17 @@ export type FormOptions = {
   courseGroups: { label: string; courses: { value: string; label: string; hint?: string }[] }[];
 };
 
-type Props = { options: FormOptions; defaultCollege?: string; compact?: boolean; mini?: boolean; formId: string };
+type Props = { options: FormOptions; defaultCollege?: string; defaultCourse?: string; compact?: boolean; mini?: boolean; formId: string };
 
 type Status = { kind: "idle" } | { kind: "submitting" } | { kind: "success"; reference: string } | { kind: "error"; message: string };
 
 const FIELD_ORDER: (keyof EnquiryInput)[] = ["name", "mobile", "email", "college", "course", "message"];
 
-export default function EnquiryFormClient({ options, defaultCollege = "", compact = false, mini = false, formId }: Props) {
+export default function EnquiryFormClient({ options, defaultCollege = "", defaultCourse = "", compact = false, mini = false, formId }: Props) {
   const pathname = usePathname();
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
-  const empty = (): EnquiryInput => ({ name: "", mobile: "", email: "", college: defaultCollege, course: "", message: "", source: "", website: "" });
+  const empty = (): EnquiryInput => ({ name: "", mobile: "", email: "", college: defaultCollege, course: defaultCourse, message: "", source: "", website: "" });
 
   const [values, setValues] = useState<EnquiryInput>(empty);
   const [errors, setErrors] = useState<EnquiryErrors>({});

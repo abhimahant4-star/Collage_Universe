@@ -11,14 +11,8 @@ import { site } from "@/data/site";
 import { socialLinks } from "./social";
 
 export type NavUniversity = { href: string; name: string; shortName: string; city: string; logo?: string; logoTag?: string; programmes: number; fee?: string };
-export type NavCourse = { href: string; short: string; name: string; level: "Undergraduate" | "Postgraduate" | "Diploma" };
 
-type MenuId = "universities" | "courses";
-const LEVELS = [
-  { level: "Postgraduate", label: "Postgraduate" },
-  { level: "Undergraduate", label: "Undergraduate" },
-  { level: "Diploma", label: "Diploma" },
-] as const;
+type MenuId = "universities";
 
 /** Pages that render an enquiry form with id="enquiry". */
 const hasForm = (p: string) => p === "/" || p === "/about" || p === "/contact" || p.startsWith("/universities");
@@ -32,7 +26,7 @@ function UniLogo({ u, className = "" }: { u: NavUniversity; className?: string }
   );
 }
 
-export default function Navbar({ universities, courses }: { universities: NavUniversity[]; courses: NavCourse[] }) {
+export default function Navbar({ universities }: { universities: NavUniversity[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false); // phone and tablet menu
   const [menu, setMenu] = useState<MenuId | null>(null); // desktop mega menu
@@ -86,7 +80,6 @@ export default function Navbar({ universities, courses }: { universities: NavUni
   const keep = (e: React.PointerEvent) => e.pointerType === "mouse" && clearTimeout(timer.current);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const onCourse = pathname.includes("/programmes/");
   const linkCls = (active: boolean) => `nav-link ${active ? "nav-link-active" : ""}`;
 
   const plain = (href: string, label: string) => (
@@ -164,11 +157,10 @@ export default function Navbar({ universities, courses }: { universities: NavUni
       >
         <Logo />
 
-        <ul className="hidden h-full items-center lg:flex xl:gap-1">
+        <ul className="hidden h-full items-center lg:flex lg:gap-3 min-[70rem]:gap-9 xl:gap-7 2xl:gap-9">
           {plain("/", "Home")}
           {plain("/about", "About Us")}
-          {trigger("universities", "Universities", isActive("/universities") && !onCourse)}
-          {trigger("courses", "Courses", onCourse)}
+          {trigger("universities", "Universities", isActive("/universities"))}
           {plain("/contact", "Contact Us")}
         </ul>
 
@@ -200,7 +192,6 @@ export default function Navbar({ universities, courses }: { universities: NavUni
         {menu && (
           <div id={`${menu}-menu`} data-mega key={menu} onPointerEnter={keep} className="mega absolute inset-x-8 top-full hidden max-h-[calc(100dvh-7.5rem)] overflow-y-auto rounded-b-2xl border border-t-0 border-line bg-white shadow-[0_30px_60px_-20px_rgb(12_28_49/0.45)] lg:block">
             <div className="sticky top-0 z-10 h-1 bg-linear-to-r from-navy via-royal to-gold" aria-hidden />
-            {menu === "universities" ? (
               <ul className="grid grid-cols-4 gap-3 p-5">
                 {universities.map((u) => (
                   <li key={u.href}>
@@ -216,25 +207,6 @@ export default function Navbar({ universities, courses }: { universities: NavUni
                   </li>
                 ))}
               </ul>
-            ) : (
-              <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] divide-x divide-line p-5">
-                {LEVELS.map(({ level, label }) => (
-                  <div key={level} className="px-4 first:pl-0 last:pr-0">
-                    <p className="flex items-center gap-2 px-2 text-xs font-bold uppercase tracking-wider text-royal"><GraduationCap className="size-4 text-gold-600" aria-hidden /> {label}</p>
-                    <ul className={`mt-2 grid ${level === "Postgraduate" ? "grid-cols-2 gap-x-3" : ""}`}>
-                      {courses.filter((c) => c.level === level).map((c) => (
-                        <li key={c.short}>
-                          <Link href={c.href} onClick={close} aria-current={pathname === c.href ? "page" : undefined} className={`block border-l-2 px-2.5 py-1.5 transition-colors hover:border-gold hover:bg-gold-50 ${pathname === c.href ? "border-gold bg-gold-50" : "border-transparent"}`}>
-                            <span className="block text-sm font-bold leading-snug text-navy">{c.short}</span>
-                            <span className="block truncate text-xs text-muted">{c.name}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            )}
             {help}
           </div>
         )}
@@ -248,13 +220,13 @@ export default function Navbar({ universities, courses }: { universities: NavUni
           <ul className="container-x divide-y divide-line py-2 text-navy">
             <li><Link href="/" onClick={close} className={`block py-3.5 font-semibold ${pathname === "/" ? "text-royal" : ""}`}>Home</Link></li>
             <li><Link href="/about" onClick={close} className={`block py-3.5 font-semibold ${isActive("/about") ? "text-royal" : ""}`}>About Us</Link></li>
-            {(["universities", "courses"] as const).map((id) => (
+            {(["universities"] as const).map((id) => (
               <li key={id}>
                 <button type="button" className="flex w-full items-center justify-between py-3.5 text-left font-semibold" aria-expanded={section === id} onClick={() => setSection((s) => (s === id ? null : id))}>
-                  {id === "universities" ? "Universities" : "Courses"}
+                  Universities
                   <ChevronDown className={`size-5 text-gold-600 transition-transform ${section === id ? "rotate-180" : ""}`} aria-hidden />
                 </button>
-                {section === id && (id === "universities" ? (
+                {section === id && (
                   <ul className="grid gap-2 pb-4 sm:grid-cols-2">
                     {universities.map((u) => (
                       <li key={u.href}>
@@ -265,20 +237,7 @@ export default function Navbar({ universities, courses }: { universities: NavUni
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  <div className="grid gap-4 pb-4">
-                    {LEVELS.map(({ level, label }) => (
-                      <div key={level}>
-                        <p className="text-xs font-bold uppercase tracking-wider text-royal">{label}</p>
-                        <ul className="mt-2 flex flex-wrap gap-2">
-                          {courses.filter((c) => c.level === level).map((c) => (
-                            <li key={c.short}><Link href={c.href} onClick={close} title={c.name} className="inline-flex min-h-10 items-center rounded-lg border border-line bg-surface px-3 text-sm font-semibold active:border-gold active:bg-gold-50">{c.short}</Link></li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                ))}
+                )}
               </li>
             ))}
             <li><Link href="/contact" onClick={close} className={`block py-3.5 font-semibold ${isActive("/contact") ? "text-royal" : ""}`}>Contact Us</Link></li>
