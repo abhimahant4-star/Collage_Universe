@@ -158,7 +158,7 @@ export default async function CollegePage({ params }: { params: Params }) {
       {/* Courses */}
       <section id="courses" className="section scroll-mt-14 relative isolate overflow-hidden bg-white">
         <div className="absolute inset-x-0 bottom-80 top-0 -z-10 overflow-hidden bg-navy" aria-hidden>
-          <Image src={college.campus.at(-1)?.src ?? college.image} alt="" fill sizes="100vw" className="object-cover opacity-25 grayscale" />
+          <Image src={college.campus.at(-1)?.src ?? college.image} alt="" fill sizes="50vw" className="object-cover opacity-25 grayscale" />
           <div className="absolute inset-0 bg-linear-to-b from-navy via-navy/60 to-navy/80" />
         </div>
         <div className="container-x" data-reveal>

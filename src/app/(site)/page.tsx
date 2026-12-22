@@ -292,7 +292,7 @@ export default function HomePage() {
       {/* 3. Find a course */}
       <section id="programmes" className="section relative isolate scroll-mt-28 overflow-hidden bg-white">
         <div className="absolute inset-x-0 bottom-80 top-0 -z-10 overflow-hidden bg-navy" aria-hidden>
-          <Image src={imageUrl(HOME.one("statsBand"))} alt="" fill sizes="100vw" className="object-cover opacity-25 grayscale" />
+          <Image src={imageUrl(HOME.one("statsBand"))} alt="" fill sizes="50vw" className="object-cover opacity-25 grayscale" />
           <div className="absolute inset-0 bg-linear-to-b from-navy via-navy/60 to-navy/80" />
         </div>
         <div className="container-x" data-reveal>

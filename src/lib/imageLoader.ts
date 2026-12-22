@@ -10,7 +10,7 @@ export default function imageLoader({ src, width, quality }: { src: string; widt
     return `${src.split("?")[0]}?auto=format&fit=crop&w=${width}&q=${Math.min(quality ?? 65, 70)}`;
   }
   if (src.startsWith("https://images.pexels.com/")) {
-    return `${src.split("?")[0]}?auto=compress&cs=tinysrgb&w=${width}`;
+    return `${src.split("?")[0]}?auto=compress&cs=tinysrgb&fm=webp&w=${width}`;
   }
   if (/^\/.+\.(webp|png|jpe?g)$/i.test(src)) {
     return `/img${src.replace(/\.\w+$/, "")}-${width}.webp`;

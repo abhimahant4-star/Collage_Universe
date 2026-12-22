@@ -18,7 +18,7 @@ export default function StudentReviews({ bg = "1790339613413-4908b5e9faff" }: { 
 
   return (
     <section id="reviews" aria-labelledby="reviews-h" className="section relative isolate scroll-mt-28 overflow-hidden bg-navy">
-      <Image src={imageUrl(bg)} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-10 grayscale" />
+      <Image src={imageUrl(bg)} alt="" fill sizes="50vw" className="-z-20 object-cover opacity-10 grayscale" />
       <div className="absolute inset-0 -z-10 bg-linear-to-br from-navy-900 via-navy/95 to-navy-700/90" aria-hidden />
       <div className="container-x">
         <div data-reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
