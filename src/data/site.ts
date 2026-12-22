@@ -7,7 +7,8 @@ export const site = {
   tagline: "Online Degree Admissions",
   description:
     "College Universe helps you earn a recognised online degree from trusted universities — valid for government jobs and higher studies, with weekend exams, degrees on DigiLocker, job assistance and 24×7 support.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Own setting first, then the address Vercel gives the live site, then the local dev server
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
 
   contact: {
     phone: "+91 97000 99420",
