@@ -36,6 +36,7 @@ import DigiLockerBand from "@/components/DigiLockerBand";
 import HeroSlider, { type Slide } from "@/components/home/HeroSlider";
 import AdmissionBanners, { type AdmissionBanner } from "@/components/home/AdmissionBanners";
 import CourseCarousel, { type CourseCard } from "@/components/CourseCarousel";
+import AllProgrammes from "@/components/AllProgrammes";
 import { CollegeLogo, FaqList, SectionHeading } from "@/components/ui";
 import { benefitIcons } from "@/components/icons";
 import { colleges, imageUrl } from "@/data/colleges";
@@ -303,6 +304,7 @@ export default function HomePage() {
           </CourseCarousel>
         </div>
       </section>
+      <AllProgrammes courses={programs} />
 
       {/* 4. Choose a university (with admission banners) */}
       <section id="universities" className="section relative isolate scroll-mt-28 overflow-hidden bg-tint">

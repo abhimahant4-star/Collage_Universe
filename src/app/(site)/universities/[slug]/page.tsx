@@ -18,6 +18,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import CourseCarousel, { type CourseCard } from "@/components/CourseCarousel";
+import AllProgrammes from "@/components/AllProgrammes";
 import CollegeCard from "@/components/CollegeCard";
 import FeeStructure from "@/components/FeeStructure";
 import CampusGallery from "@/components/CampusGallery";
@@ -167,6 +168,7 @@ export default async function CollegePage({ params }: { params: Params }) {
           <CourseCarousel courses={courseCards} />
         </div>
       </section>
+      <AllProgrammes courses={courseCards} />
 
       {/* Fee structure */}
       <section id="fees" className="section scroll-mt-14 bg-white">
