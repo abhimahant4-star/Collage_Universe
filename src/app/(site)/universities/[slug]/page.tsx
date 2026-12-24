@@ -40,6 +40,8 @@ import { facilityInfo } from "@/components/icons";
 import { SectionHeading } from "@/components/ui";
 import { colleges, getCollege, imageUrl, relatedColleges } from "@/data/colleges";
 import { categoryById } from "@/data/categories";
+import { documentsFor } from "@/data/admissionDocuments";
+import { creditsFor } from "@/data/cuProgrammes";
 import { hasProgrammePages, programmeSlugFor } from "@/data/programmes";
 import { photosFor } from "@/data/photoPlan";
 
@@ -84,6 +86,7 @@ export default async function CollegePage({ params }: { params: Params }) {
       name: c.name,
       level: c.level,
       duration: c.duration,
+      credits: creditsFor(college.slug, c.id)?.toString(),
       image: imageUrl(PH.list("courses")[courseIdx(c.id)]),
       fee: c.fees?.total ? { value: inr(c.fees.ebd?.total ?? c.fees.total), old: c.fees.ebd && inr(c.fees.total), note: "total" } : undefined,
       offer: c.fees?.ebd ? "Fee shown with early bird discount" : undefined,
@@ -212,7 +215,7 @@ export default async function CollegePage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <AdmissionSection admission={college.admission} />
+      <AdmissionSection admission={college.admission} documents={documentsFor()} />
 
       <ApplySection college={college} />
 

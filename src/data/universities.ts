@@ -123,14 +123,6 @@ export const universityData: CollegeInput[] = [
         "Marks are split 70% end-term exam and 30% continuous assessment (graded assignments on the LMS).",
         "End-term and re-appear exams are generally held in June and December.",
         "Confirm the latest fee and session dates with LPU before making any payment."
-      ],
-      "documents": [
-        "Class 10 and Class 12 mark sheets",
-        "Graduation mark sheets and degree (for PG programmes)",
-        "ABC ID and DEB-ID",
-        "Aadhaar card or another government photo ID",
-        "Recent passport-size photograph",
-        "Service ID / proof of service (for the Jai Jawan Scholarship)"
       ]
     },
     faqs: [
@@ -278,14 +270,6 @@ export const universityData: CollegeInput[] = [
         "Apply and pay only through Guru Kashi University's authorised channels.",
         "Exams are conducted online and follow GKU's guidelines for proctored examinations.",
         "Annual and lump-sum amounts shown here are worked out from the published semester fee."
-      ],
-      "documents": [
-        "Matriculation (10th) and Senior Secondary (12th) certificates",
-        "Bachelor's degree and mark sheets (for master's courses)",
-        "ABC ID / DEB-ID",
-        "Identity proof such as an Aadhaar card",
-        "Two recent photographs",
-        "Reserved-category certificate (if applicable)"
       ]
     },
     faqs: [
@@ -534,14 +518,6 @@ export const universityData: CollegeInput[] = [
         "Deposit fees only into Desh Bhagat University's official bank account — payments made to any other account are the student's own risk.",
         "Evaluation combines continuous assessment with an end-term exam, or a practical / project for project-based courses.",
         "Last dates are sometimes extended; confirm the current deadline with our counsellor before applying."
-      ],
-      "documents": [
-        "10th and 12th mark sheets",
-        "Graduation mark sheets and degree (for master's programmes)",
-        "DEB-ID generated through your ABC ID",
-        "Aadhaar card or other photo ID",
-        "Passport-size photographs",
-        "Category certificate, if claiming relaxation"
       ]
     },
     faqs: [

@@ -67,7 +67,7 @@ export default function ProgrammeHero({ uni, title, crumb, tagline, points, phot
         <a href="#enquiry" className="btn-gold min-h-12 whitespace-nowrap px-5 text-base max-sm:flex-1 max-sm:px-3">Apply Now <ArrowRight className="size-5" aria-hidden /></a>
         <a href="#fees" className="btn-ghost-light min-h-12 whitespace-nowrap px-5 text-base max-sm:flex-1 max-sm:px-3">View Fees</a>
       </div>
-      {fee && earlyBird && <p className="mt-2 text-xs text-white/80">*With the 25% early bird discount, when the fee is deposited in the first 30 days. <span className="whitespace-nowrap">Regular fee {inr(fee)}.</span></p>}
+      {fee && earlyBird && <p className="mt-2 text-xs text-white/80">*With the {Math.round((1 - earlyBird / fee) * 100)}% early bird discount, when the fee is deposited in the first 30 days. <span className="whitespace-nowrap">Regular fee {inr(fee)}.</span></p>}
     </HeroFrame>
   );
 }

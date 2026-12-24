@@ -1,11 +1,11 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Sparkles } from "lucide-react";
 import { SectionHeading } from "@/components/ui";
 import { delay } from "./shared";
 
 type Semester = { title: string; credits?: number; subjects: { name: string; credits?: number }[] };
 
 /** Subjects of every semester as easy-to-scan lists. */
-export default function SyllabusSection({ title, semesters, credits, source }: { title: string; semesters: Semester[]; credits: number; source?: string }) {
+export default function SyllabusSection({ title, semesters, credits, source, modules }: { title: string; semesters: Semester[]; credits: number; source?: string; modules?: { title: string; text: string }[] }) {
   return (
     <section id="curriculum" className="section scroll-mt-14 bg-white">
       <div className="container-x">
@@ -30,6 +30,25 @@ export default function SyllabusSection({ title, semesters, credits, source }: {
             </li>
           ))}
         </ol>
+        {modules && (
+          <div data-reveal className="mt-6 overflow-hidden rounded-2xl border-2 border-gold bg-gold-50">
+            <div className="flex items-center gap-3 bg-linear-to-r from-gold to-[#ffd877] px-4 py-3.5 text-navy sm:px-5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-navy text-gold"><Sparkles className="size-5" aria-hidden /></span>
+              <div>
+                <h3 className="font-bold leading-snug text-navy sm:text-lg">Extra modules in this programme</h3>
+                <p className="text-sm leading-snug">Practical GenAI learning, next to your semester subjects</p>
+              </div>
+            </div>
+            <ul className="grid gap-3 p-4 sm:grid-cols-2 sm:p-5">
+              {modules.map((m) => (
+                <li key={m.title} className="flex gap-3 rounded-xl border border-line bg-white p-4">
+                  <span className="mt-2 size-2 shrink-0 rotate-45 rounded-[2px] bg-gold" aria-hidden />
+                  <div className="min-w-0"><h4 className="font-bold leading-snug text-navy">{m.title}</h4><p className="mt-1 text-sm leading-relaxed text-muted">{m.text}</p></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <p className="mt-6 text-center text-xs text-muted">
           {source ? <>Syllabus as published by Chandigarh University Online. <a href={source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline">Source <ExternalLink className="size-3" aria-hidden /></a></> : "Indicative curriculum. The final syllabus and electives are set by the university."}
         </p>

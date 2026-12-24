@@ -1,6 +1,8 @@
-import { BadgeCheck, BookOpen, CheckCircle2, ClipboardList, CreditCard, FileCheck2, GraduationCap, Info, MessagesSquare, Send, type LucideIcon } from "lucide-react";
+import { BadgeCheck, BookOpen, CheckCircle2, CreditCard, FileCheck2, GraduationCap, Info, MessagesSquare, Send, type LucideIcon } from "lucide-react";
 import { SectionHeading } from "@/components/ui";
+import type { admissionDocuments } from "@/data/admissionDocuments";
 import type { College } from "@/data/colleges";
+import DocumentsPanel from "./DocumentsPanel";
 
 /** Icon for an admission step, picked from its title. */
 function stepIcon(title: string): LucideIcon {
@@ -14,12 +16,11 @@ function stepIcon(title: string): LucideIcon {
   return BadgeCheck;
 }
 
-/** How to get admission: joined step cards, then three checklists. No photos, navy and gold only. */
-export default function AdmissionSection({ admission, eyebrow = "Admission information", title = "How to get admission" }: { admission: College["admission"]; eyebrow?: string; title?: string }) {
+/** How to get admission: joined step cards, then the checklists. No photos, navy and gold only. */
+export default function AdmissionSection({ admission, eyebrow = "Admission information", title = "How to get admission", documents }: { admission: College["admission"]; eyebrow?: string; title?: string; documents: typeof admissionDocuments }) {
   const lists = [
     { Icon: GraduationCap, title: "Eligibility requirements", items: admission.eligibility },
     { Icon: Info, title: "Important information", items: admission.important },
-    { Icon: ClipboardList, title: "Required documents", items: admission.documents },
   ];
   const cols = admission.process.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
   return (
@@ -50,7 +51,7 @@ export default function AdmissionSection({ admission, eyebrow = "Admission infor
           })}
         </ol>
 
-        <div className="swipe-row mt-6 grid gap-5 lg:grid-cols-3">
+        <div className="mt-6 grid gap-5 lg:grid-cols-2">
           {lists.map(({ Icon, title: name, items }, i) => (
             <div key={name} data-reveal style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
               <h3 className="flex items-center gap-3 border-b-[3px] border-gold bg-linear-to-r from-navy to-navy-700 px-5 py-4 text-lg font-bold text-white">
@@ -67,6 +68,7 @@ export default function AdmissionSection({ admission, eyebrow = "Admission infor
             </div>
           ))}
         </div>
+        <DocumentsPanel lists={documents} />
       </div>
     </section>
   );

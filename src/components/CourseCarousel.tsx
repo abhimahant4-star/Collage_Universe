@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { BadgePercent, ChevronDown, ChevronLeft, ChevronRight, Clock, IndianRupee, LayoutGrid } from "lucide-react";
+import { BadgePercent, ChevronDown, ChevronLeft, ChevronRight, Clock, IndianRupee, Layers, LayoutGrid } from "lucide-react";
 
 export type CourseCard = {
   id: string;
@@ -12,10 +12,10 @@ export type CourseCard = {
   hrefLabel: string;
   title: string;
   name: string;
-  /** Second option on the same page, e.g. "BBA with Microsoft" */
-  variant?: string;
   level: "Postgraduate" | "Undergraduate" | "Diploma";
   duration: string;
+  /** Total credits, where the university publishes them. */
+  credits?: string;
   image: string;
   offer?: string;
   fee?: { value: string; old?: string; note: string };
@@ -44,7 +44,6 @@ function Card({ c }: { c: CourseCard }) {
           <Link href={c.href} className="hover:text-royal">{c.title}</Link>
         </h3>
         <p className="mt-1 text-sm text-muted">{c.name}</p>
-        {c.variant && <p className="mt-2 w-fit rounded-full bg-gold-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">+ Also: {c.variant}</p>}
         <ul className="mt-4 flex flex-wrap items-center gap-1.5" aria-label="Offered by">
           {c.universities.map((u) => (
             <li key={u.slug} className="flex h-9 items-center rounded-lg bg-white px-2 ring-1 ring-line">
@@ -59,6 +58,7 @@ function Card({ c }: { c: CourseCard }) {
         </ul>
         <ul className="mt-4 grid gap-2 text-sm text-ink">
           <li className="flex items-center gap-2"><Clock className="size-4 shrink-0 text-royal" aria-hidden /> <span><strong>Duration:</strong> {c.duration}</span></li>
+          {c.credits && <li className="flex items-center gap-2"><Layers className="size-4 shrink-0 text-royal" aria-hidden /> <span><strong>Credits:</strong> {c.credits}</span></li>}
           <li className="flex items-start gap-2">
             <IndianRupee className="mt-0.5 size-4 shrink-0 text-royal" aria-hidden />
             {c.fee ? (

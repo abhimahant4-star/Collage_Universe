@@ -27,7 +27,7 @@ export default function AllProgrammes({ courses }: { courses: CourseCard[] }) {
               <Link href={c.href} className="group flex min-h-14 items-center gap-3 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2.5 transition-colors hover:border-gold hover:bg-gold/10">
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold leading-snug text-white transition-colors group-hover:text-gold">{c.title}</span>
-                  <span className="block truncate text-xs text-slate-300">{c.duration.replace(/\s*\(.*/, "")}{c.variant ? ` · also ${c.variant}` : ""}</span>
+                  <span className="block truncate text-xs text-slate-300">{c.duration.replace(/\s*\(.*/, "")}{c.credits ? ` · ${c.credits.replace(/^(\d+)/, "$1 credits")}` : ""}</span>
                 </span>
                 <ArrowUpRight className="size-4 shrink-0 text-gold transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
               </Link>

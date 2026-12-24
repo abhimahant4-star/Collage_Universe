@@ -47,13 +47,14 @@ import { photosFor } from "@/data/photoPlan";
 const HOME = photosFor("home");
 import { admissionSteps, benefits, homeFaqs, studyFlow } from "@/data/content";
 import StudentReviews from "@/components/StudentReviews";
+import { creditsFor } from "@/data/cuProgrammes";
 import { site } from "@/data/site";
 import { inr } from "@/lib/format";
 
 const partners = colleges.filter((c) => !c.sample);
 
 /* ── Programme cards: every course offered by a partner university ───────── */
-const ORDER = ["mba", "mca", "msc-data-science", "mcom", "ma-english", "ma-jmc", "bba", "bca", "bcom", "ba", "ba-jmc", "dba", "dca"];
+const ORDER = ["mba", "mba-capm-pwc", "mca", "mca-microsoft", "msc-data-science", "mcom", "ma-english", "ma-jmc", "bba", "bba-microsoft", "bca", "bca-microsoft", "bcom", "ba", "ba-jmc", "dba", "dca"];
 
 const programs: CourseCard[] = programmes
   .flatMap((pg): CourseCard[] => {
@@ -63,16 +64,17 @@ const programs: CourseCard[] = programmes
     const ebd = offers
       .map((o) => (o.c.fees?.ebd?.total && o.c.fees.total ? Math.round((1 - o.c.fees.ebd.total / o.c.fees.total) * 100) : 0))
       .filter(Boolean);
-    const c = (offers.find((o) => o.c.id === pg.courseIds[0]) ?? offers[0]).c;
+    const c = offers[0].c;
+    const credits = offers.some((o) => o.u.slug === "cu-online") && creditsFor("cu-online", c.id);
     return [{
       id: pg.slug,
       href: offers.some((o) => o.u.slug === "cu-online") ? `/universities/cu-online/programmes/${pg.slug}` : `/universities/${offers[0].u.slug}#fees`,
       hrefLabel: offers.some((o) => o.u.slug === "cu-online") ? "View Program" : "View Fees",
       title: `Online ${c.short}`,
       name: c.name,
-      variant: pg.variants?.[1].label,
       level: c.level,
       duration: c.duration,
+      credits: credits ? `${credits}${offers.length > 1 ? " (CU Online)" : ""}` : undefined,
       image: imageUrl(HOME.list("programmeCards")[programmes.indexOf(pg)]),
       fee: sem.length ? { value: `from ${inr(Math.min(...sem))}`, note: "/ semester" } : undefined,
       offer: ebd.length ? `Up to ${Math.max(...ebd)}% early bird discount` : undefined,

@@ -1,8 +1,8 @@
 /**
  * Programme detail pages (/universities/<uni>/programmes/<slug>; CU Online only for now).
  *
- * Each page covers one programme from the course catalogue. Four pages merge a
- * regular programme with its industry-certified version (BBA, BCA, MBA, MCA).
+ * Each page covers exactly one programme from the course catalogue. The
+ * industry-certified versions (Microsoft, triple certificate) have their own pages.
  * Fees, eligibility, duration and offering universities come from the course
  * and university data, so they stay in sync automatically.
  *
@@ -10,25 +10,27 @@
  * final syllabus. Images are Unsplash photo ids.
  */
 
-export type ProgrammeVariant = {
-  courseId: string;
-  label: string;
-  badge: string;
-  summary: string;
-  extras: string[];
-  image: string;
+/** What an industry-certified version adds on top of the degree. */
+export type Certification = {
+  /** Slug of the regular course with the same degree */
+  base: string;
+  heading: string;
+  text: string;
+  items: { title: string; text: string }[];
+  /** Practical modules taught next to the semester subjects (no separate credits). */
+  modules?: { title: string; text: string }[];
 };
 
 export type ProgrammeContent = {
   slug: string;
-  /** First id is the main programme; any others are merged variants. */
+  /** Course catalogue ids shown on this page. */
   courseIds: string[];
   title: string;
   tagline: string;
   hero: string;
   overview: string[];
   points: string[];
-  variants?: ProgrammeVariant[];
+  certification?: Certification;
   highlights: { title: string; text: string; image: string }[];
   skills: string[];
   curriculum: { title: string; subjects: string[] }[];
@@ -106,23 +108,19 @@ const faqsFor = (name: string, extra: { q: string; a: string }[] = []) => [
 ];
 
 /* ── Programmes ─────────────────────────────────────────────────────────── */
-export const programmes: ProgrammeContent[] = [
-  /* MBA + MBA with triple certification */
+const regular: ProgrammeContent[] = [
+  /* MBA */
   {
     slug: "mba",
-    courseIds: ["mba", "mba-capm-pwc"],
+    courseIds: ["mba"],
     title: "Online MBA",
-    tagline: "Become a future-ready business leader — with an optional triple industry certification track.",
+    tagline: "Become a future-ready business leader with the specialisation your career needs.",
     hero: P.meeting,
     overview: [
       "The Online MBA is a two-year, UGC-entitled postgraduate programme that builds strong foundations in management — marketing, finance, people, operations and strategy — and lets you specialise in the area that matches your career goals.",
-      "Choose the regular MBA, or the MBA with triple certification, where industry partners such as PwC, PMI (CAPM-aligned project management training) and Harvard Business Publishing add global credentials on top of your degree.",
+      "Case studies, live projects and a final capstone help you apply every subject, while online classes let you keep working as you study.",
     ],
-    points: ["Dual specialisation options", "Case studies, live projects & capstone", "Industry certification track available", "Career services with leading hiring partners"],
-    variants: [
-      { courseId: "mba", label: "MBA", badge: "Regular", summary: "The complete two-year MBA with core management subjects and your choice of specialisation.", extras: ["Core + elective management subjects", "Specialisation in semesters 3 & 4", "Capstone project"], image: P.meeting },
-      { courseId: "mba-capm-pwc", label: "MBA with Triple Certificate", badge: "PwC · PMI · Harvard", summary: "The same UGC-entitled MBA, enhanced with three industry credentials for stronger corporate exposure.", extras: ["PwC co-created finance modules & certificate", "PMI-aligned project management training (CAPM)", "Harvard Business Publishing certificate"], image: P.suit },
-    ],
+    points: ["Dual specialisation options", "Case studies, live projects & capstone", "UGC-entitled degree", "Career services with leading hiring partners"],
     highlights: [
       { title: "Choose your specialisation", text: "Marketing, Finance, HR, Operations, Business Analytics and more — study what your career needs.", image: P.groupTable },
       { title: "Learn from real business cases", text: "Case studies, simulations and live projects turn management theory into practical decisions.", image: P.meeting },
@@ -143,27 +141,21 @@ export const programmes: ProgrammeContent[] = [
       { role: "Business Analyst", text: "Turn data into business decisions.", image: P.dataScreen },
       { role: "Project Manager", text: "Deliver projects on time and on budget.", image: P.suit },
     ],
-    faqs: faqsFor("MBA", [
-      { q: "What is the difference between the MBA and the MBA with triple certificate?", a: "Both lead to the same UGC-entitled MBA degree. The triple-certificate version adds industry credentials from PwC, PMI (CAPM-aligned training) and Harvard Business Publishing, and has a higher fee. Compare the fees on this page." },
-    ]),
+    faqs: faqsFor("MBA"),
   },
 
-  /* BBA + BBA Microsoft */
+  /* BBA */
   {
     slug: "bba",
-    courseIds: ["bba", "bba-microsoft"],
+    courseIds: ["bba"],
     title: "Online BBA",
-    tagline: "Start your business career after 12th — with an optional Microsoft certification track.",
+    tagline: "Start your business career right after 12th.",
     hero: P.groupTable,
     overview: [
       "The Online BBA is a three-year undergraduate degree that introduces you to how businesses work — management, marketing, accounting, finance, HR and entrepreneurship — while building communication and digital skills employers value.",
-      "Choose the regular BBA, or the BBA with Microsoft certification, which adds Microsoft learning content and certification preparation in in-demand digital tools.",
+      "Case studies, group projects and presentations prepare you for your first management role, or for an MBA after graduation.",
     ],
-    points: ["Start right after 10+2", "Foundation for MBA and management roles", "Microsoft certification track available", "Projects & internships built in"],
-    variants: [
-      { courseId: "bba", label: "BBA", badge: "Regular", summary: "The complete three-year BBA with core business subjects and electives.", extras: ["Management, marketing & finance foundations", "Electives from semester 3", "Final-year project"], image: P.groupTable },
-      { courseId: "bba-microsoft", label: "BBA with Microsoft", badge: "Microsoft certified", summary: "The same UGC-entitled BBA, with Microsoft learning content and certification preparation built in.", extras: ["Microsoft certification preparation", "Hands-on digital & productivity tools", "Stronger profile for corporate roles"], image: P.typing },
-    ],
+    points: ["Start right after 10+2", "Foundation for MBA and management roles", "UGC-entitled degree", "Projects & internships built in"],
     highlights: [
       { title: "Business basics, done right", text: "Accounting, marketing, HR, economics and management — the full foundation of business.", image: P.handWrite },
       { title: "Projects & presentations", text: "Build confidence with case studies, group projects and business presentations.", image: P.friends },
@@ -186,27 +178,21 @@ export const programmes: ProgrammeContent[] = [
       { role: "Operations Executive", text: "Keep daily business running smoothly.", image: P.meeting },
       { role: "Entrepreneur", text: "Start and run your own business.", image: P.chairLaptop },
     ],
-    faqs: faqsFor("BBA", [
-      { q: "What is the difference between the BBA and the BBA with Microsoft?", a: "Both lead to the same UGC-entitled BBA degree. The Microsoft version adds Microsoft learning content and certification preparation, and has a higher fee. Compare the fees on this page." },
-    ]),
+    faqs: faqsFor("BBA"),
   },
 
-  /* BCA + BCA Microsoft */
+  /* BCA */
   {
     slug: "bca",
-    courseIds: ["bca", "bca-microsoft"],
+    courseIds: ["bca"],
     title: "Online BCA",
-    tagline: "Build a career in software and IT — with an optional Microsoft certification track.",
+    tagline: "Build a career in software and IT, one real project at a time.",
     hero: P.laptopBoy,
     overview: [
       "The Online BCA is a three-year undergraduate degree in computer applications. You learn programming, databases, web development, networking and cloud — and finish with real projects you can show employers.",
-      "Choose the regular BCA, or the BCA with Microsoft certification, which adds Microsoft learning paths such as Azure and AI fundamentals and prepares you for Microsoft certification exams.",
+      "You also pick a specialisation from the third semester, so your degree matches the kind of IT job you want.",
     ],
-    points: ["Programming from semester 1", "Specialise in data, cloud or full stack", "Microsoft certification track available", "Minor & major projects"],
-    variants: [
-      { courseId: "bca", label: "BCA", badge: "Regular", summary: "The complete three-year BCA with programming, databases, web and cloud subjects.", extras: ["C, C++, Java & Python", "Specialisation from semester 3", "Minor and major projects"], image: P.laptopBoy },
-      { courseId: "bca-microsoft", label: "BCA with Microsoft", badge: "Microsoft certified", summary: "The same UGC-entitled BCA, with Microsoft learning paths and certification preparation (e.g. Azure AI).", extras: ["Microsoft Azure & AI learning paths", "Certification exam preparation", "Industry-ready cloud skills"], image: P.typing },
-    ],
+    points: ["Programming from semester 1", "Specialise in data, cloud or full stack", "UGC-entitled degree", "Minor & major projects"],
     highlights: [
       { title: "Code from day one", text: "C, C++, Java, Python and web technologies — learn by building programs and apps.", image: P.code },
       { title: "Projects for your portfolio", text: "Minor and major projects give you real work to show recruiters.", image: P.typing },
@@ -229,27 +215,21 @@ export const programmes: ProgrammeContent[] = [
       { role: "System Administrator", text: "Keep systems and networks running.", image: P.typing },
       { role: "IT Support Engineer", text: "Help teams solve technical problems.", image: P.chairLaptop },
     ],
-    faqs: faqsFor("BCA", [
-      { q: "What is the difference between the BCA and the BCA with Microsoft?", a: "Both lead to the same UGC-entitled BCA degree. The Microsoft version adds Microsoft learning paths (such as Azure and AI) and certification exam preparation, and has a higher fee. Compare the fees on this page." },
-    ]),
+    faqs: faqsFor("BCA"),
   },
 
-  /* MCA + MCA Microsoft */
+  /* MCA */
   {
     slug: "mca",
-    courseIds: ["mca", "mca-microsoft"],
+    courseIds: ["mca"],
     title: "Online MCA",
-    tagline: "Advance into software engineering, AI and cloud — with an optional Microsoft certification track.",
+    tagline: "Advance into software engineering, AI and cloud computing.",
     hero: P.typing,
     overview: [
       "The Online MCA is a two-year postgraduate degree for graduates who want a professional career in software. It covers advanced programming, algorithms, databases, cloud, machine learning and cyber security.",
-      "Choose the regular MCA, or the MCA with Microsoft certification, which adds Microsoft learning paths and certification preparation in cloud and AI.",
+      "You choose a specialisation in the second year and finish with a major project that shows employers what you can build.",
     ],
-    points: ["Advanced programming & algorithms", "AI/ML and cyber security electives", "Microsoft certification track available", "Industry-style capstone project"],
-    variants: [
-      { courseId: "mca", label: "MCA", badge: "Regular", summary: "The complete two-year MCA with advanced computing subjects and electives.", extras: ["Algorithms, databases & networks", "Electives in AI/ML or cyber security", "Major project"], image: P.typing },
-      { courseId: "mca-microsoft", label: "MCA with Microsoft", badge: "Microsoft certified", summary: "The same UGC-entitled MCA, with Microsoft cloud & AI learning paths and certification preparation.", extras: ["Microsoft Azure & AI learning paths", "Certification exam preparation", "Hands-on cloud labs"], image: P.laptopBoy },
-    ],
+    points: ["Advanced programming & algorithms", "AI/ML and cyber security electives", "UGC-entitled degree", "Industry-style capstone project"],
     highlights: [
       { title: "Industry-relevant electives", text: "AI & machine learning, cloud computing and cyber security — skills in high demand.", image: P.server },
       { title: "Build a real capstone", text: "Finish with a major project that solves a real problem.", image: P.code },
@@ -271,7 +251,6 @@ export const programmes: ProgrammeContent[] = [
       { role: "Technical Lead", text: "Guide developer teams and architecture.", image: P.meeting },
     ],
     faqs: faqsFor("MCA", [
-      { q: "What is the difference between the MCA and the MCA with Microsoft?", a: "Both lead to the same UGC-entitled MCA degree. The Microsoft version adds Microsoft cloud & AI learning paths and certification preparation, and has a higher fee. Compare the fees on this page." },
       { q: "Can I do an MCA without a BCA?", a: "Usually yes — graduates with Mathematics at 10+2 or graduation level (B.Sc, B.Com and others) are eligible at most universities. A counsellor can confirm for your degree." },
     ]),
   },
@@ -438,6 +417,147 @@ export const programmes: ProgrammeContent[] = [
   ).map(([id, title, tagline, hero, s1, s2, careers]) => diploma(id, title, tagline, hero, [...s1], [...s2], careers.map(([r, i]) => [r, i] as [string, string]))),
 ];
 
+/* ── Industry-certified versions: same degree, own page ─────────────────── */
+function certified(base: string, own: Omit<Partial<ProgrammeContent>, "certification"> & Pick<ProgrammeContent, "slug" | "title" | "tagline" | "hero" | "overview" | "points"> & { certification: Omit<Certification, "base">; extraHighlights: ProgrammeContent["highlights"]; extraSkills: string[]; ask: { q: string; a: string }[] }): ProgrammeContent {
+  const b = regular.find((x) => x.slug === base)!;
+  const { extraHighlights, extraSkills, ask, certification, ...rest } = own;
+  return {
+    ...b,
+    ...rest,
+    courseIds: [own.slug],
+    certification: { base, ...certification },
+    highlights: [...extraHighlights, ...commonHighlights],
+    skills: [...extraSkills, ...b.skills].slice(0, 6),
+    faqs: faqsFor(own.title.replace(/^Online /, ""), ask),
+  };
+}
+
+const industryCertified: ProgrammeContent[] = [
+  certified("mba", {
+    slug: "mba-capm-pwc",
+    title: "Online MBA with Triple Certificate",
+    tagline: "One MBA degree plus credentials from PwC, PMI and Harvard Business Publishing.",
+    hero: P.suit,
+    overview: ["The Online MBA with Triple Certificate is a two-year, UGC-entitled MBA with industry credentials from PwC, PMI and Harvard Business Publishing built into the programme."],
+    points: ["PwC-taught finance subjects", "PMI-aligned CAPM training", "Harvard Business Publishing certificate", "UGC-entitled MBA degree"],
+    certification: {
+      heading: "Three industry credentials with your MBA",
+      text: "These credentials are part of this programme and come on top of your UGC-entitled MBA degree.",
+      items: [
+        { title: "PwC", text: "PwC co-creates and teaches two full MBA subjects, Financial Reporting & Analysis and Financial Management, and awards PwC-branded certificates." },
+        { title: "PMI", text: "23 hours of PMI-aligned project management training that prepares you for the CAPM exam, with a one-year PMI student membership." },
+        { title: "Harvard Business Publishing", text: "A certificate in business strategy, along with Harvard ManageMentor learning modules." },
+      ],
+    },
+    extraHighlights: [
+      { title: "Learn finance from PwC", text: "Two full MBA subjects are co-created and taught by PwC professionals.", image: P.charts },
+      { title: "Get ready for the CAPM exam", text: "23 hours of project management training gives you the learning hours needed for the CAPM exam.", image: P.suit },
+    ],
+    extraSkills: ["Project management", "Financial reporting"],
+    ask: [
+      { q: "Which certificates are included in this MBA?", a: "PwC-branded certificates for two finance subjects, PMI-aligned project management training that prepares you for the CAPM exam, and a Harvard Business Publishing certificate in business strategy." },
+      { q: "Is the CAPM certification itself included?", a: "The programme includes the training and a one-year PMI student membership. CAPM is awarded by PMI after you pass its exam. Our counsellor can confirm the current exam fee." },
+    ],
+  }),
+  certified("bba", {
+    slug: "bba-microsoft",
+    title: "Online BBA with Microsoft",
+    tagline: "A business degree with GenAI skills and a co-branded Microsoft certificate.",
+    hero: P.typing,
+    overview: ["The Online BBA with Microsoft is a three-year, UGC-entitled business degree with practical GenAI modules and a co-branded Microsoft certificate."],
+    points: ["Co-branded Microsoft certificate", "Hands-on GenAI modules", "24 specialisations to choose from", "UGC-entitled BBA degree"],
+    certification: {
+      heading: "Certificates included with this BBA",
+      text: "You earn these along with your UGC-entitled BBA degree.",
+      items: [
+        { title: "Microsoft", text: "A co-branded certificate, issued jointly by Microsoft and an ed-tech partner." },
+        { title: "NSDC", text: "A certificate from the National Skill Development Corporation that supports your profile in India." },
+        { title: "Harvard Business Publishing", text: "A leadership certificate, earned through Harvard ManageMentor modules." },
+      ],
+      modules: [
+        { title: "No-code app building", text: "Build and launch AI-powered prototypes with no-code tools. No coding is needed." },
+        { title: "AI agents & apps", text: "Create AI agents and custom GPTs that research, communicate and solve problems." },
+        { title: "Workflow automation", text: "Use AI and no-code tools to take care of repetitive office work." },
+        { title: "AI for your career", text: "Use AI to improve your resume, prepare for interviews and find opportunities." },
+      ],
+    },
+    extraHighlights: [
+      { title: "GenAI for business", text: "Build AI agents, no-code apps and automations next to your management subjects.", image: P.typing },
+      { title: "Three certificates", text: "Certificates from Microsoft with an ed-tech partner, NSDC and Harvard Business Publishing.", image: P.laptopGirl },
+    ],
+    extraSkills: ["GenAI tools", "Workflow automation"],
+    ask: [
+      { q: "What is in the BBA with Microsoft syllabus?", a: "The full 124-credit BBA syllabus over six semesters, plus practical GenAI modules on no-code apps, AI agents, workflow automation and AI for your career." },
+      { q: "Which certificates do I get?", a: "A co-branded Microsoft certificate issued with an ed-tech partner, an NSDC certificate and a Harvard Business Publishing certificate. Our counsellor can confirm the certificates for the current batch." },
+      { q: "Do I need a technical background?", a: "No. You can join after 10+2 in any stream, and the GenAI modules use no-code tools." },
+    ],
+  }),
+  certified("bca", {
+    slug: "bca-microsoft",
+    title: "Online BCA with Microsoft",
+    tagline: "A software degree with Microsoft Azure AI certification and GenAI skills.",
+    hero: P.server,
+    overview: ["The Online BCA with Microsoft is a three-year, UGC-entitled degree in computer applications with Microsoft Azure AI certification and practical GenAI modules."],
+    points: ["Microsoft Azure AI certification", "15+ GenAI developer tools", "12-credit capstone project", "UGC-entitled BCA degree"],
+    certification: {
+      heading: "Certificates included with this BCA",
+      text: "You earn these along with your UGC-entitled BCA degree.",
+      items: [
+        { title: "Microsoft Azure AI", text: "Get certified by Microsoft in Azure AI. Chandigarh University sponsors the exam; our counsellor will confirm the terms for your batch." },
+        { title: "NSDC", text: "A certificate from the National Skill Development Corporation that supports your profile in India." },
+        { title: "Harvard Business Publishing", text: "A leadership certificate, earned through Harvard ManageMentor modules." },
+      ],
+      modules: [
+        { title: "Build AI agents", text: "Create agents that research, communicate and solve problems on their own." },
+        { title: "Workflow automation", text: "Remove repetitive tasks with AI-powered automation and no-code tools." },
+        { title: "Custom GPTs", text: "Design AI assistants made for your own projects and way of working." },
+        { title: "GenAI developer tools", text: "Practise with 15+ tools used in modern, AI-driven software development." },
+      ],
+    },
+    extraHighlights: [
+      { title: "Microsoft Azure AI certification", text: "Prepare for the Microsoft Azure AI exam while you complete your degree.", image: P.server },
+      { title: "15+ GenAI developer tools", text: "Build AI agents, custom GPTs and automations next to your computer subjects.", image: P.code },
+    ],
+    extraSkills: ["Microsoft Azure AI", "GenAI developer tools"],
+    ask: [
+      { q: "What is in the BCA with Microsoft syllabus?", a: "The full 120-credit BCA syllabus over six semesters, plus practical GenAI modules on AI agents, workflow automation, custom GPTs and 15+ developer tools." },
+      { q: "Which Microsoft certification does this BCA prepare me for?", a: "It prepares you for Microsoft Azure AI certification. Our counsellor can confirm the exact exam and its terms for the current batch." },
+      { q: "Do I need coding experience to join?", a: "No. You can join after 10+2, and programming is taught from the first semester." },
+    ],
+  }),
+  certified("mca", {
+    slug: "mca-microsoft",
+    title: "Online MCA with Microsoft",
+    tagline: "An MCA developed with Microsoft, with certifications that count as credits.",
+    hero: P.laptopBoy,
+    overview: ["The Online MCA with Microsoft is a two-year, UGC-entitled degree developed in collaboration with Microsoft, with GitHub, Azure and Power BI certifications inside the syllabus."],
+    points: ["Certifications count as credits", "GitHub, Azure & Power BI", "Microsoft-certified trainers", "UGC-entitled MCA degree"],
+    certification: {
+      heading: "Microsoft certifications inside your MCA",
+      text: "These are credit-bearing subjects of the degree, not extra classes. Everyone studies the first two; the rest depend on your specialisation.",
+      items: [
+        { title: "GitHub Foundations & Copilot", text: "GH-900 and GH-300 in semester 1, worth 4 credits." },
+        { title: "Azure Fundamentals", text: "AZ-900 in semester 2, worth 4 credits." },
+        { title: "Azure Administrator", text: "AZ-104, for the Cloud Computing specialisation." },
+        { title: "Azure Developer", text: "AZ-204, for the Full Stack Development specialisation." },
+        { title: "Power BI Data Analyst", text: "PL-300, for the Data Analytics specialisation." },
+        { title: "Azure AI Fundamentals", text: "AI-900, for the AI & Machine Learning specialisation." },
+      ],
+    },
+    extraHighlights: [
+      { title: "Certifications in the syllabus", text: "Microsoft and GitHub certifications are taught as credit-bearing subjects of your MCA.", image: P.server },
+      { title: "Learn from Microsoft-certified trainers", text: "12 hours of live, expert-led training with practice on GitHub, Azure and Power BI.", image: P.onlineClass },
+    ],
+    extraSkills: ["Microsoft Azure", "GitHub & Copilot", "Power BI"],
+    ask: [
+      { q: "Which Microsoft certifications are part of this MCA?", a: "GitHub Foundations and Copilot (GH-900, GH-300) and Azure Fundamentals (AZ-900) for everyone, plus one for your specialisation: Azure Administrator (AZ-104), Azure Developer (AZ-204), Power BI Data Analyst (PL-300) or Azure AI Fundamentals (AI-900)." },
+      { q: "Can I do this MCA without a BCA?", a: "Yes, if you have a graduation degree with Mathematics, Business Mathematics, Programming or Statistics at 10+2 or graduation level. A counsellor can confirm for your degree." },
+    ],
+  }),
+];
+
+export const programmes: ProgrammeContent[] = [...regular, ...industryCertified];
+
 /* ── Builders for similar programmes ───────────────────────────────────── */
 function pgArts(id: string, title: string, tagline: string, hero: string, points: string[], subjects: string[], careers: [string, string][]): ProgrammeContent {
   const name = title.replace(/^Online /, "");
@@ -509,8 +629,14 @@ function careerText(role: string) {
 /* ── Lookups ────────────────────────────────────────────────────────────── */
 export const getProgramme = (slug: string) => programmes.find((p) => p.slug === slug);
 
-/** Programme page slug for any course id (variants map to their merged page). */
+/** Programme page slug for any course id. */
 export const programmeSlugFor = (courseId: string) => programmes.find((p) => p.courseIds.includes(courseId))?.slug;
+
+/** Up to three other courses of the same university; the certified versions stay on their own pages. */
+export const relatedProgrammes = (slug: string, courses: { id: string }[]) => {
+  const base = getProgramme(slug)?.certification?.base;
+  return programmes.filter((x) => x.slug !== slug && x.slug !== base && !x.certification && x.courseIds.some((id) => courses.some((c) => c.id === id))).slice(0, 3);
+};
 
 /**
  * Universities whose programmes get their own detail pages. The client is

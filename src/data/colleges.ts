@@ -85,7 +85,6 @@ export type AdmissionInfo = {
   process: { title: string; text: string }[];
   eligibility: string[];
   important: string[];
-  documents: string[];
 };
 
 export type Faq = { q: string; a: string };
@@ -135,15 +134,6 @@ const defaultAdmission: AdmissionInfo = {
     "Admission schedules, seat availability and fees are subject to change each academic year.",
     "Some programmes may require an entrance test, personal interview or counselling round.",
     "Always verify final details directly with the institution before paying any fee.",
-  ],
-  documents: [
-    "Class 10 and Class 12 mark sheets and passing certificates",
-    "Graduation mark sheets and degree (for postgraduate programmes)",
-    "Transfer certificate and migration certificate",
-    "Government-issued photo ID (e.g. Aadhaar card)",
-    "Recent passport-size photographs",
-    "Category / domicile certificate (if applicable)",
-    "Entrance test scorecard (if applicable)",
   ],
 };
 

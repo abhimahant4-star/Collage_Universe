@@ -13,7 +13,7 @@
  */
 import { PHOTO_LIBRARY, type PhotoTopic } from "./photoLibrary";
 import { colleges } from "./colleges";
-import { programmes, hasProgrammePages } from "./programmes";
+import { programmes, hasProgrammePages, relatedProgrammes } from "./programmes";
 import { cuProgrammes } from "./cuProgrammes";
 import { admissionSteps, benefits } from "./content";
 import { courseById } from "./courses";
@@ -219,7 +219,7 @@ function programmeSpec(uniSlug: string, slug: string): Spec {
   const knowMore = knowMoreFor(cu, level).map((s) => s.heading);
   const curriculumCount = cu?.curriculum.length || p.curriculum.length;
   const u = colleges.find((c) => c.slug === uniSlug)!;
-  const related = programmes.filter((x) => x.slug !== slug && x.courseIds.some((id) => u.courses.some((c) => c.id === id))).slice(0, 3);
+  const related = relatedProgrammes(slug, u.courses);
   return {
     key: `prog:${uniSlug}:${slug}`,
     slots: {
@@ -229,7 +229,6 @@ function programmeSpec(uniSlug: string, slug: string): Spec {
       careers: { x: true, each: careers.map((r) => topicsFor(r, pt)) },
       statsBg: { t: ["online", "lms"] },
       optionsBg: { t: pt },
-      options: { each: (p.variants ?? []).map((v) => topicsFor(v.label + " " + v.badge, pt)) },
       skills: { t: ["stu_study", "notebook"] },
       who: { t: ["pro", "w_office"] },
       specsBg: { t: pt },

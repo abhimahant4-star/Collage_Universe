@@ -1,9 +1,9 @@
 import HarvardCertificate, { hasHarvardCertificate } from "@/components/HarvardCertificate";
+import CertificationSection from "@/components/programme/CertificationSection";
 import CareersSection from "@/components/programme/CareersSection";
 import FeesSection from "@/components/programme/FeesSection";
 import HighlightsSection from "@/components/programme/HighlightsSection";
 import KnowMoreSection from "@/components/programme/KnowMoreSection";
-import OptionsSection from "@/components/programme/OptionsSection";
 import OverviewSection from "@/components/programme/OverviewSection";
 import RelatedProgrammes from "@/components/programme/RelatedProgrammes";
 import SpecialisationSection from "@/components/programme/SpecialisationSection";
@@ -14,13 +14,14 @@ import FaqSection from "@/components/university/FaqSection";
 import ProgrammeHero from "@/components/university/ProgrammeHero";
 import SectionNav from "@/components/university/SectionNav";
 import { lookFor } from "@/components/university/UniversityHero";
+import { documentsFor } from "@/data/admissionDocuments";
 import { imageUrl, type College } from "@/data/colleges";
 import { courseById as getCourse } from "@/data/courses";
 import { cuOverview } from "@/data/cuOverview";
 import { cuProgrammes } from "@/data/cuProgrammes";
 import { heroPhoto } from "@/data/images";
 import { photosFor } from "@/data/photoPlan";
-import { programmes, type ProgrammeContent } from "@/data/programmes";
+import { relatedProgrammes, type ProgrammeContent } from "@/data/programmes";
 import { knowMoreFor, specialisationsFor, whoFor } from "@/data/programmeSections";
 import { photoFor } from "@/data/visuals";
 import { inr } from "@/lib/format";
@@ -35,13 +36,11 @@ const lowest = (n: (number | undefined)[]) => {
 /** Course page of one university. */
 export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni: College }) {
   const base = getCourse(p.courseIds[0]);
-  // The course and its other version (for example with extra certificates)
   const offers = p.courseIds.flatMap((id) => uni.courses.filter((c) => c.id === id));
   const minSem = lowest(offers.map((c) => c.fees?.semester));
   const minEbd = lowest(offers.map((c) => c.fees?.ebd?.semester));
   const duration = offers[0].duration;
   const short = p.title.replace(/^Online /, "");
-  const variants = p.variants?.filter((v) => offers.some((c) => c.id === v.courseId)) ?? [];
 
   // Photos come from the site-wide photo plan (no repeats on this page)
   const PH = photosFor(`prog:${uni.slug}:${p.slug}`);
@@ -78,10 +77,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni: 
         { value: "100%", label: "Online" },
       ];
   const eligibility = cu?.eligibility || base.eligibility;
-  const related = programmes
-    .filter((x) => x.slug !== p.slug && x.courseIds.some((id) => uni.courses.some((c) => c.id === id)))
-    .slice(0, 3)
-    .map((r, i) => {
+  const related = relatedProgrammes(p.slug, uni.courses).map((r, i) => {
       const list = uni.courses.filter((c) => r.courseIds.includes(c.id));
       return {
         href: `/universities/${uni.slug}/programmes/${r.slug}`,
@@ -93,11 +89,11 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni: 
         fee: lowest(list.map((c) => c.fees?.ebd?.semester ?? c.fees?.semester)),
       };
     });
-  const harvard = uni.slug === "cu-online" && hasHarvardCertificate(p.slug);
+  const harvard = uni.slug === "cu-online" && hasHarvardCertificate(p.certification?.base ?? p.slug);
   const nav: [string, string][] = [
     ["overview", "Overview"],
     ["highlights", "Highlights"],
-    ...(variants.length > 1 ? [["options", "Options"] as [string, string]] : []),
+    ...(p.certification ? [["certification", "Certification"] as [string, string]] : []),
     ["curriculum", "Syllabus"],
     ...(specs.length ? [["specialisations", "Specialisations"] as [string, string]] : []),
     ["fees", "Fees"],
@@ -138,13 +134,8 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni: 
         skills={p.skills}
         who={cu?.sections.find((s) => s.heading === "Ideal Candidates")?.labels ?? whoFor(base.level)}
       />
-      {variants.length > 1 && (
-        <OptionsSection
-          name={short}
-          options={variants.map((v, i) => ({ id: v.courseId, label: v.label, badge: v.badge, summary: v.summary, extras: v.extras, photo: pic("options", i, v.image), fees: offers.find((c) => c.id === v.courseId)?.fees }))}
-        />
-      )}
-      <SyllabusSection title={p.title} semesters={semesters} credits={credits} source={cu?.curriculum.length ? cu.source : undefined} />
+      {p.certification && <CertificationSection heading={p.certification.heading} text={p.certification.text} items={p.certification.items} />}
+      <SyllabusSection title={p.title} semesters={semesters} credits={credits} source={cu?.curriculum.length ? cu.source : undefined} modules={p.certification?.modules} />
       {specs.length > 0 && <SpecialisationSection name={short} items={specs.map((s, i) => ({ ...s, photo: pic("specs", i, photoFor(s.name, i)) }))} />}
       <FeesSection title={p.title} uni={uni} tint={!specs.length} offers={offers.map((c) => ({ id: c.id, name: c.short, duration: c.duration, fees: c.fees }))} />
       {harvard && <HarvardCertificate />}
@@ -153,6 +144,7 @@ export default function ProgrammeDetail({ p, uni }: { p: ProgrammeContent; uni: 
       <AdmissionSection
         eyebrow="Admission process"
         title={`How to apply for the ${p.title}`}
+        documents={documentsFor(base.level)}
         admission={{ ...uni.admission, eligibility: eligibility.split(/(?<=[a-z)]\.)\s+(?=[A-Z])/) }}
       />
       <ApplySection

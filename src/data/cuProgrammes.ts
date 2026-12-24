@@ -3,7 +3,8 @@
  * used on CU's programme pages: credits, subjects, specialisations with
  * electives, stats, eligibility, average salaries and section topics.
  * Generated from the CU website on 2026-12-03 — re-check before each admission cycle.
- * Keys are our programme slugs (plus "mca-microsoft" for the MCA Microsoft track).
+ * Keys are our programme slugs. The Microsoft BBA and BCA and the triple-certificate MBA
+ * lead to the same degree as the regular course, so they share its syllabus and credits.
  */
 export type CuProgramme = {
   source: string;
@@ -1947,24 +1948,8 @@ export const cuProgrammes: Record<string, CuProgramme> = {
         "credits": 20,
         "subjects": [
           {
-            "name": "Elective as per Specialization - I",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - II",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - III",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - IV",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - V",
-            "credits": 4
+            "name": "5 subjects from your chosen specialisation (see Specialisations)",
+            "credits": 20
           }
         ]
       },
@@ -1973,24 +1958,8 @@ export const cuProgrammes: Record<string, CuProgramme> = {
         "credits": 20,
         "subjects": [
           {
-            "name": "Elective as per Specialization - I",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - II",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - III",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - IV",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - V",
-            "credits": 4
+            "name": "5 subjects from your chosen specialisation (see Specialisations)",
+            "credits": 20
           }
         ]
       },
@@ -1999,24 +1968,8 @@ export const cuProgrammes: Record<string, CuProgramme> = {
         "credits": 20,
         "subjects": [
           {
-            "name": "Elective as per Specialization - I",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - II",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - III",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - IV",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - V",
-            "credits": 4
+            "name": "5 subjects from your chosen specialisation (see Specialisations)",
+            "credits": 20
           }
         ]
       },
@@ -2025,12 +1978,8 @@ export const cuProgrammes: Record<string, CuProgramme> = {
         "credits": 20,
         "subjects": [
           {
-            "name": "Elective as per Specialization - I",
-            "credits": 4
-          },
-          {
-            "name": "Elective as per Specialization - II",
-            "credits": 4
+            "name": "Subjects from your chosen specialisation (see Specialisations)",
+            "credits": 8
           },
           {
             "name": "Capstone Project (Specialization-Based) (with Live Industry Project)",
@@ -2041,24 +1990,266 @@ export const cuProgrammes: Record<string, CuProgramme> = {
     ],
     "specialisations": [
       {
+        "name": "General",
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Design and Analysis of Algorithms",
+              "Software Engineering",
+              "Database Management Systems",
+              "Operating Systems",
+              "Web Applications"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "Python Programming",
+              "Computer Graphics",
+              "Machine Learning",
+              "Computer Networks",
+              "Probability & Statistics"
+            ]
+          },
+          {
+            "sem": "5th",
+            "subjects": [
+              "Data Visualization",
+              "Linear Algebra and Optimization",
+              "Data Warehousing and Data Mining",
+              "Cloud Computing",
+              "RAG Systems & Knowledge Engineering"
+            ]
+          },
+          {
+            "sem": "6th",
+            "subjects": [
+              "AI Governance, Ethics & Safety",
+              "Cloud Native Development",
+              "Capstone Project (with Live Industry Project)"
+            ]
+          }
+        ]
+      },
+      {
         "name": "Data Science",
-        "electives": []
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Introduction to Data Science",
+              "Python for Data Science",
+              "Machine Learning Fundamentals",
+              "Probability & Statistics for Data Science",
+              "Data Visualization & Exploratory Data Analysis"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "Advanced Data Structures & Algorithms",
+              "Linear Algebra for Data Science",
+              "Big Data Technologies (Hadoop & Spark)",
+              "Statistical Methods for Data Science",
+              "Data Warehousing & Business Intelligence"
+            ]
+          },
+          {
+            "sem": "5th",
+            "subjects": [
+              "Cloud Computing for Data Science",
+              "Deep Learning Fundamentals",
+              "Natural Language Processing",
+              "Data Mining & Predictive Analytics",
+              "Data Engineering & Data Pipelines"
+            ]
+          },
+          {
+            "sem": "6th",
+            "subjects": [
+              "AI Governance, Ethics & Safety",
+              "MLOps & Model Deployment",
+              "Capstone Project: Building an Agentic AI System"
+            ]
+          }
+        ]
       },
       {
         "name": "Cloud Computing & Cyber Security",
-        "electives": []
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Network Essentials & Operating Systems-1 with Projects",
+              "Deploying Windows (10/11) & Linux Environment (Ubuntu) with Projects",
+              "Inter-Networking with Cisco",
+              "Server OS-1 (W2K22-P1)",
+              "Server OS-2 (W2K22-P2)"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "Working with Enterprise Linux (RHCSA)",
+              "Deploying & Administering Azure Cloud",
+              "Programming with Python & Shell scripting",
+              "Wireshark NW Monitoring, Storage with SNIA & Checkpoint Security",
+              "Administering AWS Cloud"
+            ]
+          },
+          {
+            "sem": "5th",
+            "subjects": [
+              "Hacking Safeguards & CyberSec (CEH-V11) with use cases",
+              "Cyber Laws & Working with Kali Tools",
+              "Digital Forensics (CHFI-V.9) with usecases",
+              "Penetration Testing & Deploying Bug Bounty",
+              "Cyber Security with Splunk"
+            ]
+          },
+          {
+            "sem": "6th",
+            "subjects": [
+              "Internet of Things",
+              "AI Governance, Ethics & Safety",
+              "Capstone Project on Network, Cloud & Cyber security Deployment & Security"
+            ]
+          }
+        ]
       },
       {
         "name": "Agentic AI",
-        "electives": []
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Introduction to Artificial Intelligence",
+              "Python for AI and Data Science",
+              "Data Analytics and Visualization",
+              "Foundations of Intelligent Agents",
+              "AI Tools, APIs and Development Frameworks"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "Machine Learning Fundamentals",
+              "Natural Language Processing",
+              "Cloud Computing for AI Applications",
+              "Autonomous Intelligent Systems",
+              "AI Application Development"
+            ]
+          },
+          {
+            "sem": "5th",
+            "subjects": [
+              "Foundations of Agentic AI Systems",
+              "Multi-Agent Systems and Coordination",
+              "Generative AI and Large Language Models",
+              "AI Workflow Automation and AI Agents",
+              "Agentic AI Architecture and System Design"
+            ]
+          },
+          {
+            "sem": "6th",
+            "subjects": [
+              "Human–AI Interaction and Cognitive Systems",
+              "AI Ethics, Governance and Responsible AI",
+              "Capstone Project: Building an Agentic AI System"
+            ]
+          }
+        ]
       },
       {
-        "name": "UI / UX Design (Unity)",
-        "electives": []
+        "name": "UI / UX (Unity)",
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Introduction of UI/UX Design",
+              "UI/UX Tools-I",
+              "Fundamental of Design",
+              "Design Thinking Techniques",
+              "UI Design and Application"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "UX Research",
+              "UI/UX Tools-II",
+              "Design Thinking Techniques",
+              "Python programming",
+              "Computer Networks"
+            ]
+          },
+          {
+            "sem": "5th",
+            "subjects": [
+              "UI Design and Application",
+              "Website Design UI",
+              "Wireflow Creation",
+              "Service Design",
+              "Minor Project (with Live Industry Project)"
+            ]
+          },
+          {
+            "sem": "6th",
+            "subjects": [
+              "Machine Learning",
+              "Mobile Application Development using UI/UX",
+              "UI Animation and Motion Graphics",
+              "AI for All",
+              "Major Project (with Live Industry Project)"
+            ]
+          }
+        ]
       },
       {
         "name": "AR & VR (Meta)",
-        "electives": []
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Fundamentals of AR & VR",
+              "Digital Media Design & Editing (using Adobe Photoshop)",
+              "Fundamentals of Animation",
+              "Design Thinking and Creativity for Innovation",
+              "Environmental, Waste and Disaster Management"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "Animation Techniques & Visual Storytelling (using Industry tools such as Adobe After Effects/Animate)",
+              "3D Animation and Modelling",
+              "Design Thinking Techniques",
+              "Python programming",
+              "Computer Networks"
+            ]
+          },
+          {
+            "sem": "5th",
+            "subjects": [
+              "Programming in Unity using C#",
+              "3D and VR Workflows",
+              "Modern Art and Design",
+              "Virtual Reality context and Technology",
+              "Minor Project (with Live Industry Project)"
+            ]
+          },
+          {
+            "sem": "6th",
+            "subjects": [
+              "Service Design",
+              "E Portfolio",
+              "VR Development",
+              "XR Studio",
+              "Major Project (with Live Industry Project)"
+            ]
+          }
+        ]
       }
     ],
     "sections": [
@@ -2066,7 +2257,6 @@ export const cuProgrammes: Record<string, CuProgramme> = {
         "heading": "Key Highlights",
         "labels": [
           "UGC Entitled Degree",
-          "5 Global Certificates",
           "GenAI-Driven Curriculum",
           "On-Demand Examination"
         ]
@@ -2399,7 +2589,6 @@ export const cuProgrammes: Record<string, CuProgramme> = {
         "heading": "Why Choose CU Online?",
         "labels": [
           "UGC Entitled Online MCA Degree",
-          "Microsoft Certifications Built In",
           "Choose Your Specialisation",
           "Learn by Doing",
           "Leadership Skills with Harvard ManageMentor",
@@ -2680,7 +2869,7 @@ export const cuProgrammes: Record<string, CuProgramme> = {
         "heading": "Key Highlights",
         "labels": [
           "UGC-Entitled Degree",
-          "Five Specialization Options",
+          "Four Specialization Options",
           "Practical Learning",
           "Flexible Online Learning",
           "Career Support"
@@ -2792,15 +2981,189 @@ export const cuProgrammes: Record<string, CuProgramme> = {
     ]
   },
   "ba-jmc": {
-    "source": "https://www.onlinecu.in/online-ba.php",
+    "source": "https://www.onlinecu.in/ba-journalism-and-mass-communication.php",
     "eligibility": "10+2 or equivalent examination in any stream conducted by a recognized Board / University / Council.",
     "stats": [
       "120 Credits",
       "50+ Live Sessions",
       "200+ TA Sessions"
     ],
-    "curriculum": [],
-    "specialisations": [],
+    "curriculum": [
+      {
+        "title": "Semester 1",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Introduction to Mass Communication",
+            "credits": 4
+          },
+          {
+            "name": "Communication Skills",
+            "credits": 4
+          },
+          {
+            "name": "Current Affairs",
+            "credits": 4
+          },
+          {
+            "name": "Print Media Reporting and Editing",
+            "credits": 4
+          },
+          {
+            "name": "History of Print and Broadcasting",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 2",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Specialized Reporting",
+            "credits": 4
+          },
+          {
+            "name": "Digital Media",
+            "credits": 4
+          },
+          {
+            "name": "Introduction to Film Studies",
+            "credits": 4
+          },
+          {
+            "name": "Media Laws and Ethics",
+            "credits": 4
+          },
+          {
+            "name": "Mass Media Industry & Management",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 3",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Media Literacy & Critical Thinking",
+            "credits": 4
+          },
+          {
+            "name": "Storytelling",
+            "credits": 4
+          },
+          {
+            "name": "Television Journalism & Programming",
+            "credits": 4
+          },
+          {
+            "name": "Radio Programming",
+            "credits": 4
+          },
+          {
+            "name": "Media and Society",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 4",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Fundamentals of Public Relations",
+            "credits": 4
+          },
+          {
+            "name": "Fundamentals of Advertising",
+            "credits": 4
+          },
+          {
+            "name": "Event Management",
+            "credits": 4
+          },
+          {
+            "name": "Digital Media Writing & Content",
+            "credits": 4
+          },
+          {
+            "name": "Development Communication",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 5",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Creative Advertising & Reputation Management",
+            "credits": 4
+          },
+          {
+            "name": "Investigative Journalism",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 1",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 2",
+            "credits": 4
+          },
+          {
+            "name": "Media Research",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 6",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "AI for All",
+            "credits": 4
+          },
+          {
+            "name": "Corporate & Crisis Communication",
+            "credits": 4
+          },
+          {
+            "name": "Capstone Project (with Live Industry Project)",
+            "credits": 12
+          }
+        ]
+      }
+    ],
+    "specialisations": [
+      {
+        "name": "Print & Digital",
+        "electives": [
+          {
+            "sem": "5th",
+            "subjects": [
+              "Print Design & Visualization",
+              "Social Media Content & Marketing"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "TV & Radio",
+        "electives": [
+          {
+            "sem": "5th",
+            "subjects": [
+              "Television Programming & Production",
+              "Radio Programming & Production"
+            ]
+          }
+        ]
+      }
+    ],
     "sections": [],
     "careers": [
       {
@@ -2826,7 +3189,7 @@ export const cuProgrammes: Record<string, CuProgramme> = {
     ]
   },
   "ma-english": {
-    "source": "https://www.onlinecu.in/online-ma.php",
+    "source": "https://www.onlinecu.in/ma-english.php",
     "eligibility": "To apply for the top online MA program, candidates must meet the following basic requirements.",
     "stats": [
       "80 Credits",
@@ -2834,7 +3197,112 @@ export const cuProgrammes: Record<string, CuProgramme> = {
       "80+ TA Sessions",
       "20+ Case Studies & Projects"
     ],
-    "curriculum": [],
+    "curriculum": [
+      {
+        "title": "Semester 1",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Literary Criticism and Critical Approaches- I",
+            "credits": 4
+          },
+          {
+            "name": "British Poetry Till 17th Century",
+            "credits": 4
+          },
+          {
+            "name": "British Drama - I",
+            "credits": 4
+          },
+          {
+            "name": "Early British Fiction",
+            "credits": 4
+          },
+          {
+            "name": "English Language",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 2",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Literary Criticism and Critical Approaches- II",
+            "credits": 4
+          },
+          {
+            "name": "British Poetry of 19th and 20th Century",
+            "credits": 4
+          },
+          {
+            "name": "British Drama - II (19th and 20th Century)",
+            "credits": 4
+          },
+          {
+            "name": "British Novel of 19th and 20th Century",
+            "credits": 4
+          },
+          {
+            "name": "Indian Writing in English",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 3",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Literary Theory – I",
+            "credits": 4
+          },
+          {
+            "name": "Indian Writing in Translation",
+            "credits": 4
+          },
+          {
+            "name": "Autobiography",
+            "credits": 4
+          },
+          {
+            "name": "Post-Colonial Theory",
+            "credits": 4
+          },
+          {
+            "name": "Post-Colonial Novel",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 4",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Literary Theory – II",
+            "credits": 4
+          },
+          {
+            "name": "Dalit Literature",
+            "credits": 4
+          },
+          {
+            "name": "Women's Writing",
+            "credits": 4
+          },
+          {
+            "name": "Post Colonial Drama",
+            "credits": 4
+          },
+          {
+            "name": "Post Colonial Poetry",
+            "credits": 4
+          }
+        ]
+      }
+    ],
     "specialisations": [],
     "sections": [
       {
@@ -2866,7 +3334,7 @@ export const cuProgrammes: Record<string, CuProgramme> = {
     ]
   },
   "ma-economics": {
-    "source": "https://www.onlinecu.in/online-ma.php",
+    "source": "https://www.onlinecu.in/ma-economics.php",
     "eligibility": "To apply for the top online MA program, candidates must meet the following basic requirements.",
     "stats": [
       "80 Credits",
@@ -2874,8 +3342,138 @@ export const cuProgrammes: Record<string, CuProgramme> = {
       "80+ TA Sessions",
       "20+ Case Studies & Projects"
     ],
-    "curriculum": [],
-    "specialisations": [],
+    "curriculum": [
+      {
+        "title": "Semester 1",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Micro Economic Analysis",
+            "credits": 4
+          },
+          {
+            "name": "Macro Economic Analysis",
+            "credits": 4
+          },
+          {
+            "name": "Mathematics for Economics",
+            "credits": 4
+          },
+          {
+            "name": "Indian Economy",
+            "credits": 4
+          },
+          {
+            "name": "Professional Business Communication",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 2",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Advanced Micro Economic Analysis",
+            "credits": 4
+          },
+          {
+            "name": "Advanced Macro Economic Analysis",
+            "credits": 4
+          },
+          {
+            "name": "Statistics for Economics",
+            "credits": 4
+          },
+          {
+            "name": "Agriculture Economics",
+            "credits": 4
+          },
+          {
+            "name": "Economics of Growth and Development",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 3",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "International Economics",
+            "credits": 4
+          },
+          {
+            "name": "Research Methodology",
+            "credits": 4
+          },
+          {
+            "name": "Industrial Economics",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 1",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 2",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 4",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Labour Economics",
+            "credits": 4
+          },
+          {
+            "name": "Public Economics",
+            "credits": 4
+          },
+          {
+            "name": "Behavioural Economics",
+            "credits": 4
+          },
+          {
+            "name": "Environmental Economics and Sustainable Development",
+            "credits": 4
+          },
+          {
+            "name": "History of Economic Thought",
+            "credits": 4
+          }
+        ]
+      }
+    ],
+    "specialisations": [
+      {
+        "name": "Econometrics",
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Advanced Econometrics",
+              "Data Analysis Using SPSS"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Public Policy and Governance",
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Economics of Public Policy",
+              "Public Policy Analysis and Evaluation"
+            ]
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "heading": "Why Choose CU Online?",
@@ -2906,7 +3504,7 @@ export const cuProgrammes: Record<string, CuProgramme> = {
     ]
   },
   "ma-jmc": {
-    "source": "https://www.onlinecu.in/online-ma.php",
+    "source": "https://www.onlinecu.in/ma-journalism-and-mass-communication.php",
     "eligibility": "To apply for the top online MA program, candidates must meet the following basic requirements.",
     "stats": [
       "80 Credits",
@@ -2914,7 +3512,104 @@ export const cuProgrammes: Record<string, CuProgramme> = {
       "80+ TA Sessions",
       "20+ Case Studies & Projects"
     ],
-    "curriculum": [],
+    "curriculum": [
+      {
+        "title": "Semester 1",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Print Journalism: Reporting and Editing",
+            "credits": 4
+          },
+          {
+            "name": "Communication Theories & Models",
+            "credits": 4
+          },
+          {
+            "name": "Professional Business Communication",
+            "credits": 4
+          },
+          {
+            "name": "National & International Issues & Affairs",
+            "credits": 4
+          },
+          {
+            "name": "Mass Media : History and Contemporary Scenario",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 2",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Media Literacy & Critical Thinking",
+            "credits": 4
+          },
+          {
+            "name": "Television Journalism",
+            "credits": 4
+          },
+          {
+            "name": "Radio Journalism",
+            "credits": 4
+          },
+          {
+            "name": "Media Laws and Ethics",
+            "credits": 4
+          },
+          {
+            "name": "Introduction to Film Studies",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 3",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Public Relations Campaign",
+            "credits": 4
+          },
+          {
+            "name": "Fundamentals of Advertising",
+            "credits": 4
+          },
+          {
+            "name": "Media Research",
+            "credits": 4
+          },
+          {
+            "name": "Digital Media & Marketing",
+            "credits": 4
+          },
+          {
+            "name": "Storytelling",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 4",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Corporate & Crisis Communication",
+            "credits": 4
+          },
+          {
+            "name": "Event Management: Principles & Practices",
+            "credits": 4
+          },
+          {
+            "name": "Capstone Project (with Live Industry Project)",
+            "credits": 12
+          }
+        ]
+      }
+    ],
     "specialisations": [],
     "sections": [
       {
@@ -2944,5 +3639,408 @@ export const cuProgrammes: Record<string, CuProgramme> = {
         "salary": "₹3 LPA"
       }
     ]
+  },
+  "msc-maths": {
+    "source": "https://www.onlinecu.in/msc-mathematics.php",
+    "eligibility": "Bachelor's degree with Mathematics as a compulsory subject from a recognised Board / University.",
+    "stats": [
+      "80 Credits",
+      "40+ Live Sessions",
+      "80+ TA Sessions",
+      "20+ Case Studies & Projects"
+    ],
+    "curriculum": [
+      {
+        "title": "Semester 1",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Real Analysis",
+            "credits": 4
+          },
+          {
+            "name": "Linear Algebra",
+            "credits": 4
+          },
+          {
+            "name": "Differential Equations",
+            "credits": 4
+          },
+          {
+            "name": "Complex Analysis",
+            "credits": 4
+          },
+          {
+            "name": "Statistical Methods",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 2",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Functional Analysis",
+            "credits": 4
+          },
+          {
+            "name": "Abstract Algebra",
+            "credits": 4
+          },
+          {
+            "name": "Integral Equations and Calculus of Variations",
+            "credits": 4
+          },
+          {
+            "name": "Numerical Analysis",
+            "credits": 4
+          },
+          {
+            "name": "Topology",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 3",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Optimization Techniques",
+            "credits": 4
+          },
+          {
+            "name": "AI for All",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 1",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 2",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 3",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 4",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Fundamentals of LaTeX",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 1",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 2",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 3",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 4",
+            "credits": 4
+          }
+        ]
+      }
+    ],
+    "specialisations": [
+      {
+        "name": "Computational Mathematics",
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Theory of Computation",
+              "Optimal Control Theory",
+              "Software Engineering",
+              "Combinatorial Optimization"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "Fuzzy Set Theory & Applications",
+              "Evolutionary Algorithms and Numerical Optimization",
+              "Advanced Financial Modelling",
+              "Graph Theory and Applications",
+              "Information Theory",
+              "Design and Analysis of Algorithms"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Applied Mathematics",
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Solid Mechanics",
+              "Advanced Partial Differential Equations",
+              "Finite Element Methods",
+              "Bio-Mechanics"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "Advanced Numerical Analysis",
+              "Applied Solid Mechanics",
+              "Advance Optimization Techniques",
+              "Computational Fluid Dynamics",
+              "Viscous Fluid Dynamics",
+              "Bio-Fluid Dynamics"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pure Mathematics",
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Number Theory",
+              "Advanced Complex Analysis",
+              "Actuarial Mathematics-I",
+              "Coding Theory"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "Operator Theory",
+              "Cryptography",
+              "Advanced Topology",
+              "Actuarial Mathematics-II",
+              "Measure Theory",
+              "Riemannian Manifolds"
+            ]
+          }
+        ]
+      }
+    ],
+    "sections": [],
+    "careers": []
+  },
+  "msc-data-science": {
+    "source": "https://www.onlinecu.in/msc-data-science.php",
+    "eligibility": "Bachelor's degree in B.A. / BCA / B.Sc. (Statistics, Mathematics or Computer Science) / B.E. / B.Tech., or an equivalent degree with Computer Science, Mathematics or Statistics as a subject.",
+    "stats": [
+      "80 Credits",
+      "30+ Live Sessions",
+      "60+ TA Sessions",
+      "12+ Case Studies & Projects"
+    ],
+    "curriculum": [
+      {
+        "title": "Semester 1",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Fundamentals of Programming-Python",
+            "credits": 4
+          },
+          {
+            "name": "Database Management System",
+            "credits": 4
+          },
+          {
+            "name": "Design and Analysis of Algorithms",
+            "credits": 4
+          },
+          {
+            "name": "Evolutionary Algorithms and Numerical Optimization",
+            "credits": 4
+          },
+          {
+            "name": "Statistical Methods",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 2",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Software Engineering for Data Science",
+            "credits": 4
+          },
+          {
+            "name": "Data Visualization",
+            "credits": 4
+          },
+          {
+            "name": "Big Data",
+            "credits": 4
+          },
+          {
+            "name": "Machine Learning",
+            "credits": 4
+          },
+          {
+            "name": "Statistical Inference",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 3",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Deep Learning",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 1",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 2",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 3",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 4",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "title": "Semester 4",
+        "credits": 20,
+        "subjects": [
+          {
+            "name": "Specialisation elective 1",
+            "credits": 4
+          },
+          {
+            "name": "Specialisation elective 2",
+            "credits": 4
+          },
+          {
+            "name": "Capstone Project (with Live Industry Project)",
+            "credits": 12
+          }
+        ]
+      }
+    ],
+    "specialisations": [
+      {
+        "name": "Data Analytics",
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "RAG Systems & Knowledge Engineering",
+              "Pattern Recognition",
+              "Regression Analysis",
+              "Information Retrieval"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "Bayesian Data Analysis",
+              "Multivariate Analysis",
+              "Time Series Analysis"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Agentic AI",
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Advanced NLP & Language Model Applications",
+              "RAG Systems & Knowledge Engineering",
+              "AI & Multi-Agent Systems",
+              "Large Language Model Engineering"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "AI Systems Design & MLOps",
+              "AI Governance, Ethics & Responsible AI",
+              "AI Product Management: Strategy, Roadmapping, Go-to-Market"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Applied AI",
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "Applied Deep Learning",
+              "Natural Language Processing & Large Language Models",
+              "Computer Vision & Image Intelligence",
+              "Reinforcement Learning & Decision Intelligence"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "AI Systems Engineering & MLOps",
+              "Responsible & Ethical AI Systems",
+              "RAG Systems & Knowledge Engineering"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Generative AI",
+        "electives": [
+          {
+            "sem": "3rd",
+            "subjects": [
+              "RAG Systems & Knowledge Engineering",
+              "Large Language Models and Transformer Architectures",
+              "Prompt Engineering and LLM Applications",
+              "Large Language Model Engineering"
+            ]
+          },
+          {
+            "sem": "4th",
+            "subjects": [
+              "Advanced Generative Models and Multimodal AI",
+              "LLM Engineering, RAG and AI Agents",
+              "Responsible Generative AI and Deployment"
+            ]
+          }
+        ]
+      }
+    ],
+    "sections": [],
+    "careers": []
   }
 };
+
+cuProgrammes["bba-microsoft"] = cuProgrammes.bba;
+cuProgrammes["bca-microsoft"] = cuProgrammes.bca;
+cuProgrammes["mba-capm-pwc"] = cuProgrammes.mba;
+
+/** Total credits of a course, where the university publishes them. */
+export const creditsFor = (uniSlug: string, courseId: string) =>
+  uniSlug === "cu-online" ? parseInt(cuProgrammes[courseId]?.stats.find((s) => /credits/i.test(s)) ?? "", 10) || undefined : undefined;
