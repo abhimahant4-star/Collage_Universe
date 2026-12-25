@@ -10,7 +10,7 @@ import RecognitionTicker from "./RecognitionTicker";
 import { site } from "@/data/site";
 import { socialLinks } from "./social";
 
-export type NavUniversity = { href: string; name: string; shortName: string; city: string; logo?: string; logoTag?: string; programmes: number; fee?: string };
+export type NavUniversity = { href: string; name: string; shortName: string; city: string; logo?: string; programmes: number; fee?: string };
 
 type MenuId = "universities";
 
@@ -20,8 +20,7 @@ const hasForm = (p: string) => p === "/" || p === "/about" || p === "/contact" |
 function UniLogo({ u, className = "" }: { u: NavUniversity; className?: string }) {
   return (
     <span className={`flex items-center justify-center rounded-lg bg-white px-2 ring-1 ring-line ${className}`}>
-      {u.logo ? <img src={u.logo} alt="" className={`w-auto min-w-0 object-contain ${u.logoTag ? "h-[84%] max-w-[calc(100%-3.2rem)]" : "h-[76%] max-w-full"}`} loading="lazy" decoding="async" /> : <GraduationCap className="size-6 text-royal" aria-hidden />}
-      {u.logo && u.logoTag && <span className="ml-1.5 shrink-0 border-l border-line pl-1.5 text-[11px] font-bold text-navy">{u.logoTag}</span>}
+      {u.logo ? <img src={u.logo} alt="" className="h-[80%] w-auto min-w-0 max-w-full object-contain" loading="lazy" decoding="async" /> : <GraduationCap className="size-6 text-royal" aria-hidden />}
     </span>
   );
 }
@@ -105,7 +104,7 @@ export default function Navbar({ universities }: { universities: NavUniversity[]
         }}
       >
         {label}
-        <ChevronDown className={`size-4 transition-transform duration-200 ${menu === id ? "rotate-180 text-gold-600" : ""}`} aria-hidden />
+        <ChevronDown className={`size-4 transition-transform duration-200 ${menu === id ? "rotate-180 text-gold" : ""}`} aria-hidden />
       </button>
     </li>
   );
@@ -118,9 +117,9 @@ export default function Navbar({ universities }: { universities: NavUniversity[]
 
   return (
     // The contact strip scrolls away (md:-top-9); the main bar stays.
-    <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 md:-top-9 ${scrolled ? "shadow-[0_6px_24px_-8px_rgb(20_43_74/0.25)]" : ""}`}>
+    <header className={`sticky top-0 z-50 bg-linear-to-r from-navy-900 via-navy to-navy-700 transition-shadow duration-300 md:-top-9 ${scrolled ? "shadow-[0_6px_24px_-8px_rgb(20_43_74/0.25)]" : ""}`}>
       {/* Contact strip */}
-      <div className="hidden bg-linear-to-r from-navy-900 via-navy to-navy-700 text-xs text-slate-200 md:block">
+      <div className="hidden bg-white text-xs font-medium text-navy md:block">
         <div className="container-x flex h-9 items-center justify-between gap-5">
           <p className="flex items-center gap-2.5 whitespace-nowrap">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-navy">
@@ -129,16 +128,16 @@ export default function Navbar({ universities }: { universities: NavUniversity[]
             <span className="hidden xl:inline">Online UG &amp; PG degrees with weekend exams and 24×7 support</span>
           </p>
           <div className="flex items-center gap-5">
-            <a href={site.contact.phoneHref} className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-gold xl:hidden">
-              <Phone className="size-3.5 text-gold" aria-hidden /> {site.contact.phone}
+            <a href={site.contact.phoneHref} className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-royal xl:hidden">
+              <Phone className="size-3.5 text-gold-600" aria-hidden /> {site.contact.phone}
             </a>
-            <a href={`mailto:${site.contact.email}`} className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-gold">
-              <Mail className="size-3.5 text-gold" aria-hidden /> {site.contact.email}
+            <a href={`mailto:${site.contact.email}`} className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-royal">
+              <Mail className="size-3.5 text-gold-600" aria-hidden /> {site.contact.email}
             </a>
-            <ul className="flex items-center gap-0.5 border-l border-white/15 pl-3" aria-label="Social media">
+            <ul className="flex items-center gap-0.5 border-l border-line pl-3" aria-label="Social media">
               {socialLinks.map(({ href, label, Icon }) => (
                 <li key={label}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid size-9 place-items-center rounded-full text-slate-300 lg:size-7 transition-colors hover:bg-gold hover:text-navy">
+                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid size-9 place-items-center rounded-full text-navy lg:size-7 transition-colors hover:bg-gold hover:text-navy">
                     <Icon className="size-3.5" aria-hidden />
                   </a>
                 </li>
@@ -155,7 +154,7 @@ export default function Navbar({ universities }: { universities: NavUniversity[]
         onPointerLeave={hover(null, 220)}
         onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(null); }}
       >
-        <Logo />
+        <Logo light navbar />
 
         <ul className="hidden h-full items-center lg:flex lg:gap-3 min-[70rem]:gap-9 xl:gap-7 2xl:gap-9">
           {plain("/", "Home")}
@@ -166,10 +165,10 @@ export default function Navbar({ universities }: { universities: NavUniversity[]
 
         <div className="flex items-center gap-2 sm:gap-4">
           <a href={site.contact.phoneHref} className="group hidden items-center gap-2.5 xl:flex">
-            <span className="grid size-10 place-items-center rounded-full bg-gold-50 text-gold-600 ring-1 ring-gold/50 transition-colors group-hover:bg-gold group-hover:text-navy"><PhoneCall className="size-4.5" aria-hidden /></span>
+            <span className="grid size-10 place-items-center rounded-full bg-white/10 text-gold ring-1 ring-gold/50 transition-colors group-hover:bg-gold group-hover:text-navy"><PhoneCall className="size-4.5" aria-hidden /></span>
             <span className="leading-tight">
-              <span className="block text-xs font-medium text-muted">Talk to a counsellor</span>
-              <span className="block whitespace-nowrap text-sm font-bold text-navy">{site.contact.phone}</span>
+              <span className="block text-xs font-medium text-slate-300">Talk to a counsellor</span>
+              <span className="block whitespace-nowrap text-sm font-bold text-white">{site.contact.phone}</span>
             </span>
           </a>
           <a href={applyHref} className="apply-btn group hidden sm:inline-flex">
@@ -178,7 +177,7 @@ export default function Navbar({ universities }: { universities: NavUniversity[]
           </a>
           <button
             type="button"
-            className={`grid size-11 place-items-center rounded-xl transition-colors lg:hidden ${open ? "bg-navy text-gold" : "bg-gold-50 text-navy ring-1 ring-gold/50"}`}
+            className={`grid size-11 place-items-center rounded-xl transition-colors lg:hidden ${open ? "bg-gold text-navy" : "bg-white/10 text-gold ring-1 ring-gold/50"}`}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -231,7 +230,7 @@ export default function Navbar({ universities }: { universities: NavUniversity[]
                     {universities.map((u) => (
                       <li key={u.href}>
                         <Link href={u.href} onClick={close} className="flex items-center gap-3 rounded-xl border border-line p-2.5 active:bg-gold-50">
-                          <UniLogo u={{ ...u, logoTag: undefined }} className="h-12 w-32 shrink-0" />
+                          <UniLogo u={u} className="h-12 w-32 shrink-0" />
                           <span className="min-w-0"><span className="block text-sm font-bold leading-snug">{u.shortName}</span><span className="block text-xs text-muted">{u.programmes} programmes{u.fee && <> · from {u.fee}</>}</span></span>
                         </Link>
                       </li>

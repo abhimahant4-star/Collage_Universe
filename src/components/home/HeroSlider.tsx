@@ -17,7 +17,7 @@ export type Slide = {
   /** Soft background behind the text. */
   tint: string;
   /** Logos shown above the headline. */
-  logos: { src: string; alt: string; tag?: string }[];
+  logos: { src: string; alt: string }[];
   kicker: string;
   title: string;
   /** One key line on a coloured ribbon. */
@@ -111,8 +111,7 @@ export default function HeroSlider({ slides, form }: { slides: Slide[]; form: Re
                         {s.logos.map((l) => (
                           <li key={l.src} className="flex h-12 items-center rounded-xl bg-white px-3 shadow-sm ring-1 ring-line">
                             {/* eslint-disable-next-line @next/next/no-img-element -- official logos */}
-                            <img src={l.src} alt={l.alt} className={`w-auto object-contain ${l.tag ? "h-10 max-w-[150px]" : "h-8 max-w-[140px]"}`} />
-                            {l.tag && <span className="ml-2 border-l-2 border-line pl-2 text-xs font-bold text-navy">{l.tag}</span>}
+                            <img src={l.src} alt={l.alt} className="h-9 w-auto max-w-[150px] object-contain" />
                           </li>
                         ))}
                       </ul>

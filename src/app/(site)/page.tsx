@@ -78,7 +78,7 @@ const programs: CourseCard[] = programmes
       image: imageUrl(HOME.list("programmeCards")[programmes.indexOf(pg)]),
       fee: sem.length ? { value: `from ${inr(Math.min(...sem))}`, note: "/ semester" } : undefined,
       offer: ebd.length ? `Up to ${Math.max(...ebd)}% early bird discount` : undefined,
-      universities: Array.from(new Map(offers.map((o) => [o.u.slug, { slug: o.u.slug, name: o.u.shortName, logo: o.u.logo, logoTag: o.u.logoTag }])).values()),
+      universities: Array.from(new Map(offers.map((o) => [o.u.slug, { slug: o.u.slug, name: o.u.shortName, logo: o.u.logo }])).values()),
     }];
   })
   .sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
@@ -86,7 +86,7 @@ const programs: CourseCard[] = programmes
 
 const partner = (slug: string) => partners.find((u) => u.slug === slug)!;
 const fromFee = (slug: string) => inr(partner(slug).minSemesterFee!);
-const uniLogo = (slug: string) => ({ src: partner(slug).logo!, alt: `${partner(slug).name} logo`, tag: partner(slug).logoTag });
+const uniLogo = (slug: string) => ({ src: partner(slug).logo!, alt: `${partner(slug).name} logo` });
 const UGC = { src: "/img/logos/ugc-256.webp", alt: "University Grants Commission (UGC) logo" };
 const NAAC_A_PLUS = { src: "/img/logos/naac-grade-a-plus-384.webp", alt: "NAAC Grade A+" };
 const NIRF = { src: "/img/logos/nirf-256.webp", alt: "NIRF logo" };
@@ -207,7 +207,6 @@ const admissionBanners: AdmissionBanner[] = partners.map((u) => ({
   slug: u.slug,
   name: u.shortName,
   logo: u.logo,
-  logoTag: u.logoTag,
   brandColor: u.brandColor,
   images: u.campus.length ? Array.from(new Set(u.campus.map((c) => BANNER_PHOTO_SWAP[c.src] ?? c.src))) : [u.image],
   title: `Admissions open at ${u.shortName}`,

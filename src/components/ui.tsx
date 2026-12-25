@@ -38,7 +38,7 @@ export function CollegeLogo({
   size = "md",
   monogramOnly = false,
 }: {
-  college: Pick<College, "name" | "logo" | "brandColor" | "monogram"> & { logoTag?: string };
+  college: Pick<College, "name" | "logo" | "brandColor" | "monogram">;
   size?: "sm" | "md" | "lg" | "xl";
   /** Force the square monogram even when a wide logo file exists. */
   monogramOnly?: boolean;
@@ -52,10 +52,7 @@ export function CollegeLogo({
     return (
       <span className={`inline-flex ${plate} shrink-0 items-center rounded-xl bg-white shadow-sm ring-1 ring-line`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- SVG/WebP logos served as-is */}
-        <img src={college.logo} alt={`${college.name} logo`} className={`w-auto object-contain ${college.logoTag ? "h-[84%] min-w-0 max-w-[calc(100%-4rem)]" : `h-[68%] ${max}`}`} loading="lazy" decoding="async" />
-        {college.logoTag && (
-          <span className={`ml-2 shrink-0 border-l-2 border-line pl-2 font-bold leading-none text-navy ${size === "xl" || size === "lg" ? "text-sm" : "text-xs"}`}>{college.logoTag}</span>
-        )}
+        <img src={college.logo} alt={`${college.name} logo`} className={`h-[78%] w-auto ${max} object-contain`} loading="lazy" decoding="async" />
       </span>
     );
   }

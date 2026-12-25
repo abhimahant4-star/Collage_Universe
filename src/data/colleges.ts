@@ -61,8 +61,6 @@ export type CollegeInput = {
   history?: string;
   /** Auto-generated from programmes and fees when omitted */
   highlights?: string[];
-  /** Small label shown beside the logo, e.g. "Online" when the wordmark lacks it. */
-  logoTag?: string;
   /** Single campus photo for the university page header (defaults to the first campus photo). */
   hero?: string;
   /** Show the header photo on the right half only (for photos too small to fill the full width sharply). */
@@ -79,6 +77,8 @@ export type CollegeInput = {
   feeNotes?: string[];
   admission?: Partial<AdmissionInfo>;
   faqs?: Faq[];
+  /** Added to the standard questions when the university has no FAQ list of its own. */
+  extraFaqs?: Faq[];
 };
 
 export type AdmissionInfo = {
@@ -216,7 +216,7 @@ function build(input: CollegeInput, sample: boolean): College {
     admission: { ...defaultAdmission, ...input.admission },
     faqs: input.faqs?.length
       ? [...input.faqs, ...defaultFaqs(input, hasFees, hasEbd).slice(-1)]
-      : defaultFaqs(input, hasFees, hasEbd),
+      : [...defaultFaqs(input, hasFees, hasEbd).slice(0, -1), ...(input.extraFaqs ?? []), ...defaultFaqs(input, hasFees, hasEbd).slice(-1)],
     highlights,
     facilities: input.facilities ?? [],
     sample,

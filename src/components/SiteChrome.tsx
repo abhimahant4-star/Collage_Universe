@@ -12,7 +12,6 @@ const navUniversities: NavUniversity[] = colleges.map((c) => ({
   shortName: c.shortName,
   city: `${c.city}, ${c.state}`,
   logo: c.logo,
-  logoTag: c.logoTag,
   programmes: c.courses.length,
   fee: c.minSemesterFee ? inr(c.minSemesterFee) : undefined,
 }));

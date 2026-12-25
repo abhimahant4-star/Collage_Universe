@@ -73,8 +73,7 @@ export const universityData: CollegeInput[] = [
       "AICTE-approved online MBA and MCA",
       "WES-recognised degree for Canada & USA",
       "Proctored exams online — even on a smartphone",
-      "Live virtual classes + 24×7 LMS mobile app",
-      "Jai Jawan Scholarship: 100% tuition waiver for serving forces"
+      "Live virtual classes + 24×7 LMS mobile app"
     ],
     whyCards: [
       {
@@ -139,10 +138,6 @@ export const universityData: CollegeInput[] = [
         "a": "LPU Online degrees are recognised by World Education Services (WES), the body that evaluates Indian qualifications for study in Canada and the USA."
       },
       {
-        "q": "Is there a scholarship for defence personnel?",
-        "a": "Yes. The Jai Jawan Scholarship gives a 100% tuition-fee waiver to serving personnel of the Army, Navy, Air Force, paramilitary forces and SPG who join an LPU Online UG or PG programme. It can be used once, for one programme."
-      },
-      {
         "q": "How are LPU Online fees paid?",
         "a": "Programme-wise fees are listed in the Fee Structure section, with semester, annual and one-time payment options. Registration and examination charges appear below the fee table."
       }
@@ -191,9 +186,8 @@ export const universityData: CollegeInput[] = [
         "credit": "Photo: Guru Kashi University"
       }
     ],
-    logo: "/logos/universities/gku-online.webp",
+    logo: "/logos/universities/guru-kashi-logo.webp",
     hero: "/campus/guru-kashi-university/aerial-hq.webp",
-    logoTag: "Online",
     mode: "Online",
     name: "GKU Online – Guru Kashi University",
     shortName: "GKU Online",
@@ -374,6 +368,7 @@ export const universityData: CollegeInput[] = [
       "100% placement assistance",
       "On-demand examination",
       "24/7 AI learner support",
+      "Jai Jawan Scholarship: up to 35% off tuition for defence personnel",
     ],
     intro:
       "Online UG and PG programmes from Chandigarh University, including Microsoft-certified BBA, BCA and MCA options, with Early Bird Discount (EBD) on fees.",
@@ -408,6 +403,12 @@ export const universityData: CollegeInput[] = [
       { label: "Degree Postage Charges", value: "₹200 (domestic), ₹5,000 (international)" },
       { label: "Carrier Services (Optional)", value: "₹4,000 + GST" },
     ],
+    extraFaqs: [
+      {
+        q: "Is there a scholarship for defence personnel?",
+        a: "Yes. The Jai Jawan Scholarship gives up to 35% off the tuition fee on online UG and PG programmes. It is for serving and retired personnel of the Army, Navy, Air Force, Coast Guard and paramilitary forces such as the CRPF and BSF, and for families of martyred personnel. You upload proof of service when you apply. Our counsellor can confirm the current terms.",
+      },
+    ],
     feeNotes: [
       "Fee deposit @ 25% EBD — valid for the first 30 days.*",
       "Fee deposit @ 15% EBD — applicable after 30 days.*",
@@ -439,9 +440,7 @@ export const universityData: CollegeInput[] = [
         "credit": "Photo: Desh Bhagat University"
       }
     ],
-    logo: "/logos/universities/desh-bhagat.webp",
-    // The wordmark has no "Online", so it is added next to the logo (same as GKU).
-    logoTag: "Online",
+    logo: "/logos/universities/dbu-online-logo.webp",
     hero: "/campus/dbu-online/4.webp",
     name: "DBU Online – Desh Bhagat University",
     shortName: "DBU Online",

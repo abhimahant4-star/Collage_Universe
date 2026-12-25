@@ -90,7 +90,7 @@ export default async function CollegePage({ params }: { params: Params }) {
       image: imageUrl(PH.list("courses")[courseIdx(c.id)]),
       fee: c.fees?.total ? { value: inr(c.fees.ebd?.total ?? c.fees.total), old: c.fees.ebd && inr(c.fees.total), note: "total" } : undefined,
       offer: c.fees?.ebd ? "Fee shown with early bird discount" : undefined,
-      universities: [{ slug: college.slug, name: college.shortName, logo: college.logo, logoTag: college.logoTag }],
+      universities: [{ slug: college.slug, name: college.shortName, logo: college.logo }],
       details: [
         { label: "Eligibility", text: c.eligibility },
         ...(c.specialisations?.length ? [{ label: "Specialisations", text: c.specialisations.join(", ") }] : []),
@@ -140,7 +140,7 @@ export default async function CollegePage({ params }: { params: Params }) {
         <div className="container-x mt-12" data-reveal>
           <div className="rounded-3xl border border-line bg-tint p-5 sm:p-7">
             <h3 className="flex items-center gap-3 font-display text-2xl font-bold text-navy"><span className="h-8 w-1.5 rounded-full bg-gold" aria-hidden /> Key highlights</h3>
-            <ul className="mt-5 grid gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+            <ul className={`mt-5 grid gap-3 min-[420px]:grid-cols-2 sm:gap-4 ${college.highlights.length === 6 || college.highlights.length === 9 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
               {college.highlights.map((h, i) => {
                 const { Icon } = highlightVisual(h, i);
                 return (

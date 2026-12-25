@@ -10,7 +10,6 @@ export type AdmissionBanner = {
   slug: string;
   name: string;
   logo?: string;
-  logoTag?: string;
   brandColor: string;
   /** Campus photos; the banner background cycles through them. */
   images: string[];
@@ -95,8 +94,7 @@ export default function AdmissionBanners({ banners }: { banners: AdmissionBanner
                 {b.logo && (
                   <span className="inline-flex h-12 items-center rounded-xl bg-white px-3 shadow">
                     {/* eslint-disable-next-line @next/next/no-img-element -- official university logo */}
-                    <img src={b.logo} alt={`${b.name} logo`} className={`w-auto max-w-[150px] object-contain ${b.logoTag ? "h-[84%]" : "h-[70%]"}`} loading="lazy" decoding="async" />
-                    {b.logoTag && <span className="ml-2 border-l-2 border-line pl-2 text-xs font-bold text-navy">{b.logoTag}</span>}
+                    <img src={b.logo} alt={`${b.name} logo`} className="h-[80%] w-auto max-w-[150px] object-contain" loading="lazy" decoding="async" />
                   </span>
                 )}
                 <span className="inline-flex items-center gap-2 rounded-full bg-gold px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-navy">

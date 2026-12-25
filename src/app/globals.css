@@ -264,7 +264,7 @@
 
 /* Navbar */
 @utility nav-link {
-  @apply relative flex h-18 cursor-pointer items-center px-3 text-[15px] font-semibold text-navy transition-colors hover:text-royal xl:px-3.5;
+  @apply relative flex h-18 cursor-pointer items-center px-3 text-[15px] font-semibold text-white transition-colors hover:text-gold xl:px-3.5;
   &::after {
     content: "";
     @apply absolute inset-x-3 bottom-3.5 h-[3px] origin-left scale-x-0 rounded-full bg-gold transition-transform duration-300;
@@ -272,11 +272,11 @@
   &:hover::after { transform: scaleX(1); }
 }
 @utility nav-link-active {
-  @apply text-royal;
+  @apply text-gold;
   &::after { transform: scaleX(1); }
 }
 @utility nav-link-open {
-  @apply text-royal;
+  @apply text-gold;
   &::after { transform: scaleX(1); }
 }
 @utility apply-btn {
