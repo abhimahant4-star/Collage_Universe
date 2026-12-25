@@ -39,6 +39,8 @@ export const site = {
 
   /** "Partner universities" figure shown in the home page stats (set by the client). */
   partnerUniversities: 12,
+  /** Across all partner universities, including those not listed on this website yet. Figure given by the owner. */
+  onlineProgrammes: 55,
 } as const;
 
 export type Site = typeof site;

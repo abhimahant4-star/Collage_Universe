@@ -78,7 +78,7 @@ const programs: CourseCard[] = programmes
       image: imageUrl(HOME.list("programmeCards")[programmes.indexOf(pg)]),
       fee: sem.length ? { value: `from ${inr(Math.min(...sem))}`, note: "/ semester" } : undefined,
       offer: ebd.length ? `Up to ${Math.max(...ebd)}% early bird discount` : undefined,
-      universities: Array.from(new Map(offers.map((o) => [o.u.slug, { slug: o.u.slug, name: o.u.shortName, logo: o.u.logo }])).values()),
+      universities: Array.from(new Map(offers.map((o) => [o.u.slug, { slug: o.u.slug, name: o.u.shortName, logo: o.u.logo, logoTag: o.u.logoTag }])).values()),
     }];
   })
   .sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
@@ -86,7 +86,7 @@ const programs: CourseCard[] = programmes
 
 const partner = (slug: string) => partners.find((u) => u.slug === slug)!;
 const fromFee = (slug: string) => inr(partner(slug).minSemesterFee!);
-const uniLogo = (slug: string) => ({ src: partner(slug).logo!, alt: `${partner(slug).name} logo` });
+const uniLogo = (slug: string) => ({ src: partner(slug).logo!, alt: `${partner(slug).name} logo`, tag: partner(slug).logoTag });
 const UGC = { src: "/img/logos/ugc-256.webp", alt: "University Grants Commission (UGC) logo" };
 const NAAC_A_PLUS = { src: "/img/logos/naac-grade-a-plus-384.webp", alt: "NAAC Grade A+" };
 const NIRF = { src: "/img/logos/nirf-256.webp", alt: "NIRF logo" };
@@ -241,7 +241,6 @@ const ugcBenefits = [
 const delay = (i: number, step = 90) => ({ "--reveal-delay": `${i * step}ms` }) as React.CSSProperties;
 
 export default function HomePage() {
-  const totalProgrammes = new Set(partners.flatMap((u) => u.courses.map((c) => c.id))).size;
 
   return (
     <>
@@ -273,7 +272,7 @@ export default function HomePage() {
           <dl data-reveal className="card grid grid-cols-2 gap-x-3 gap-y-6 p-4 shadow-[var(--shadow-lift)] min-[380px]:p-6 sm:p-8 lg:grid-cols-4 lg:divide-x lg:divide-line">
             {[
               { Icon: University, value: <CountUp to={site.partnerUniversities} />, label: "Partner universities" },
-              { Icon: GraduationCap, value: <CountUp to={totalProgrammes} suffix="+" />, label: "Online programmes" },
+              { Icon: GraduationCap, value: <CountUp to={site.onlineProgrammes} suffix="+" />, label: "Online programmes" },
               { Icon: CalendarCheck, value: "Sat–Sun", label: "Weekend exams" },
               { Icon: Headphones, value: "24×7", label: "Student support" },
             ].map(({ Icon, value, label }) => (

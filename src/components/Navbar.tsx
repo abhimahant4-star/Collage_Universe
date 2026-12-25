@@ -20,8 +20,8 @@ const hasForm = (p: string) => p === "/" || p === "/about" || p === "/contact" |
 function UniLogo({ u, className = "" }: { u: NavUniversity; className?: string }) {
   return (
     <span className={`flex items-center justify-center rounded-lg bg-white px-2 ring-1 ring-line ${className}`}>
-      {u.logo ? <img src={u.logo} alt="" className={`h-[70%] w-auto min-w-0 object-contain ${u.logoTag ? "max-w-[calc(100%-3.2rem)]" : "max-w-full"}`} loading="lazy" decoding="async" /> : <GraduationCap className="size-6 text-royal" aria-hidden />}
-      {u.logo && u.logoTag && <span className="ml-1.5 shrink-0 border-l border-line pl-1.5 text-xs font-bold text-navy">{u.logoTag}</span>}
+      {u.logo ? <img src={u.logo} alt="" className={`w-auto min-w-0 object-contain ${u.logoTag ? "h-[84%] max-w-[calc(100%-3.2rem)]" : "h-[76%] max-w-full"}`} loading="lazy" decoding="async" /> : <GraduationCap className="size-6 text-royal" aria-hidden />}
+      {u.logo && u.logoTag && <span className="ml-1.5 shrink-0 border-l border-line pl-1.5 text-[11px] font-bold text-navy">{u.logoTag}</span>}
     </span>
   );
 }

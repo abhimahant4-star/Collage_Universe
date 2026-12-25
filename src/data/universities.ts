@@ -191,7 +191,7 @@ export const universityData: CollegeInput[] = [
         "credit": "Photo: Guru Kashi University"
       }
     ],
-    logo: "/logos/universities/guru-kashi-university.webp",
+    logo: "/logos/universities/gku-online.webp",
     hero: "/campus/guru-kashi-university/aerial-hq.webp",
     logoTag: "Online",
     mode: "Online",
@@ -439,7 +439,9 @@ export const universityData: CollegeInput[] = [
         "credit": "Photo: Desh Bhagat University"
       }
     ],
-    logo: "/img/logos/universities/dbu-384.webp",
+    logo: "/logos/universities/desh-bhagat.webp",
+    // The wordmark has no "Online", so it is added next to the logo (same as GKU).
+    logoTag: "Online",
     hero: "/campus/dbu-online/4.webp",
     name: "DBU Online – Desh Bhagat University",
     shortName: "DBU Online",

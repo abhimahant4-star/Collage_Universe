@@ -19,7 +19,7 @@ export type CourseCard = {
   image: string;
   offer?: string;
   fee?: { value: string; old?: string; note: string };
-  universities: { slug: string; name: string; logo?: string }[];
+  universities: { slug: string; name: string; logo?: string; logoTag?: string }[];
   /** Longer facts behind "Eligibility & details". */
   details?: { label: string; text: string }[];
 };
@@ -48,8 +48,11 @@ function Card({ c }: { c: CourseCard }) {
           {c.universities.map((u) => (
             <li key={u.slug} className="flex h-9 items-center rounded-lg bg-white px-2 ring-1 ring-line">
               {u.logo ? (
-                // eslint-disable-next-line @next/next/no-img-element -- official university logo
-                <img src={u.logo} alt={u.name} title={u.name} className="h-6 w-auto max-w-[88px] object-contain" loading="lazy" />
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- official university logo */}
+                  <img src={u.logo} alt={u.name} title={u.name} className={`w-auto max-w-[88px] object-contain ${u.logoTag ? "h-8" : "h-6"}`} loading="lazy" />
+                  {u.logoTag && <span className="ml-1.5 border-l border-line pl-1.5 text-[11px] font-bold text-navy" aria-hidden>{u.logoTag}</span>}
+                </>
               ) : (
                 <span className="text-xs font-semibold text-navy">{u.name}</span>
               )}

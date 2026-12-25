@@ -16,7 +16,8 @@ export type Certification = {
   base: string;
   heading: string;
   text: string;
-  items: { title: string; text: string }[];
+  /** When every item has a logo, the section shows large logo cards. */
+  items: { title: string; text: string; logo?: { src: string; alt: string; width: number; height: number } }[];
   /** Practical modules taught next to the semester subjects (no separate credits). */
   modules?: { title: string; text: string }[];
 };
@@ -441,12 +442,12 @@ const industryCertified: ProgrammeContent[] = [
     overview: ["The Online MBA with Triple Certificate is a two-year, UGC-entitled MBA with industry credentials from PwC, PMI and Harvard Business Publishing built into the programme."],
     points: ["PwC-taught finance subjects", "PMI-aligned CAPM training", "Harvard Business Publishing certificate", "UGC-entitled MBA degree"],
     certification: {
-      heading: "Three industry credentials with your MBA",
+      heading: "Triple Industry Certification",
       text: "These credentials are part of this programme and come on top of your UGC-entitled MBA degree.",
       items: [
-        { title: "PwC", text: "PwC co-creates and teaches two full MBA subjects, Financial Reporting & Analysis and Financial Management, and awards PwC-branded certificates." },
-        { title: "PMI", text: "23 hours of PMI-aligned project management training that prepares you for the CAPM exam, with a one-year PMI student membership." },
-        { title: "Harvard Business Publishing", text: "A certificate in business strategy, along with Harvard ManageMentor learning modules." },
+        { title: "PwC", logo: { src: "/logos/certifications/pwc.svg", alt: "PwC logo", width: 359, height: 174 }, text: "PwC co-creates and teaches two full MBA subjects, Financial Reporting & Analysis and Financial Management, and awards PwC-branded certificates." },
+        { title: "Project Management Institute (PMI)", logo: { src: "/logos/certifications/pmi.png", alt: "Project Management Institute logo", width: 501, height: 151 }, text: "23 hours of PMI-aligned project management training that prepares you for the CAPM exam, with a one-year PMI student membership." },
+        { title: "Harvard Business Publishing", logo: { src: "/logos/certifications/harvard-business-publishing.svg", alt: "Harvard Business Publishing logo", width: 527, height: 190 }, text: "A certificate in business strategy, along with Harvard ManageMentor learning modules." },
       ],
     },
     extraHighlights: [

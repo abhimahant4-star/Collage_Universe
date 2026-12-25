@@ -90,7 +90,7 @@ export default async function CollegePage({ params }: { params: Params }) {
       image: imageUrl(PH.list("courses")[courseIdx(c.id)]),
       fee: c.fees?.total ? { value: inr(c.fees.ebd?.total ?? c.fees.total), old: c.fees.ebd && inr(c.fees.total), note: "total" } : undefined,
       offer: c.fees?.ebd ? "Fee shown with early bird discount" : undefined,
-      universities: [{ slug: college.slug, name: college.shortName, logo: college.logo }],
+      universities: [{ slug: college.slug, name: college.shortName, logo: college.logo, logoTag: college.logoTag }],
       details: [
         { label: "Eligibility", text: c.eligibility },
         ...(c.specialisations?.length ? [{ label: "Specialisations", text: c.specialisations.join(", ") }] : []),
