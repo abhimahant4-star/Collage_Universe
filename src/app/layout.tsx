@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/playfair-display";
+import "./fonts.css";
 import "./globals.css";
 import { site } from "@/data/site";
 

@@ -186,7 +186,7 @@ export const universityData: CollegeInput[] = [
         "credit": "Photo: Guru Kashi University"
       }
     ],
-    logo: "/logos/universities/guru-kashi-logo.webp",
+    logo: "/img/logos/universities/guru-kashi-logo-384.webp",
     hero: "/campus/guru-kashi-university/aerial-hq.webp",
     mode: "Online",
     name: "GKU Online – Guru Kashi University",
@@ -440,7 +440,7 @@ export const universityData: CollegeInput[] = [
         "credit": "Photo: Desh Bhagat University"
       }
     ],
-    logo: "/logos/universities/dbu-online-logo.webp",
+    logo: "/img/logos/universities/dbu-online-logo-384.webp",
     hero: "/campus/dbu-online/4.webp",
     name: "DBU Online – Desh Bhagat University",
     shortName: "DBU Online",

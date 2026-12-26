@@ -124,6 +124,12 @@
 .animate-drift-a { animation: drift-a 18s ease-in-out infinite; }
 .animate-drift-b { animation: drift-b 22s ease-in-out infinite; }
 
+/*
+ * Sections below the first screen are laid out only when needed, so a phone can
+ * show the page quickly. ScrollReveal.tsx switches this off once the page is idle.
+ */
+#main > :nth-child(n + 4):not(nav) { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+
 /* Scroll reveal (see components/ScrollReveal.tsx) */
 .reveal-ready [data-reveal] {
   opacity: 0;

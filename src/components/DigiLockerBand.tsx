@@ -25,7 +25,7 @@ export default function DigiLockerBand({ university, bg = "1790339616267-3e7bd8a
             <div className="mx-auto mt-2 h-1.5 w-16 rounded-full bg-slate-200" aria-hidden />
             <div className="p-5">
               {/* eslint-disable-next-line @next/next/no-img-element -- DigiLocker logo */}
-              <img src="/logos/digilocker.svg" alt="DigiLocker logo" className="mx-auto h-12 w-auto" />
+              <img loading="lazy" src="/logos/digilocker.svg" alt="DigiLocker logo" className="mx-auto h-12 w-auto" />
               <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Issued documents</p>
               <ul className="mt-2 grid gap-2">
                 {docs.map((d) => (

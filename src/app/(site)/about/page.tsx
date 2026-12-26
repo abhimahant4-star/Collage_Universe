@@ -139,7 +139,7 @@ export default function AboutPage() {
                   {f.icon === "digilocker" ? (
                     <div className="relative grid h-28 place-items-center overflow-hidden bg-white">
                       {/* eslint-disable-next-line @next/next/no-img-element -- official DigiLocker logo */}
-                      <img src="/logos/digilocker.svg" alt="DigiLocker logo" className="h-12 w-auto transition-transform duration-700 group-hover:scale-110" />
+                      <img loading="lazy" src="/logos/digilocker.svg" alt="DigiLocker logo" className="h-12 w-auto transition-transform duration-700 group-hover:scale-110" />
                     </div>
                   ) : (
                   <div className="relative h-28 overflow-hidden">

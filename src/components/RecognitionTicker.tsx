@@ -2,8 +2,8 @@
 import { GraduationCap } from "lucide-react";
 
 const items = [
-  { key: "ugc", logo: "/img/logos/ugc-256.webp", alt: "UGC logo", label: "UGC Entitled" },
-  { key: "naac", logo: "/img/logos/naac-grade-a-plus-384.webp", alt: "NAAC Grade A+ logo", label: "NAAC Accredited" },
+  { key: "ugc", logo: "/img/logos/ugc-96.webp", alt: "UGC logo", label: "UGC Entitled" },
+  { key: "naac", logo: "/img/logos/naac-grade-a-plus-256.webp", alt: "NAAC Grade A+ logo", label: "NAAC Accredited" },
   { key: "nirf", logo: "/img/logos/nirf-256.webp", alt: "NIRF logo", label: "NIRF Ranked" },
   { key: "wes", logo: "/logos/wes.svg", alt: "WES logo", label: "WES Recognised · USA & Canada" },
   { key: "ugpg", label: "UG & PG Degrees" },
@@ -14,7 +14,7 @@ function Item({ it, hidden }: { it: (typeof items)[number]; hidden?: boolean }) 
     <li className="flex shrink-0 items-center gap-2 px-6" aria-hidden={hidden || undefined}>
       <span className="grid h-6 min-w-6 place-items-center rounded bg-white px-1 shadow-sm ring-1 ring-line">
         {it.logo ? (
-          <img src={it.logo} alt={hidden ? "" : it.alt} className="h-5 w-auto max-w-14 object-contain" />
+          <img src={it.logo} fetchPriority="low" alt={hidden ? "" : it.alt} className="h-5 w-auto max-w-14 object-contain" />
         ) : (
           <GraduationCap className="size-4 text-royal" aria-hidden />
         )}

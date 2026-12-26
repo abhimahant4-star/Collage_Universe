@@ -15,7 +15,7 @@ export default function DigiLockerCard({ uni }: { uni?: College }) {
           <div className="mx-auto mt-1.5 h-1 w-10 rounded-full bg-slate-200" aria-hidden />
           <div className="p-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element -- DigiLocker logo */}
-            <img src="/logos/digilocker.svg" alt="" className="mx-auto h-7 w-auto" />
+            <img loading="lazy" src="/logos/digilocker.svg" alt="" className="mx-auto h-7 w-auto" />
             <ul className="mt-2.5 grid gap-1.5">
               {["Degree", "Marksheets"].map((d) => (
                 <li key={d} className="flex items-center gap-1.5 rounded-lg bg-surface p-1.5">
@@ -31,13 +31,13 @@ export default function DigiLockerCard({ uni }: { uni?: College }) {
         <div>
           <p className="font-display text-2xl font-bold leading-tight text-navy">Now access your online degree on</p>
           {/* eslint-disable-next-line @next/next/no-img-element -- DigiLocker logo */}
-          <img src="/logos/digilocker.svg" alt="DigiLocker" className="mt-2 h-11 w-auto" />
+          <img loading="lazy" src="/logos/digilocker.svg" alt="DigiLocker" className="mt-2 h-11 w-auto" />
           <p className="mt-3 text-sm text-muted">Your academic journey, now in your DigiLocker — degree and marksheets issued digitally through NAD.</p>
           <ul className="mt-4 flex flex-wrap items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element -- recognition logos */}
-            <li className="grid h-9 place-items-center rounded-lg bg-white px-2 ring-1 ring-line"><img src="/img/logos/ugc-256.webp" alt="UGC" className="h-6 w-auto" /></li>
+            <li className="grid h-9 place-items-center rounded-lg bg-white px-2 ring-1 ring-line"><img loading="lazy" src="/img/logos/ugc-256.webp" alt="UGC" className="h-6 w-auto" /></li>
             {/* eslint-disable-next-line @next/next/no-img-element -- recognition logos */}
-            <li className="grid h-9 place-items-center rounded-lg bg-white px-2 ring-1 ring-line"><img src="/img/logos/naac-grade-a-plus-384.webp" alt="NAAC Grade A+" className="h-6 w-auto" /></li>
+            <li className="grid h-9 place-items-center rounded-lg bg-white px-2 ring-1 ring-line"><img loading="lazy" src="/img/logos/naac-grade-a-plus-384.webp" alt="NAAC Grade A+" className="h-6 w-auto" /></li>
           </ul>
           <a href="#enquiry" className="btn-gold mt-5 min-h-10 px-5 py-2 text-sm">Apply Now</a>
         </div>

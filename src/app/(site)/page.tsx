@@ -87,8 +87,8 @@ const programs: CourseCard[] = programmes
 const partner = (slug: string) => partners.find((u) => u.slug === slug)!;
 const fromFee = (slug: string) => inr(partner(slug).minSemesterFee!);
 const uniLogo = (slug: string) => ({ src: partner(slug).logo!, alt: `${partner(slug).name} logo` });
-const UGC = { src: "/img/logos/ugc-256.webp", alt: "University Grants Commission (UGC) logo" };
-const NAAC_A_PLUS = { src: "/img/logos/naac-grade-a-plus-384.webp", alt: "NAAC Grade A+" };
+const UGC = { src: "/img/logos/ugc-96.webp", alt: "University Grants Commission (UGC) logo" };
+const NAAC_A_PLUS = { src: "/img/logos/naac-grade-a-plus-256.webp", alt: "NAAC Grade A+" };
 const NIRF = { src: "/img/logos/nirf-256.webp", alt: "NIRF logo" };
 
 /* One message per slide. Rankings: CU from onlinecu.in (QS Asia 2027, NIRF 2025); the rest from the university data. */
@@ -374,7 +374,7 @@ export default function HomePage() {
           <div data-reveal className="mt-6 grid items-center gap-6 rounded-2xl border-2 border-gold bg-gold-50 p-6 lg:grid-cols-[auto_1fr_1.1fr] lg:gap-8 lg:p-8">
             <span className="grid h-20 w-32 place-items-center rounded-2xl bg-white p-3 shadow-sm">
               {/* eslint-disable-next-line @next/next/no-img-element -- official WES logo (authorised use) */}
-              <img src="/logos/wes.svg" alt="World Education Services (WES) logo" className="h-full w-auto" />
+              <img loading="lazy" src="/logos/wes.svg" alt="World Education Services (WES) logo" className="h-full w-auto" />
             </span>
             <div>
               <h3 className="font-display text-2xl font-bold">Going abroad? We help with WES evaluation</h3>
@@ -408,7 +408,7 @@ export default function HomePage() {
                   {b.icon === "digilocker" ? (
                     <div className="relative grid h-40 place-items-center overflow-hidden bg-linear-to-br from-royal-50 via-white to-gold-50">
                       {/* eslint-disable-next-line @next/next/no-img-element -- official DigiLocker logo */}
-                      <img src="/logos/digilocker.svg" alt="DigiLocker logo" className="h-16 w-auto transition-transform duration-700 group-hover:scale-110" />
+                      <img loading="lazy" src="/logos/digilocker.svg" alt="DigiLocker logo" className="h-16 w-auto transition-transform duration-700 group-hover:scale-110" />
                     </div>
                   ) : (
                   <div className="relative h-40 overflow-hidden">
@@ -622,7 +622,7 @@ export default function HomePage() {
               <li data-reveal style={delay(3, 90)} className="relative flex items-center gap-4 overflow-hidden rounded-2xl border-2 border-gold bg-gold/15 p-3 pr-4 shadow-[0_0_0_4px_rgb(244_185_66/0.12)] backdrop-blur">
                 <span className="grid h-16 w-20 shrink-0 place-items-center rounded-xl bg-white p-2 shadow-sm">
                   {/* eslint-disable-next-line @next/next/no-img-element -- official WES logo (authorised use) */}
-                  <img src="/logos/wes.svg" alt="World Education Services (WES) logo" className="h-full w-auto" />
+                  <img loading="lazy" src="/logos/wes.svg" alt="World Education Services (WES) logo" className="h-full w-auto" />
                 </span>
                 <span>
                   <span className="flex flex-wrap items-center gap-2 text-base font-bold text-white">
