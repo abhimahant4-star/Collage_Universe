@@ -32,16 +32,17 @@ const LEVELS = [
 
 const AUTOPLAY = 4500;
 
+/** The title link is stretched over the whole card, so a click anywhere opens the course; the buttons sit above it. */
 function Card({ c }: { c: CourseCard }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[var(--shadow-lift)] ring-1 ring-line">
+    <article className="group/card relative flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[var(--shadow-lift)] ring-1 ring-line transition-shadow hover:ring-2 hover:ring-gold">
       <div className="relative aspect-[16/9] shrink-0 overflow-hidden">
         <Image src={c.image} alt="" fill sizes="(min-width: 640px) 420px, 82vw" className="object-cover" />
         <span className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-t-2xl bg-gold px-5 py-2 text-sm font-bold text-navy">Admission Open</span>
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="font-display text-2xl font-bold leading-tight text-navy">
-          <Link href={c.href} className="hover:text-royal">{c.title}</Link>
+          <Link href={c.href} draggable={false} className="transition-colors after:absolute after:inset-0 after:z-[1] after:rounded-3xl group-hover/card:text-royal">{c.title}</Link>
         </h3>
         <p className="mt-1 text-sm text-muted">{c.name}</p>
         <ul className="mt-4 flex flex-wrap items-center gap-1.5" aria-label="Offered by">
@@ -71,7 +72,7 @@ function Card({ c }: { c: CourseCard }) {
         </ul>
         {c.details?.length ? (
           <details className="group mt-3 text-sm">
-            <summary className="flex min-h-10 w-fit cursor-pointer list-none items-center gap-1 font-semibold text-royal [&::-webkit-details-marker]:hidden">
+            <summary className="relative z-[2] flex min-h-10 w-fit cursor-pointer list-none items-center gap-1 font-semibold text-royal [&::-webkit-details-marker]:hidden">
               Eligibility & details <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
             </summary>
             <dl className="mt-1 grid gap-2">
@@ -82,8 +83,8 @@ function Card({ c }: { c: CourseCard }) {
           </details>
         ) : null}
         <div className="mt-auto grid grid-cols-2 gap-3 pt-5">
-          <Link href={c.href} className="btn-primary px-2" aria-label={`${c.hrefLabel}: ${c.title}`}>{c.hrefLabel}</Link>
-          <a href="#enquiry" className="btn-outline border-navy px-2" aria-label={`Apply for ${c.title}`}>Apply Now</a>
+          <Link href={c.href} className="btn-primary relative z-[2] px-2" aria-label={`${c.hrefLabel}: ${c.title}`}>{c.hrefLabel}</Link>
+          <a href="#enquiry" className="btn-outline relative z-[2] border-navy px-2" aria-label={`Apply for ${c.title}`}>Apply Now</a>
         </div>
       </div>
     </article>
@@ -158,8 +159,11 @@ function Carousel({ courses, label }: { courses: CourseCard[]; label: string }) 
               >
                 <div inert={o !== 0} className="h-full"><Card c={c} /></div>
                 {o !== 0 && shown && (
-                  // Clicking a side card brings it to the middle (keyboard users have the arrows)
-                  <button type="button" tabIndex={-1} onClick={() => move(o)} className="absolute inset-0 rounded-3xl bg-navy/10 transition-colors hover:bg-transparent" aria-label={`Show ${c.title}`} />
+                  // Side cards: on larger screens a click opens the course, on phones (only an edge shows) it moves to the middle.
+                  <>
+                    <Link href={c.href} tabIndex={-1} draggable={false} className="absolute inset-0 rounded-3xl bg-navy/10 transition-colors hover:bg-transparent max-md:hidden" aria-label={`${c.hrefLabel}: ${c.title}`} />
+                    <button type="button" tabIndex={-1} onClick={() => move(o)} className="absolute inset-0 rounded-3xl bg-navy/10 md:hidden" aria-label={`Show ${c.title}`} />
+                  </>
                 )}
               </li>
             );
