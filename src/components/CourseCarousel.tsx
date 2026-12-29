@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { isTallLogo } from "@/lib/logos";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { BadgePercent, ChevronDown, ChevronLeft, ChevronRight, Clock, IndianRupee, Layers, LayoutGrid } from "lucide-react";
@@ -47,10 +48,10 @@ function Card({ c }: { c: CourseCard }) {
         {!c.title.includes(c.name) && <p className="mt-1 text-sm text-muted">{c.name}</p>}
         <ul className="mt-4 flex flex-wrap items-center gap-1.5" aria-label="Offered by">
           {c.universities.map((u) => (
-            <li key={u.slug} className="flex h-9 items-center rounded-lg bg-white px-2 ring-1 ring-line">
+            <li key={u.slug} className="flex h-11 items-center pr-2">
               {u.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element -- official university logo
-                <img src={u.logo} alt={u.name} title={u.name} className="h-7 w-auto max-w-[88px] object-contain" loading="lazy" />
+                <img src={u.logo} alt={u.name} title={u.name} className={`${isTallLogo(u.logo) ? "h-11 max-w-[116px]" : "h-7 max-w-[104px]"} w-auto object-contain`} loading="lazy" />
               ) : (
                 <span className="text-xs font-semibold text-navy">{u.name}</span>
               )}

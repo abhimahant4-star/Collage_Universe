@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, GraduationCap, Headphones, Mail, MapPin, Menu, Phone, PhoneCall, X } from "lucide-react";
+import { isTallLogo } from "@/lib/logos";
 import Logo from "./Logo";
 import RecognitionTicker from "./RecognitionTicker";
 import { site } from "@/data/site";
@@ -19,8 +20,8 @@ const hasForm = (p: string) => p === "/" || p === "/about" || p === "/contact" |
 
 function UniLogo({ u, className = "" }: { u: NavUniversity; className?: string }) {
   return (
-    <span className={`flex items-center justify-center rounded-lg bg-white px-2 ring-1 ring-line ${className}`}>
-      {u.logo ? <img src={u.logo} alt="" className="h-[80%] w-auto min-w-0 max-w-full object-contain" loading="lazy" decoding="async" /> : <GraduationCap className="size-6 text-royal" aria-hidden />}
+    <span className={`flex items-center justify-center ${className}`}>
+      {u.logo ? <img src={u.logo} alt="" className={`${isTallLogo(u.logo) ? "h-full" : "h-[64%]"} w-auto min-w-0 max-w-full object-contain`} loading="lazy" decoding="async" /> : <GraduationCap className="size-6 text-royal" aria-hidden />}
     </span>
   );
 }
@@ -195,7 +196,7 @@ export default function Navbar({ universities }: { universities: NavUniversity[]
                 {universities.map((u) => (
                   <li key={u.href}>
                     <Link href={u.href} onClick={close} aria-current={pathname === u.href ? "page" : undefined} className={`group flex h-full flex-col rounded-xl border p-3.5 transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold-50/60 hover:shadow-md ${pathname === u.href ? "border-gold bg-gold-50" : "border-line"}`}>
-                      <UniLogo u={u} className="h-14 w-full" />
+                      <UniLogo u={u} className="h-16 w-full" />
                       <span className="mt-3 text-sm font-bold leading-snug text-navy">{u.name}</span>
                       <span className="mt-1 flex items-center gap-1 text-xs text-muted"><MapPin className="size-3.5 shrink-0 text-gold-600" aria-hidden /> {u.city}</span>
                       <span className="mt-auto flex items-center justify-between gap-2 pt-3 text-xs">
@@ -230,7 +231,7 @@ export default function Navbar({ universities }: { universities: NavUniversity[]
                     {universities.map((u) => (
                       <li key={u.href}>
                         <Link href={u.href} onClick={close} className="flex items-center gap-3 rounded-xl border border-line p-2.5 active:bg-gold-50">
-                          <UniLogo u={u} className="h-12 w-32 shrink-0" />
+                          <UniLogo u={u} className="h-14 w-32 shrink-0" />
                           <span className="min-w-0"><span className="block text-sm font-bold leading-snug">{u.shortName}</span><span className="block text-xs text-muted">{u.programmes} programmes{u.fee && <> · from {u.fee}</>}</span></span>
                         </Link>
                       </li>

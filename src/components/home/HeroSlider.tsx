@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { isTallLogo } from "@/lib/logos";
 import { useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useLoopSlider, usePhotoReach } from "../useLoopSlider";
@@ -109,9 +110,9 @@ export default function HeroSlider({ slides, form }: { slides: Slide[]; form: Re
                     <div className={`min-w-0 lg:max-xl:max-w-[490px] ${current ? "slide-in" : ""}`}>
                       <ul className="flex flex-wrap items-center gap-2">
                         {s.logos.map((l) => (
-                          <li key={l.src} className="flex h-12 items-center rounded-xl bg-white px-3 shadow-sm ring-1 ring-line">
+                          <li key={l.src} className="flex h-14 items-center pr-3">
                             {/* eslint-disable-next-line @next/next/no-img-element -- official logos */}
-                            <img src={l.src} alt={l.alt} loading={i === 0 ? undefined : "lazy"} fetchPriority="low" className="h-9 w-auto max-w-[150px] object-contain" />
+                            <img src={l.src} alt={l.alt} loading={i === 0 ? undefined : "lazy"} fetchPriority="low" className={`${isTallLogo(l.src) ? "h-14" : "h-10"} w-auto max-w-[160px] object-contain`} />
                           </li>
                         ))}
                       </ul>

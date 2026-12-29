@@ -253,11 +253,11 @@ export default function HomePage() {
       <section aria-label="Our partner universities" className="border-y border-line bg-white py-5">
         <div className="container-x flex flex-col items-center gap-4 lg:flex-row lg:justify-between">
           <p className="text-center text-xs font-semibold uppercase tracking-[0.16em] text-muted lg:text-left">Our UGC-entitled partner universities</p>
-          <ul className="grid w-full grid-cols-2 gap-2.5 sm:grid-cols-4 lg:flex lg:w-auto">
+          <ul className="grid w-full grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-4 lg:flex lg:w-auto lg:gap-8">
             {partners.map((u) => (
               <li key={u.slug} className="min-w-0 [&>a>span]:w-full [&>a>span]:justify-center lg:[&>a>span]:w-auto">
                 <Link href={`/universities/${u.slug}`} aria-label={u.name} className="block transition-transform hover:-translate-y-0.5">
-                  <CollegeLogo college={u} size="md" />
+                  <CollegeLogo college={u} size="md" bare />
                 </Link>
               </li>
             ))}
@@ -372,7 +372,7 @@ export default function HomePage() {
 
           {/* WES evaluation support */}
           <div data-reveal className="mt-6 grid items-center gap-6 rounded-2xl border-2 border-gold bg-gold-50 p-6 lg:grid-cols-[auto_1fr_1.1fr] lg:gap-8 lg:p-8">
-            <span className="grid h-20 w-32 place-items-center rounded-2xl bg-white p-3 shadow-sm">
+            <span className="grid h-20 w-32 place-items-center">
               {/* eslint-disable-next-line @next/next/no-img-element -- official WES logo (authorised use) */}
               <img loading="lazy" src="/logos/wes.svg" alt="World Education Services (WES) logo" className="h-full w-auto" />
             </span>

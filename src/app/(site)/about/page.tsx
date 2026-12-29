@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isTallLogo } from "@/lib/logos";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpenCheck, Building2, ChevronDown, ClipboardCheck, Compass, Eye, Flag, HandHeart, Headphones, Lightbulb, MessageCircle, Phone, Quote, ShieldCheck, Signpost, Sprout, Target, UserRoundCheck, UsersRound, type LucideIcon } from "lucide-react";
@@ -198,7 +199,7 @@ export default function AboutPage() {
                 <Link href={`/universities/${u.slug}`} className="card-hover group flex h-full flex-col items-center rounded-3xl border border-line bg-white p-4 text-center shadow-[var(--shadow-card)] hover:border-gold sm:p-6">
                   <span className="grid h-20 w-full place-items-center rounded-2xl bg-tint px-3 sm:h-24">
                     {/* eslint-disable-next-line @next/next/no-img-element -- official logos served as-is */}
-                    <img src={u.logo} alt={`${u.name} logo`} loading="lazy" className="max-h-14 w-auto max-w-full object-contain sm:max-h-16" />
+                    <img src={u.logo} alt={`${u.name} logo`} loading="lazy" className={`${isTallLogo(u.logo) ? "max-h-18 sm:max-h-20" : "max-h-14 sm:max-h-16"} w-auto max-w-full object-contain`} />
                   </span>
                   <span className="mt-4 font-bold leading-snug text-navy">{u.shortName}</span>
                   <span className="mt-0.5 text-sm text-muted">University Partner</span>

@@ -186,7 +186,7 @@ export const universityData: CollegeInput[] = [
         "credit": "Photo: Guru Kashi University"
       }
     ],
-    logo: "/img/logos/universities/guru-kashi-logo-384.webp",
+    logo: "/img/logos/universities/guru-kashi-logo-clear-640.webp",
     hero: "/campus/guru-kashi-university/aerial-hq.webp",
     mode: "Online",
     name: "GKU Online – Guru Kashi University",
@@ -356,7 +356,7 @@ export const universityData: CollegeInput[] = [
         "creditUrl": "https://commons.wikimedia.org/wiki/File:Block_1_of_Chandigarh_University_Punjab.jpg"
       }
     ],
-    logo: "/logos/universities/cu-online.webp",
+    logo: "/logos/universities/cu-online-clear.webp",
     hero: "/campus/cu-online/gate-hero.webp",
     heroSide: true,
     name: "CU Online – Chandigarh University",
@@ -452,7 +452,7 @@ export const universityData: CollegeInput[] = [
         "credit": "Photo: Desh Bhagat University"
       }
     ],
-    logo: "/img/logos/universities/dbu-online-logo-384.webp",
+    logo: "/img/logos/universities/dbu-online-logo-clear-640.webp",
     hero: "/campus/dbu-online/4.webp",
     name: "DBU Online – Desh Bhagat University",
     shortName: "DBU Online",

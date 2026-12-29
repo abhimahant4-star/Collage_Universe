@@ -6,7 +6,7 @@ import { CollegeLogo } from "./ui";
 
 const logoFor = (slug?: string) => {
   const uni = slug ? getCollege(slug) : undefined;
-  return uni ? <CollegeLogo college={uni} size="sm" /> : undefined;
+  return uni ? <CollegeLogo college={uni} size="sm" bare /> : undefined;
 };
 
 /** Student reviews (home page) as matching cards; students with a photo come first. */

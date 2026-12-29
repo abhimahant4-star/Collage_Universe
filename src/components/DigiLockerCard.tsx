@@ -8,7 +8,7 @@ export default function DigiLockerCard({ uni }: { uni?: College }) {
     <div className="relative isolate overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-[var(--shadow-lift)] sm:p-8">
       <div className="absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-royal-50" aria-hidden />
       <div className="absolute -bottom-20 -left-10 -z-10 size-56 rounded-full bg-gold-50" aria-hidden />
-      {uni && <div className="mb-5"><CollegeLogo college={uni} size="md" /></div>}
+      {uni && <div className="mb-5"><CollegeLogo college={uni} size="md" bare /></div>}
       <div className="grid items-center gap-6 sm:grid-cols-[auto_1fr]">
         {/* Phone */}
         <div className="animate-float mx-auto w-36 rounded-[1.75rem] border-[7px] border-slate-900 bg-white shadow-xl">
@@ -35,9 +35,9 @@ export default function DigiLockerCard({ uni }: { uni?: College }) {
           <p className="mt-3 text-sm text-muted">Your academic journey, now in your DigiLocker — degree and marksheets issued digitally through NAD.</p>
           <ul className="mt-4 flex flex-wrap items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element -- recognition logos */}
-            <li className="grid h-9 place-items-center rounded-lg bg-white px-2 ring-1 ring-line"><img loading="lazy" src="/img/logos/ugc-256.webp" alt="UGC" className="h-6 w-auto" /></li>
+            <li className="grid h-9 place-items-center pr-2"><img loading="lazy" src="/img/logos/ugc-256.webp" alt="UGC" className="h-8 w-auto" /></li>
             {/* eslint-disable-next-line @next/next/no-img-element -- recognition logos */}
-            <li className="grid h-9 place-items-center rounded-lg bg-white px-2 ring-1 ring-line"><img loading="lazy" src="/img/logos/naac-grade-a-plus-384.webp" alt="NAAC Grade A+" className="h-6 w-auto" /></li>
+            <li className="grid h-9 place-items-center pr-2"><img loading="lazy" src="/img/logos/naac-grade-a-plus-384.webp" alt="NAAC Grade A+" className="h-8 w-auto" /></li>
           </ul>
           <a href="#enquiry" className="btn-gold mt-5 min-h-10 px-5 py-2 text-sm">Apply Now</a>
         </div>

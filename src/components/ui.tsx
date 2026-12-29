@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isTallLogo } from "@/lib/logos";
 import Link from "next/link";
 import { useId } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
@@ -37,22 +38,34 @@ export function CollegeLogo({
   college,
   size = "md",
   monogramOnly = false,
+  bare = false,
 }: {
   college: Pick<College, "name" | "logo" | "brandColor" | "monogram">;
   size?: "sm" | "md" | "lg" | "xl";
   /** Force the square monogram even when a wide logo file exists. */
   monogramOnly?: boolean;
+  /** No white plate: for logos on a light background. */
+  bare?: boolean;
 }) {
   const long = (college.monogram?.length ?? 2) > 2;
   const dim = size === "md" || size === "sm" ? `size-12 ${long ? "text-sm" : "text-base"}` : `size-20 ${long ? "text-xl" : "text-2xl"}`;
   if (college.logo && !monogramOnly) {
-    // Official logos are wide wordmarks: show them on a white plate.
-    const plate = size === "xl" ? "h-20 w-full justify-center px-4" : size === "lg" ? "h-16 max-w-full px-4" : size === "sm" ? "h-10 max-w-full px-2.5" : "h-12 max-w-full px-2.5 sm:px-3";
+    const tall = isTallLogo(college.logo);
+    if (bare) {
+      return (
+        <span className={`inline-flex ${size === "sm" ? "h-11" : "h-16"} max-w-full shrink-0 items-center`}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- SVG/WebP logos served as-is */}
+          <img src={college.logo} alt={`${college.name} logo`} className={`${tall ? "h-full" : size === "sm" ? "h-7" : "h-10"} w-auto ${size === "sm" ? "max-w-[min(110px,100%)]" : "max-w-[min(170px,100%)]"} object-contain`} loading="lazy" decoding="async" />
+        </span>
+      );
+    }
+    // Official logos are wide wordmarks with dark letters: on photos and navy they need a white plate.
+    const plate = size === "xl" ? "h-20 w-full justify-center px-4" : size === "lg" ? `${tall ? "h-20" : "h-16"} max-w-full px-4` : size === "sm" ? "h-10 max-w-full px-2.5" : `${tall ? "h-15" : "h-12"} max-w-full px-2.5 sm:px-3`;
     const max = size === "xl" ? "max-w-full" : size === "lg" ? "max-w-full" : size === "sm" ? "max-w-[min(110px,100%)]" : "max-w-[min(170px,100%)]";
     return (
       <span className={`inline-flex ${plate} shrink-0 items-center rounded-xl bg-white shadow-sm ring-1 ring-line`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- SVG/WebP logos served as-is */}
-        <img src={college.logo} alt={`${college.name} logo`} className={`h-[78%] w-auto ${max} object-contain`} loading="lazy" decoding="async" />
+        <img src={college.logo} alt={`${college.name} logo`} className={`${tall ? "h-[92%]" : "h-[78%]"} w-auto ${max} object-contain`} loading="lazy" decoding="async" />
       </span>
     );
   }

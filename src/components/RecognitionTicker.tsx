@@ -12,9 +12,9 @@ const items = [
 function Item({ it, hidden }: { it: (typeof items)[number]; hidden?: boolean }) {
   return (
     <li className="flex shrink-0 items-center gap-2 px-6" aria-hidden={hidden || undefined}>
-      <span className="grid h-6 min-w-6 place-items-center rounded bg-white px-1 shadow-sm ring-1 ring-line">
+      <span className="grid h-6 min-w-6 place-items-center">
         {it.logo ? (
-          <img src={it.logo} fetchPriority="low" alt={hidden ? "" : it.alt} className="h-5 w-auto max-w-14 object-contain" />
+          <img src={it.logo} fetchPriority="low" alt={hidden ? "" : it.alt} className="h-6 w-auto max-w-16 object-contain" />
         ) : (
           <GraduationCap className="size-4 text-royal" aria-hidden />
         )}

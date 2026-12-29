@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { isTallLogo } from "@/lib/logos";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
@@ -92,9 +93,9 @@ export default function AdmissionBanners({ banners }: { banners: AdmissionBanner
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 {b.logo && (
-                  <span className="inline-flex h-12 items-center rounded-xl bg-white px-3 shadow">
+                  <span className={`inline-flex ${isTallLogo(b.logo) ? "h-15" : "h-12"} items-center rounded-xl bg-white px-3 shadow`}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- official university logo */}
-                    <img src={b.logo} alt={`${b.name} logo`} className="h-[80%] w-auto max-w-[150px] object-contain" loading="lazy" decoding="async" />
+                    <img src={b.logo} alt={`${b.name} logo`} className={`${isTallLogo(b.logo) ? "h-[94%]" : "h-[80%]"} w-auto max-w-[150px] object-contain`} loading="lazy" decoding="async" />
                   </span>
                 )}
                 <span className="inline-flex items-center gap-2 rounded-full bg-gold px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-navy">
