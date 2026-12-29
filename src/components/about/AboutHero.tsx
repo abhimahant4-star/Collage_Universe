@@ -3,7 +3,6 @@ import { ArrowRight, BookOpen, Building2, CheckCircle2, GraduationCap, Headphone
 import AwardMedal from "@/components/home/AwardMedal";
 import { Breadcrumbs } from "@/components/ui";
 import { leaders } from "@/data/about";
-import { imageUrl } from "@/data/colleges";
 import { site } from "@/data/site";
 
 const POINTS = ["Many universities, one platform", "Honest, friendly counselling", "Clear fees and course details", "Help at every admission step"];
@@ -25,7 +24,7 @@ function LeadersCard({ className = "" }: { className?: string }) {
       <span className="flex -space-x-3">
         {leaders.map((l) => (
           <span key={l.role} className="relative size-12 overflow-hidden rounded-full border-[3px] border-white bg-tint outline-2 outline-gold sm:size-14">
-            <Image src={l.photo} alt="" fill sizes="140px" style={FACE[l.role]} className="object-cover" />
+            <Image src={l.photo} alt="" fill sizes="240px" style={FACE[l.role]} className="object-cover" />
           </span>
         ))}
       </span>
@@ -44,7 +43,7 @@ export default function AboutHero() {
       <div className="relative isolate overflow-hidden bg-[#eef3fb]">
         {/* Photo: strip on top on phones and tablets, right side on desktop */}
         <div className="relative -z-20 h-52 overflow-hidden sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[56%]">
-          <Image src={imageUrl("1790339611806-1f50a1c443a6")} alt="Students celebrating at their graduation" fill priority sizes="(min-width: 1024px) 56vw, 100vw" className="object-cover object-[50%_35%]" />
+          <Image src="/about/graduate-hd.webp" alt="A smiling graduate holding her degree in front of a university building" fill priority sizes="(min-width: 1024px) max(1200px, 56vw), 120vw" className="object-cover object-[60%_20%] lg:object-[52%_8%]" />
           <div className="absolute inset-0 bg-linear-to-t from-navy/45 to-transparent to-50%" aria-hidden />
         </div>
         {/* Curved panel edged in navy and gold */}

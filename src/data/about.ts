@@ -11,8 +11,9 @@ export type Leader = {
   name: string;
   designation: string;
   photo: string;
-  /** Which part of the photo stays visible when it is cropped */
-  position: string;
+  /** Size of the photo file, so it is shown whole. */
+  width: number;
+  height: number;
   /** The line shown large above the message */
   lead: string;
   message: string[];
@@ -24,8 +25,9 @@ export const leaders: Leader[] = [
     role: "CEO",
     name: "",
     designation: "Chief Executive Officer",
-    photo: "/leaders/ceo.webp",
-    position: "42% 50%",
+    photo: "/leaders/ceo-hd.webp",
+    width: 1448,
+    height: 1086,
     lead: "Education is not just about earning a degree; it is about discovering opportunities, developing potential and creating a better future.",
     message: [
       "When we started College Universe, our vision was to make the journey of higher education easier, more accessible and more meaningful for students.",
@@ -39,8 +41,9 @@ export const leaders: Leader[] = [
     role: "Director",
     name: "",
     designation: "Director",
-    photo: "/leaders/director.webp",
-    position: "50% 20%",
+    photo: "/leaders/director-hd.webp",
+    width: 1199,
+    height: 1312,
     lead: "At College Universe, we believe that the right guidance can transform a student's future.",
     message: [
       "Every student has different dreams, ambitions and career goals. Our responsibility is to understand those aspirations and help students explore the educational opportunities that align with their interests.",

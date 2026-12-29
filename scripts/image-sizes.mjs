@@ -1,4 +1,5 @@
 // Makes small WebP copies of every photo in /public for src/lib/imageLoader.ts.
+// The photos of the About page are kept at a higher quality.
 // Photos that have not changed are skipped, so this normally takes a moment.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -29,7 +30,7 @@ for (const file of walk(PUBLIC)) {
   const { default: sharp } = await import("sharp");
   mkdirSync(path.dirname(target(0)), { recursive: true });
   for (const w of WIDTHS) {
-    await sharp(data).resize({ width: w, withoutEnlargement: true }).webp({ quality: 78, effort: 5 }).toFile(target(w));
+    await sharp(data).resize({ width: w, withoutEnlargement: true }).webp({ quality: /^(leaders|about)\//.test(rel) ? 88 : 78, effort: 5 }).toFile(target(w));
     made++;
   }
 }
