@@ -100,6 +100,14 @@ export const courses: Course[] = [
   { id: "med", name: "Master of Education", short: "M.Ed", level: "Postgraduate", degree: "Master's Degree", duration: "2 years", eligibility: "B.Ed from a recognised university.", category: "education" },
   { id: "decce", name: "Diploma in Early Childhood Care & Education", short: "DECCE", level: "Diploma", degree: "Diploma", duration: "1 year", eligibility: UG_ANY, category: "education" },
   { id: "deled", name: "Diploma in Elementary Education", short: "D.El.Ed", level: "Diploma", degree: "Diploma", duration: "2 years", eligibility: UG_ANY, category: "education" },
+
+  // One-year diplomas offered by GKU Online (January 2027 fee sheet)
+  { id: "dlib", name: "Diploma in Library Science", short: "Diploma in Library Science (D.Lib)", level: "Diploma", degree: "Diploma", duration: "1 year", eligibility: UG_ANY, category: "arts" },
+  { id: "diploma-journalism", name: "Diploma in Journalism & Reporting", short: "Diploma in Journalism & Reporting", level: "Diploma", degree: "Diploma", duration: "1 year", eligibility: UG_ANY, category: "arts" },
+  { id: "diploma-gda", name: "Diploma in General Duty Assistant", short: "Diploma in General Duty Assistant", level: "Diploma", degree: "Diploma", duration: "1 year", eligibility: UG_ANY, category: "medical" },
+  { id: "diploma-hrm", name: "Diploma in Human Resource Management", short: "Diploma in Human Resource Management", level: "Diploma", degree: "Diploma", duration: "1 year", eligibility: UG_ANY, category: "management" },
+  { id: "diploma-front-office", name: "Diploma in Front Office Management", short: "Diploma in Front Office Management", level: "Diploma", degree: "Diploma", duration: "1 year", eligibility: UG_ANY, category: "management" },
+  { id: "diploma-digital-marketing", name: "Diploma in Digital Marketing", short: "Diploma in Digital Marketing", level: "Diploma", degree: "Diploma", duration: "1 year", eligibility: UG_ANY, category: "management" },
 ];
 
 export const courseById = (id: string) => {

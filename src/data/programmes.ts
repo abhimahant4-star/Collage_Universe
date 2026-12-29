@@ -557,7 +557,17 @@ const industryCertified: ProgrammeContent[] = [
   }),
 ];
 
-export const programmes: ProgrammeContent[] = [...regular, ...industryCertified];
+/** GKU Online diplomas. They have no page of their own, so no syllabus is listed (GKU has not supplied one). */
+const gkuDiplomas: ProgrammeContent[] = [
+  diploma("dlib", "Online Diploma in Library Science", "A one-year diploma in library work.", P.libraryShelves, [], [], []),
+  diploma("diploma-journalism", "Online Diploma in Journalism & Reporting", "A one-year diploma in news writing and reporting.", P.mic, [], [], []),
+  diploma("diploma-gda", "Online Diploma in General Duty Assistant", "A one-year diploma in patient-care support.", P.friends, [], [], []),
+  diploma("diploma-hrm", "Online Diploma in Human Resource Management", "A one-year diploma in managing people at work.", P.meeting, [], [], []),
+  diploma("diploma-front-office", "Online Diploma in Front Office Management", "A one-year diploma in reception and guest handling.", P.deskWoman, [], [], []),
+  diploma("diploma-digital-marketing", "Online Diploma in Digital Marketing", "A one-year diploma in promoting businesses online.", P.laptopDesk, [], [], []),
+];
+
+export const programmes: ProgrammeContent[] = [...regular, ...industryCertified, ...gkuDiplomas];
 
 /* ── Builders for similar programmes ───────────────────────────────────── */
 function pgArts(id: string, title: string, tagline: string, hero: string, points: string[], subjects: string[], careers: [string, string][]): ProgrammeContent {

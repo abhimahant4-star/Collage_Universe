@@ -44,7 +44,7 @@ function Card({ c }: { c: CourseCard }) {
         <h3 className="font-display text-2xl font-bold leading-tight text-navy">
           <Link href={c.href} draggable={false} className="transition-colors after:absolute after:inset-0 after:z-[1] after:rounded-3xl group-hover/card:text-royal">{c.title}</Link>
         </h3>
-        <p className="mt-1 text-sm text-muted">{c.name}</p>
+        {!c.title.includes(c.name) && <p className="mt-1 text-sm text-muted">{c.name}</p>}
         <ul className="mt-4 flex flex-wrap items-center gap-1.5" aria-label="Offered by">
           {c.universities.map((u) => (
             <li key={u.slug} className="flex h-9 items-center rounded-lg bg-white px-2 ring-1 ring-line">

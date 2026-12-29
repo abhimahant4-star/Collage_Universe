@@ -10,7 +10,9 @@ const LEVEL_ICON: Record<CourseCard["level"], LucideIcon> = { Postgraduate: Grad
 export default function AllProgrammes({ courses }: { courses: CourseCard[] }) {
   const groups = LEVELS.map((l) => ({ ...l, list: courses.filter((c) => c.level === l.key) })).filter((g) => g.list.length);
   const big = groups.reduce((m, g) => (g.list.length > m.list.length ? g : m), groups[0]);
-  const rest = groups.filter((g) => g !== big);
+  // A long diploma list gets its own full-width row; beside the big list it would leave a large gap
+  const below = groups.filter((g) => g !== big && g.key === "Diploma" && g.list.length > 4);
+  const rest = groups.filter((g) => g !== big && !below.includes(g));
   const wide = rest.length ? "" : "lg:grid-cols-3";
   const panel = (g: (typeof groups)[number], cols: string) => {
     const Icon = LEVEL_ICON[g.key];
@@ -45,7 +47,8 @@ export default function AllProgrammes({ courses }: { courses: CourseCard[] }) {
       <p className="mt-2 text-center text-muted">{courses.length} programmes. Tap a name to see its details.</p>
       <div className={`mt-7 grid grid-cols-1 items-start gap-5 ${rest.length ? "lg:grid-cols-3" : ""}`}>
         <div className={`min-w-0 ${rest.length ? "lg:col-span-2" : ""}`}>{panel(big, `sm:grid-cols-2 ${wide}`)}</div>
-        {rest.length > 0 && <div className="grid min-w-0 gap-5 max-lg:sm:grid-cols-2">{rest.map((g) => panel(g, ""))}</div>}
+        {rest.length > 0 && <div className={`grid min-w-0 gap-5 ${rest.length > 1 ? "max-lg:sm:grid-cols-2" : ""}`}>{rest.map((g) => panel(g, rest.length === 1 ? "max-lg:sm:grid-cols-2" : ""))}</div>}
+        {below.map((g) => <div key={g.key} className="min-w-0 lg:col-span-full">{panel(g, "sm:grid-cols-2 lg:grid-cols-3")}</div>)}
       </div>
     </div></section>
   );

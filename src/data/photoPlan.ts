@@ -130,6 +130,11 @@ const PROGRAMME_TOPICS: Record<string, T> = {
   "ma-jmc": ["podcast", "camera"], "msc-maths": ["maths"], "msc-data-science": ["dashboard", "ai"],
   mlib: ["library"], dba: ["handshake", "m_office"], dca: ["phone", "stu_laptop"], decce: ["teacher", "classroom"],
 };
+/** Added after the photos were approved: they get their photo last (see addLate), so no other photo on the site moves. */
+const LATE_TOPICS: Record<string, T> = {
+  dlib: ["library"], "diploma-journalism": ["news", "newspaper", "podcast"], "diploma-gda": ["nurse", "hospital"],
+  "diploma-hrm": ["hr", "meeting"], "diploma-front-office": ["hotel", "support"], "diploma-digital-marketing": ["social", "ads"],
+};
 export const programmeTopics = (id: string): T => PROGRAMME_TOPICS[id] ?? ["stu_study", "stu_laptop"];
 
 /* ── Page specs ─────────────────────────────────────────────────────────── */
@@ -142,7 +147,7 @@ function homeSpec(): Spec {
     slots: {
       // No longer shown. Kept so the photos picked for the other sections do not move.
       recognition: { x: true, each: [["parliament", "policy"], ["library", "certificate"], ["cap", "grad"], ["globe", "airport"], ["degree", "grad"]] },
-      programmeCards: { x: true, each: programmes.map((p) => programmeTopics(p.slug)) },
+      programmeCards: { x: true, each: programmes.filter((p) => !LATE_TOPICS[p.slug]).map((p) => programmeTopics(p.slug)) },
       counsellingBg: { x: true, t: ["group", "stu_laptop"] },
       counsellingTiles: { x: true, each: [["support", "w_office"], ["rupee", "calc"], ["policy", "parliament"]] },
       benefits: { x: true, each: benefits.map((b) => topicsFor(b.title)) },
@@ -190,11 +195,11 @@ function universitySpec(slug: string): Spec {
   return {
     key: `uni:${slug}`,
     slots: {
-      popular: { each: u.courses.map((c) => programmeTopics(c.id)) },
+      popular: { each: u.courses.filter((c) => !LATE_TOPICS[c.id]).map((c) => programmeTopics(c.id)) },
       keyHighlightsHeader: { t: ["grad", "cap", "degree"] },
       keyHighlights: { each: u.highlights.map((h) => topicsFor(h)) },
       facilitiesHeader: { t: ["library", "classroom"] },
-      courses: { each: u.courses.map((c) => programmeTopics(c.id)) },
+      courses: { each: u.courses.filter((c) => !LATE_TOPICS[c.id]).map((c) => programmeTopics(c.id)) },
       fees: { each: [["rupee", "calc"], ["calc", "notebook"]] },
       applyBg: { t: ["grad", "cap"] },
       applyTiles: { each: [["stu_laptop", "sticky"], ["rupee", "calc"], ["support", "phone"]] },
@@ -316,6 +321,16 @@ function allocate(specs: Spec[]) {
   return out;
 }
 
+/** Adds a photo for each late course to the end of a page's card list: one not used anywhere yet, else one not on that page. */
+function addLate(out: ReturnType<typeof allocate>, page: string, slot: string, ids: string[]) {
+  for (const id of ids) {
+    const photos = LATE_TOPICS[id].flatMap((t) => PHOTO_LIBRARY[t] as readonly string[]);
+    const here = new Set(Object.values(out[page]).flat());
+    const all = new Set(Object.values(out).flatMap((p) => Object.values(p).flat()));
+    (out[page][slot] as string[]).push(photos.find((p) => !all.has(p)) ?? photos.find((p) => !here.has(p)) ?? photos[0]);
+  }
+}
+
 let PLAN: ReturnType<typeof allocate> | undefined;
 function plan() {
   if (!PLAN) {
@@ -331,6 +346,8 @@ function plan() {
       ),
     ];
     PLAN = allocate(specs);
+    addLate(PLAN, "home", "programmeCards", programmes.map((p) => p.slug).filter((id) => LATE_TOPICS[id]));
+    for (const u of colleges) addLate(PLAN, `uni:${u.slug}`, "courses", u.courses.map((c) => c.id).filter((id) => LATE_TOPICS[id]));
   }
   return PLAN;
 }

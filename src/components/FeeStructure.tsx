@@ -50,6 +50,11 @@ export default function FeeStructure({ college, photos = [] }: { college: Colleg
 
   return (
     <div className="grid gap-8">
+      {college.feeSession && (
+        <p className="mx-auto -mt-4 w-fit rounded-full bg-navy px-6 py-2.5 text-center text-sm font-semibold uppercase tracking-wider text-white sm:text-base">
+          Academic session: <span className="whitespace-nowrap font-bold lining-nums text-gold">{college.feeSession}</span>
+        </p>
+      )}
       {college.hasFees ? (
         groups.map((g) => <FeeTable key={g.level} title={LEVEL_TITLE[g.level]} courses={g.courses} ebd={college.hasEbd} />)
       ) : (
@@ -70,7 +75,7 @@ export default function FeeStructure({ college, photos = [] }: { college: Colleg
           {college.adminCharges?.length ? (
             <div className="card overflow-hidden">
               <h3 className="flex items-center gap-2 bg-navy px-5 py-3.5 text-sm font-semibold uppercase tracking-wider text-white">
-                <Receipt className="size-4 text-gold" aria-hidden /> Administrative charges (UG & PG)
+                <Receipt className="size-4 text-gold" aria-hidden /> Administrative charges ({college.chargesFor ?? "UG & PG"})
               </h3>
               <table className="w-full text-sm">
                 <caption className="sr-only">Administrative charges at {college.shortName}</caption>
@@ -180,7 +185,7 @@ function FeeTable({ title, courses, ebd }: { title: string; courses: Course[]; e
               <tr key={c.id} className="hover:bg-surface">
                 <th scope="row" className="px-4 py-3 text-left font-semibold text-navy">
                   {c.short}
-                  <span className="block text-xs font-normal text-muted">{c.name}</span>
+                  {!c.short.includes(c.name) && <span className="block text-xs font-normal text-muted">{c.name}</span>}
                 </th>
                 <td className="px-4 py-3 text-muted">{c.duration}</td>
                 {cols(c.fees)}

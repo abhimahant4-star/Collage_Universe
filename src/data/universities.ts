@@ -204,7 +204,7 @@ export const universityData: CollegeInput[] = [
       "From an online BA starting at ₹7,200 a semester to an MBA or MCA, GKU Online brings Guru Kashi University's NAAC A++ teaching to learners wherever they live.",
     overview: [
       "GKU Online is the online wing of Guru Kashi University, Talwandi Sabo (Bathinda). Its programmes are entitled by UGC and, as the university puts it, carry the same credibility as its on-campus courses.",
-      "The catalogue is particularly strong in the humanities — M.A. in English, Hindi, History, Economics, Sociology and Political Science, plus a Master of Library Science and a Diploma in Early Childhood Care & Education — alongside BBA, BCA, MBA, MCA and M.Com.",
+      "The catalogue is particularly strong in the humanities — M.A. in English, Hindi, History, Economics, Sociology and Political Science, plus a Master of Library Science — alongside BBA, BCA, MBA, MCA and M.Com. Nine one-year diplomas cover digital marketing, human resources, journalism, front office, library science, early-childhood education and more.",
       "Assessment strikes a balance between continuous assignments and final exams, which are held online under GKU's proctored-examination guidelines. E-learning material is prepared and kept up to date by named GKU faculty."
     ],
     history:
@@ -214,7 +214,7 @@ export const universityData: CollegeInput[] = [
       "UGC-entitled online programmes",
       "Online BA from ₹7,200 per semester",
       "Six M.A. specialisations in the humanities",
-      "Diplomas in business, computers & early-childhood education",
+      "Nine one-year diplomas, from digital marketing to library science",
       "Proctored online exams — no travel needed",
       "Education legacy since 1997"
     ],
@@ -244,7 +244,7 @@ export const universityData: CollegeInput[] = [
         },
         {
           "title": "Free counselling",
-          "text": "Our counsellor reviews your documents, explains the fee and confirms the 2026–27 admission window."
+          "text": "Our counsellor reviews your documents, explains the fee and helps you apply for the January 2027 session."
         },
         {
           "title": "Apply via the official portal",
@@ -288,7 +288,7 @@ export const universityData: CollegeInput[] = [
         "a": "The university's campus is at Talwandi Sabo in Bathinda district, Punjab, and spreads over more than 100 acres."
       }
     ],
-    // Semester fees from gkuonline.in (Dec 2026). Annual = 2 semesters; lump sum = all semesters.
+    // Semester fees from the client's fee sheet for the January 2027 session (all 22 programmes). Annual = 2 semesters; lump sum = all semesters.
     courses: [
       { id: "bba", fees: fee(12800, 25600, 76800) },
       { id: "ba", fees: fee(7200, 14400, 43200) },
@@ -298,7 +298,7 @@ export const universityData: CollegeInput[] = [
       { id: "decce", fees: fee(7500, 15000, 15000) },
       { id: "mba", fees: fee(25000, 50000, 100000) },
       { id: "mca", fees: fee(22500, 45000, 90000) },
-      { id: "mcom", fees: fee(12000, 24000, 48000) },
+      { id: "mcom", name: "Master of Commerce (Finance & Taxation Management)", specialisations: ["Finance & Taxation Management"], fees: fee(12000, 24000, 48000) },
       { id: "ma-english", fees: fee(10000, 20000, 40000) },
       { id: "ma-history", fees: fee(10000, 20000, 40000) },
       { id: "ma-sociology", fees: fee(10000, 20000, 40000) },
@@ -306,11 +306,23 @@ export const universityData: CollegeInput[] = [
       { id: "ma-economics", fees: fee(10000, 20000, 40000) },
       { id: "ma-polsci", fees: fee(10000, 20000, 40000) },
       { id: "mlib", duration: "1 year", fees: fee(10000, 20000, 20000) },
+      { id: "dlib", fees: fee(9500, 19000, 19000) },
+      { id: "diploma-journalism", fees: fee(9500, 19000, 19000) },
+      { id: "diploma-gda", fees: fee(9500, 19000, 19000) },
+      { id: "diploma-hrm", fees: fee(9500, 19000, 19000) },
+      { id: "diploma-front-office", fees: fee(9500, 19000, 19000) },
+      { id: "diploma-digital-marketing", fees: fee(9500, 19000, 19000) },
     ],
-    adminCharges: standardCharges,
+    feeSession: "January 2027",
+    chargesFor: "UG, PG & Diploma",
+    adminCharges: [
+      { label: "Application Fee (One Time)", value: "₹500" },
+      { label: "Examination Fee (Per Semester)", value: "₹2,000" },
+      { label: "Convocation Fees", value: "As per university norms" },
+    ],
     feeNotes: [
-      "Semester fees are as published by GKU Online. Annual and lump-sum amounts are calculated from the semester fee.",
-      "Administrative charges (registration, examination) are payable in addition — confirm the final amount with our counsellor before payment.",
+      "Semester fees are for the January 2027 academic session. Annual and lump-sum amounts are calculated from the semester fee.",
+      "The one-time application fee and the examination fee for each semester are listed separately from the semester fee — confirm the final amount with our counsellor before payment.",
     ],
   },
   {

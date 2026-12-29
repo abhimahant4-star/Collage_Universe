@@ -75,6 +75,10 @@ export type CollegeInput = {
   /** One-time / administrative charges, e.g. registration and exam fees */
   adminCharges?: { label: string; value: string }[];
   feeNotes?: string[];
+  /** Academic session the fees apply to, e.g. "January 2027" */
+  feeSession?: string;
+  /** Who the administrative charges apply to (default "UG & PG") */
+  chargesFor?: string;
   admission?: Partial<AdmissionInfo>;
   faqs?: Faq[];
   /** Added to the standard questions when the university has no FAQ list of its own. */

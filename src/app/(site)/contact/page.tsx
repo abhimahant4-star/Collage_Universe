@@ -61,7 +61,7 @@ export default function ContactPage() {
                     <p className="text-sm text-muted">{label}</p>
                     {href ? (
                       <a href={href} className="inline-block break-words py-2 -my-1 font-semibold text-navy hover:text-royal" {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                        {value}
+                        <span className="min-w-0 [overflow-wrap:anywhere]">{value}</span>
                       </a>
                     ) : (
                       <p className="font-semibold text-navy">{value}</p>

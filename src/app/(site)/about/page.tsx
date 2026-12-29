@@ -1,175 +1,278 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Eye, HandHeart, Target } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpenCheck, Building2, ChevronDown, ClipboardCheck, Compass, Eye, Flag, HandHeart, Headphones, Lightbulb, MessageCircle, Phone, Quote, ShieldCheck, Signpost, Sprout, Target, UserRoundCheck, UsersRound, type LucideIcon } from "lucide-react";
+import AboutHero from "@/components/about/AboutHero";
 import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
-import { FaqList, PageHero, SectionHeading } from "@/components/ui";
-import { benefitIcons } from "@/components/icons";
-import { imageUrl } from "@/data/colleges";
-import { heroPhoto } from "@/data/images";
-import { photosFor } from "@/data/photoPlan";
-import { benefits, generalFaqs } from "@/data/content";
-import { site } from "@/data/site";
 import Aurora from "@/components/Aurora";
+import SectionNav from "@/components/university/SectionNav";
+import { SectionHeading } from "@/components/ui";
+import { aboutText, journey, leaders, purpose } from "@/data/about";
+import { colleges, imageUrl } from "@/data/colleges";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `About ${site.name} — we help students earn recognised online degrees with weekend exams, DigiLocker degrees, job assistance and 24×7 support.`,
+  description: `About ${site.name} — a student-focused platform that brings multiple universities together. Read our leadership messages, mission, vision, promise and journey since 2019.`,
   alternates: { canonical: "/about" },
   openGraph: { title: `About ${site.name}`, url: "/about" },
 };
 
-const howWeHelp = [
-  { title: "Understand your goals", text: "We learn about your qualification, job and career plans before suggesting any programme." },
-  { title: "Compare universities", text: "Compare online programmes, fees, payment options and recognition side by side." },
-  { title: "Enrol with confidence", text: "We help you verify UGC entitlement, prepare documents and complete admission online." },
-  { title: "Support till the end", text: "24×7 help during your studies, then job assistance and WES guidance after your degree." },
+const partners = colleges.filter((c) => !c.sample);
+const delay = (i: number, step = 90) => ({ "--reveal-delay": `${i * step}ms` }) as React.CSSProperties;
+
+const NAV: [string, string][] = [["who-we-are", "Who we are"], ["leadership", "Leadership"], ["mission", "Mission & Vision"], ["journey", "Journey"], ["partners", "Partners"], ["why-us", "Why us"], ["values", "Values"], ["talk-to-us", "Contact"]];
+
+const WHAT_WE_DO: { Icon: LucideIcon; title: string; text: string }[] = [
+  { Icon: Building2, title: "Explore", text: "Different universities in one place" },
+  { Icon: BookOpenCheck, title: "Discover", text: "Courses that suit your goals" },
+  { Icon: Signpost, title: "Decide", text: "With reliable information" },
 ];
 
-const PH = photosFor("about");
+const PURPOSE: { Icon: LucideIcon; title: string; text: string[] }[] = [
+  { Icon: Target, title: "Our Mission", text: purpose.mission },
+  { Icon: Eye, title: "Our Vision", text: purpose.vision },
+];
+
+const REASONS: { Icon: LucideIcon; title: string; text: string }[] = [
+  { Icon: Building2, title: "Multiple University Options", text: "Explore opportunities across our university network and compare programmes to find an option that suits your goals." },
+  { Icon: Compass, title: "Personalised Student Guidance", text: "Every student is different. We help you understand course options and decide based on your interests and aspirations." },
+  { Icon: ClipboardCheck, title: "Admission Assistance", text: "From your first enquiry to application guidance, our team makes the admission process simpler and more convenient." },
+  { Icon: ShieldCheck, title: "Transparency & Trust", text: "We share clear programme information, eligibility requirements and admission details, so you can make an informed choice." },
+  { Icon: Headphones, title: "Dedicated Student Support", text: "Continued assistance and guidance, so you feel supported throughout your admission journey." },
+];
+
+const VALUES: { Icon: LucideIcon; title: string; text: string }[] = [
+  { Icon: UserRoundCheck, title: "Student First", text: "Students are at the centre of everything we do." },
+  { Icon: ShieldCheck, title: "Integrity", text: "We value honesty and transparency." },
+  { Icon: Lightbulb, title: "Innovation", text: "We continuously improve our approach." },
+  { Icon: Sprout, title: "Growth", text: "We believe in learning and growing together." },
+];
+
+const Rings = ({ className }: { className: string }) => (
+  <svg viewBox="0 0 400 400" className={`absolute -z-10 ${className}`} fill="none" stroke="currentColor" strokeWidth="26" aria-hidden>
+    <circle cx="200" cy="200" r="60" /><circle cx="200" cy="200" r="120" /><circle cx="200" cy="200" r="180" />
+  </svg>
+);
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        title="Online degrees, made simple"
-        text={`${site.name} helps students and working professionals earn recognised online degrees from trusted universities — with honest guidance at every step.`}
-        image={PH.list("hero").map((id) => heroPhoto(id))}
-        captions={[
-          { title: "Your partner in online education", text: `${site.name} helps students and working professionals earn recognised online degrees from trusted universities.` },
-          { title: "Honest counselling, no pressure", text: "Compare universities, programmes and fees with a counsellor who puts your goals first." },
-          { title: "With you from admission to degree", text: "Admission help, LMS and exam support, and job assistance after you graduate." },
-        ]}
-        crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
-      />
+      {/* 1. Header */}
+      <AboutHero />
+      <SectionNav name="About Us" sections={NAV} />
 
-      {/* Who we are */}
-      <section className="section relative isolate overflow-hidden bg-tint">
-        <Aurora />
-        <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          <div data-reveal="left">
-            <SectionHeading align="left" eyebrow="Who we are" title="Your partner for online higher education" />
-            <div className="mt-6 space-y-4 text-muted">
-              <p>
-                Not everyone can leave their job or city to study. {site.name} makes higher education possible for everyone by connecting
-                students with online UG, PG and diploma programmes from trusted, UGC-entitled universities.
-              </p>
-              <p>
-                Our counsellors help you compare programmes and fees, understand how online degrees are recognised for government jobs and
-                higher studies, and complete admission — then stay with you through weekend exams, assignments and job assistance.
-                (Placeholder — add your organisation&apos;s own story.)
-              </p>
+      {/* 2. Who we are */}
+      <section id="who-we-are" className="section scroll-mt-14 overflow-hidden bg-white">
+        <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div data-reveal="left" className="relative isolate mx-auto w-full max-w-lg pb-10 pr-8 sm:pb-14 sm:pr-14 lg:max-w-none">
+            <span className="absolute -left-3 -top-3 -z-10 size-40 rounded-3xl bg-gold sm:-left-4 sm:-top-4" aria-hidden />
+            <div className="relative aspect-square overflow-hidden rounded-3xl shadow-[var(--shadow-lift)]">
+              <Image src={imageUrl("px:4308097")} alt="A student getting guidance over a laptop and notes" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             </div>
-            <Link href="/#universities" className="btn-primary mt-8">
-              Explore universities <ArrowRight className="size-4" aria-hidden />
-            </Link>
+            <div className="absolute bottom-0 right-0 aspect-[4/3] w-[46%] lg:w-1/2 overflow-hidden rounded-2xl border-[6px] border-white shadow-[var(--shadow-lift)]">
+              <Image src={imageUrl("px:13019686")} alt="Two smiling graduates" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+            </div>
           </div>
-          <div data-reveal="right" className="grid grid-cols-2 gap-4">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-3xl">
-              <Image src={imageUrl(PH.list("intro")[0])} alt="Students attending a lecture" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+          <div data-reveal="right">
+            <SectionHeading align="left" eyebrow="Who we are" title="More than admissions, we build educational futures" />
+            <div className="mt-5 space-y-4 leading-relaxed text-ink">
+              {aboutText.map((p) => <p key={p}>{p}</p>)}
             </div>
-            <div className="relative mt-10 aspect-[3/4] overflow-hidden rounded-3xl">
-              <Image src={imageUrl(PH.list("intro")[1])} alt="A university library with rows of books" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
-            </div>
+            <ul className="mt-7 grid gap-3 sm:grid-cols-3">
+              {WHAT_WE_DO.map(({ Icon, title, text }) => (
+                <li key={title} className="flex items-center gap-3 rounded-2xl border border-line bg-tint p-3.5 sm:flex-col sm:items-start sm:p-4">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-navy text-gold"><Icon className="size-5" aria-hidden /></span>
+                  <span><span className="block font-bold text-navy">{title}</span><span className="block text-sm leading-snug text-muted">{text}</span></span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 border-l-4 border-gold pl-4 font-display text-xl font-bold text-navy sm:text-2xl">Your Education, Your Choice, Your Future!</p>
           </div>
         </div>
       </section>
 
-      {/* Mission & vision */}
-      <section className="section relative isolate overflow-hidden bg-tint-warm">
-        <Aurora flip />
-        <div className="container-x">
-        <div className="swipe-row grid gap-6 md:grid-cols-3">
-          {[
-            { img: imageUrl(PH.list("values")[0]), Icon: Target, title: "Our Mission", text: "To make recognised higher education accessible to every learner — wherever they live and whatever their schedule." },
-            { img: imageUrl(PH.list("values")[1]), Icon: Eye, title: "Our Vision", text: "To be India’s most trusted guide for online degrees, known for transparency, genuine care and student success." },
-            { img: imageUrl(PH.list("values")[2]), Icon: HandHeart, title: "Our Promise", text: "Honest advice, no pressure, and 24×7 support — from your first enquiry until you are job-ready." },
-          ].map(({ img, Icon, title, text }, i) => (
-            <div key={title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card card-hover group relative overflow-hidden">
-              <div className="relative h-44 overflow-hidden">
-                <Image src={img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-linear-to-t from-navy/70 to-transparent" aria-hidden />
-              </div>
-              <span className="absolute left-7 top-[152px] grid size-12 place-items-center rounded-xl bg-gold text-navy shadow-lg ring-4 ring-white">
-                <Icon className="size-6" aria-hidden />
-              </span>
-              <div className="p-7 pt-9">
-                <h2 className="font-display text-2xl font-semibold">{title}</h2>
-                <p className="mt-3 text-muted">{text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        </div>
-      </section>
-
-      {/* How we help */}
-      <section className="section relative isolate overflow-hidden bg-tint">
+      {/* 3. Leadership messages. On phones the message opens with a tap, so the page stays short */}
+      <section id="leadership" className="section relative isolate scroll-mt-14 overflow-hidden bg-tint">
         <Aurora />
         <div className="container-x">
-          <div data-reveal><SectionHeading eyebrow="How we help" title="From first call to final degree" text="We stay with you through every stage of your online education." /></div>
-          <ol className="swipe-row mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {howWeHelp.map((s, i) => (
-              <li key={s.title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties} className="card card-hover group overflow-hidden">
-                <div className="relative h-32 overflow-hidden">
-                  <Image src={imageUrl(PH.list("howWeHelp")[i])} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
-                  <span className="absolute bottom-2 left-5 font-display text-4xl font-bold text-gold">0{i + 1}</span>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-lg font-semibold text-navy">{s.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Why students use the platform */}
-      <section className="section relative isolate overflow-hidden bg-navy">
-        <div className="bg-dots absolute inset-0 -z-10" aria-hidden />
-        <div className="container-x">
-          <div data-reveal><SectionHeading light eyebrow="Why students choose us" title={`Why use ${site.name}?`} /></div>
-          <ul className="swipe-row mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {benefits.map((f, i) => {
-              const Icon = benefitIcons[f.icon];
-              return (
-                <li key={f.title} data-reveal style={{ "--reveal-delay": `${(i % 4) * 90}ms` } as React.CSSProperties} className="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md">
-                  {f.icon === "digilocker" ? (
-                    <div className="relative grid h-28 place-items-center overflow-hidden bg-white">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- official DigiLocker logo */}
-                      <img loading="lazy" src="/logos/digilocker.svg" alt="DigiLocker logo" className="h-12 w-auto transition-transform duration-700 group-hover:scale-110" />
-                    </div>
-                  ) : (
-                  <div className="relative h-28 overflow-hidden">
-                    <Image src={imageUrl(PH.list("benefits")[i])} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-linear-to-t from-navy/80 to-transparent" aria-hidden />
+          <div data-reveal><SectionHeading eyebrow="Our leadership" title="Messages from our leaders" text="A word from the people behind College Universe." /></div>
+          <div className="mt-12 grid gap-12 lg:gap-16">
+            {leaders.map((l, i) => (
+              <article key={l.role} data-reveal className={`relative grid items-center lg:grid-cols-12`}>
+                <div className={`relative isolate lg:row-start-1 ${i % 2 ? "lg:col-span-5 lg:col-start-8" : "lg:col-span-5 lg:col-start-1"}`}>
+                  <span className={`absolute -bottom-3 -z-10 h-2/3 w-2/3 rounded-3xl bg-gold max-lg:hidden ${i % 2 ? "-right-3" : "-left-3"}`} aria-hidden />
+                  <div className="relative aspect-square overflow-hidden rounded-3xl bg-navy shadow-[var(--shadow-lift)] sm:max-lg:aspect-[16/10] lg:aspect-auto lg:h-[31rem]">
+                    <Image src={l.photo} alt={`${l.name || l.designation}, ${site.name}`} fill sizes="(min-width: 1024px) 42vw, 100vw" style={{ objectPosition: l.position }} className="object-cover" />
                   </div>
-                  )}
-                  <span className="absolute left-5 top-[92px] grid size-10 place-items-center rounded-xl bg-gold text-navy shadow-lg"><Icon className="size-5" aria-hidden /></span>
-                  <div className="p-6 pt-8">
-                    <h3 className="font-semibold text-white">{f.title}</h3>
-                    <p className="mt-2 text-sm text-slate-300">{f.text}</p>
+                </div>
+                <div className={`relative z-10 isolate rounded-3xl border border-line bg-white p-6 shadow-[var(--shadow-lift)] max-lg:mx-3 max-lg:-mt-14 sm:p-9 lg:row-start-1 ${i % 2 ? "lg:col-span-8 lg:col-start-1" : "lg:col-span-8 lg:col-start-5"}`}>
+                  <span className="absolute -top-6 right-6 grid size-14 place-items-center rounded-2xl bg-gold text-navy shadow-lg sm:right-9 sm:size-16"><Quote className="size-7 fill-navy" aria-hidden /></span>
+                  <h3 className="pr-16 font-display text-2xl font-bold text-navy sm:text-3xl">A Message from Our {l.role}</h3>
+                  <blockquote className="mt-4">
+                    <p className="font-display text-lg font-semibold italic leading-relaxed text-royal-700 sm:text-xl">“{l.lead}</p>
+                    <input type="checkbox" id={`more-${l.role}`} className="peer sr-only sm:hidden" aria-label={`Show the full message from our ${l.role}`} />
+                    <div className="mt-4 space-y-3 leading-relaxed text-ink max-sm:hidden max-sm:peer-checked:block">
+                      {l.message.map((p, n) => <p key={p}>{p}{n === l.message.length - 1 && "”"}</p>)}
+                    </div>
+                    <label htmlFor={`more-${l.role}`} className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-semibold text-royal peer-checked:hidden peer-focus-visible:underline sm:hidden">Read full message <ChevronDown className="size-4" aria-hidden /></label>
+                  </blockquote>
+                  <p className="mt-5 flex items-center gap-4 border-t border-line pt-5">
+                    <span className="h-11 w-1.5 rounded-full bg-gold" aria-hidden />
+                    <span>
+                      <span className="block font-display text-xl font-bold leading-tight text-navy">{l.name || l.designation}</span>
+                      <span className="block text-sm font-semibold text-muted">{l.name ? `${l.designation}, ${site.name}` : site.name}</span>
+                    </span>
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Mission and vision side by side, the promise on a gold band below */}
+      <section id="mission" className="section scroll-mt-14 bg-white">
+        <div className="container-x">
+          <div data-reveal><SectionHeading eyebrow="What drives us" title="Our Mission, Vision & Promise" /></div>
+          <div className="mt-10 overflow-hidden rounded-3xl shadow-[var(--shadow-lift)] sm:mt-12">
+            <div className="grid lg:grid-cols-2">
+              {PURPOSE.map(({ Icon, title, text }, i) => (
+                <div key={title} data-reveal style={delay(i, 100)} className={`relative isolate overflow-hidden p-7 sm:p-10 ${i ? "bg-navy-700" : "bg-linear-to-br from-navy-900 to-navy"}`}>
+                  <Icon className="absolute -bottom-10 -right-10 -z-10 size-56 text-white/[0.05]" aria-hidden />
+                  <div className="flex items-center gap-4">
+                    <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gold text-navy shadow-md sm:size-16"><Icon className="size-7 sm:size-8" aria-hidden /></span>
+                    <h3 className="font-display text-2xl font-bold text-white sm:text-3xl">{title}</h3>
+                  </div>
+                  <div className="mt-5 space-y-3 leading-relaxed text-slate-200">{text.map((p) => <p key={p}>{p}</p>)}</div>
+                </div>
+              ))}
+            </div>
+            <div data-reveal className="flex flex-col gap-4 bg-linear-to-r from-gold via-[#ffd36b] to-gold p-7 text-navy sm:flex-row sm:items-center sm:gap-7 sm:px-10 sm:py-8">
+              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-navy text-gold shadow-md sm:size-16"><HandHeart className="size-7 sm:size-8" aria-hidden /></span>
+              <div className="sm:shrink-0"><h3 className="font-display text-2xl font-bold sm:text-3xl">Our Promise</h3><p className="font-semibold">{purpose.promise[0]}</p></div>
+              <p className="font-medium leading-relaxed sm:border-l-2 sm:border-navy/25 sm:pl-7">{purpose.promise[1]}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Journey: heading stays on the left while the years run down a line on the right */}
+      <section id="journey" className="section relative isolate scroll-mt-14 bg-linear-to-br from-navy-900 via-navy to-[#234a86]">
+        <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden><Rings className="-left-52 -top-52 size-[38rem] text-white/[0.05]" /></div>
+        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-14">
+          <div data-reveal className="self-start lg:sticky lg:top-44">
+            <p className="eyebrow text-gold"><span className="h-px w-6 bg-gold" aria-hidden /> Our journey</p>
+            <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-5xl">A story of growth and <span className="text-gold">trust</span></h2>
+            <p className="mt-4 text-lg text-slate-300">A reflection of our dedication, continuous learning and commitment to helping students shape their future.</p>
+            <p className="mt-6 flex w-fit items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-3 font-display text-3xl font-bold lining-nums text-gold sm:text-4xl">2019 <ArrowRight className="size-6 text-white" aria-hidden /> 2026</p>
+          </div>
+          <div className="relative">
+            <span className="absolute bottom-2 left-[0.7rem] top-2 w-0.5 bg-linear-to-b from-gold via-gold/60 to-gold/20 sm:left-1/2 sm:-translate-x-1/2" aria-hidden />
+            <ol className="grid gap-5 sm:grid-cols-2 sm:gap-x-14 sm:gap-y-6 sm:pb-16">
+            {journey.map((j, i) => {
+              const last = i === journey.length - 1;
+              return (
+                <li key={j.year} data-reveal style={delay(i % 2)} className="relative max-sm:pl-10 sm:even:top-16">
+                  <span className={`absolute left-0 top-5 size-6 rounded-full border-4 border-navy bg-gold ring-2 ring-gold sm:top-8 ${i % 2 ? "sm:-left-10" : "sm:-right-10 sm:left-auto"}`} aria-hidden />
+                  <div className={`h-full rounded-2xl border p-5 transition-colors hover:border-gold ${last ? "border-gold bg-gold/15" : "border-white/15 bg-white/[0.07]"}`}>
+                    <p className="font-display text-3xl font-bold lining-nums leading-none text-gold">{j.year}</p>
+                    <h3 className="mt-2.5 flex items-center gap-2 text-lg font-bold leading-snug text-white">{last && <Flag className="size-4 shrink-0 text-gold" aria-hidden />}{j.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{j.text}</p>
                   </div>
                 </li>
               );
             })}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. University partners */}
+      <section id="partners" className="section scroll-mt-14 bg-white">
+        <div className="container-x">
+          <div data-reveal><SectionHeading eyebrow="Our university partners" title="Strong partnerships. Greater opportunities." text="Through our associations with universities, we help students explore diverse academic programmes and make informed decisions about their future." /></div>
+          <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+            {partners.map((u, i) => (
+              <li key={u.slug} data-reveal style={delay(i)}>
+                <Link href={`/universities/${u.slug}`} className="card-hover group flex h-full flex-col items-center rounded-3xl border border-line bg-white p-4 text-center shadow-[var(--shadow-card)] hover:border-gold sm:p-6">
+                  <span className="grid h-20 w-full place-items-center rounded-2xl bg-tint px-3 sm:h-24">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- official logos served as-is */}
+                    <img src={u.logo} alt={`${u.name} logo`} loading="lazy" className="max-h-14 w-auto max-w-full object-contain sm:max-h-16" />
+                  </span>
+                  <span className="mt-4 font-bold leading-snug text-navy">{u.shortName}</span>
+                  <span className="mt-0.5 text-sm text-muted">University Partner</span>
+                  <span className="mt-3 whitespace-nowrap rounded-full bg-gold-50 px-2.5 py-1 text-xs sm:px-3 sm:text-sm font-bold lining-nums text-navy ring-1 ring-gold/40">{u.courses.length} programmes</span>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-semibold text-royal group-hover:text-navy">View university <ArrowUpRight className="size-4" aria-hidden /></span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
-      {/* FAQ + form */}
-      <section className="section relative isolate overflow-hidden bg-tint-warm">
-        <Aurora flip />
-        <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-2">
+      {/* 7. Why choose us */}
+      <section id="why-us" className="section scroll-mt-14 bg-tint">
+        <div className="container-x">
+          <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            <li data-reveal className="relative isolate flex flex-col justify-center overflow-hidden rounded-3xl bg-linear-to-br from-navy-900 via-navy to-royal/80 p-7 text-white shadow-[var(--shadow-lift)] sm:p-8">
+              <Rings className="-bottom-32 -right-32 size-80 text-white/[0.07]" />
+              <p className="eyebrow text-gold"><span className="h-px w-6 bg-gold" aria-hidden /> Why choose us</p>
+              <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-white">Why Students Choose <span className="text-gold">{site.name}</span></h2>
+              <p className="mt-3 text-slate-200">Because your education deserves the right guidance, the right opportunities and the right support.</p>
+            </li>
+            {REASONS.map(({ Icon, title, text }, i) => (
+              <li key={title} data-reveal style={delay((i + 1) % 3)} className="card-hover group relative isolate overflow-hidden rounded-3xl border border-line bg-white p-5 shadow-[var(--shadow-card)] max-sm:flex max-sm:gap-4 sm:p-7">
+                <span className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-gold via-gold to-royal" aria-hidden />
+                <span className="absolute right-5 top-4 -z-10 font-display text-6xl font-bold lining-nums leading-none text-navy/[0.07] transition-colors group-hover:text-gold/40 max-sm:hidden" aria-hidden>0{i + 1}</span>
+                <span className={`grid size-12 shrink-0 place-items-center rounded-xl shadow-md sm:size-14 ${i % 2 ? "bg-gold text-navy" : "bg-navy text-gold"}`}><Icon className="size-6" aria-hidden /></span>
+                <div className="min-w-0 sm:mt-5">
+                  <h3 className="text-lg font-bold leading-snug text-navy">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 8. Core values */}
+      <section id="values" className="section scroll-mt-14 bg-white">
+        <div className="container-x">
+          <div data-reveal className="grid overflow-hidden rounded-3xl border border-line bg-white shadow-[var(--shadow-lift)] lg:grid-cols-[0.8fr_2fr]">
+            <div className="flex flex-col justify-center bg-gold p-7 text-navy sm:p-9">
+              <p className="text-xs font-bold uppercase tracking-[0.16em]">What we stand for</p>
+              <h2 className="mt-2 font-display text-3xl font-bold leading-tight sm:text-4xl">Our Core Values</h2>
+            </div>
+            <ul className="grid gap-px bg-line sm:grid-cols-2">
+              {VALUES.map(({ Icon, title, text }) => (
+                <li key={title} className="group flex items-center gap-4 bg-white p-5 transition-colors hover:bg-gold-50 sm:p-7">
+                  <span className="grid size-14 shrink-0 place-items-center rounded-full bg-navy text-gold ring-4 ring-gold/30"><Icon className="size-6" aria-hidden /></span>
+                  <div><h3 className="font-display text-xl font-bold text-navy">{title}</h3><p className="mt-0.5 text-sm leading-relaxed text-muted">{text}</p></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Talk to us */}
+      <section id="talk-to-us" className="section relative isolate scroll-mt-14 overflow-hidden bg-linear-to-br from-navy-900 via-navy to-[#234a86]">
+        <Rings className="-left-52 -top-52 size-[38rem] text-white/[0.05]" />
+        <div className="container-x grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
           <div data-reveal="left">
-            <SectionHeading align="left" eyebrow="FAQ" title="Common questions" />
-            <div className="mt-8">
-              <FaqList items={generalFaqs} />
+            <p className="eyebrow text-gold"><UsersRound className="size-4" aria-hidden /> Let&apos;s shape your future together</p>
+            <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-5xl">Your future starts with the <span className="text-gold">right choice.</span></h2>
+            <p className="mt-5 text-lg text-slate-300">Your dreams are important, and choosing the right educational path is the first step towards achieving them. Let {site.name} guide you towards new possibilities.</p>
+            <p className="mt-5 font-semibold text-white">Ready to begin your journey? Connect with our team and explore your higher education opportunities.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={site.contact.phoneHref} className="btn-gold px-6"><Phone className="size-4" aria-hidden /> Talk to Our Counsellor</a>
+              <a href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="btn border border-white/40 bg-white/10 text-white hover:border-gold hover:text-gold"><MessageCircle className="size-4" aria-hidden /> WhatsApp us</a>
             </div>
           </div>
-          <AdmissionEnquiryForm title="Talk to an admission counsellor" />
+          <div data-reveal="right">
+            <AdmissionEnquiryForm band title="Talk to an admission counsellor" subtitle="Share your details and we will call you back for free." />
+          </div>
         </div>
       </section>
     </>
