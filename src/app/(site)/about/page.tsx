@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import { isTallLogo } from "@/lib/logos";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BookOpenCheck, Building2, ChevronDown, ClipboardCheck, Compass, Eye, HandHeart, Headphones, Lightbulb, MessageCircle, Phone, Quote, ShieldCheck, Signpost, Sprout, Target, UserRoundCheck, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpenCheck, Building2, ChevronDown, ClipboardCheck, Compass, Eye, Flag, HandHeart, Headphones, Lightbulb, MessageCircle, Phone, Quote, ShieldCheck, Signpost, Sprout, Target, UserRoundCheck, UsersRound, type LucideIcon } from "lucide-react";
 import AboutHero from "@/components/about/AboutHero";
-import JourneyRoad from "@/components/about/JourneyRoad";
 import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import Aurora from "@/components/Aurora";
 import SectionNav from "@/components/university/SectionNav";
 import { SectionHeading } from "@/components/ui";
-import { aboutText, leaders, purpose } from "@/data/about";
+import { aboutText, journey, leaders, purpose } from "@/data/about";
 import { colleges } from "@/data/colleges";
 import { site } from "@/data/site";
 
@@ -158,7 +157,35 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Journey: a winding road with a pin for every year */}
-      <JourneyRoad />
+      <section id="journey" className="section relative isolate scroll-mt-14 bg-linear-to-br from-navy-900 via-navy to-[#234a86]">
+        <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden><Rings className="-left-52 -top-52 size-[38rem] text-white/[0.05]" /></div>
+        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-14">
+          <div data-reveal className="self-start lg:sticky lg:top-44">
+            <p className="eyebrow text-gold"><span className="h-px w-6 bg-gold" aria-hidden /> Our journey</p>
+            <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-5xl">Eight years of growth, trust &amp; <span className="text-gold">opportunities</span></h2>
+            <p className="mt-4 text-lg text-slate-300">Our journey is a reflection of our dedication, continuous learning and commitment to helping students shape their future.</p>
+            <p className="mt-6 flex w-fit items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-3 font-display text-3xl font-bold lining-nums text-gold sm:text-4xl">2019 <ArrowRight className="size-6 text-white" aria-hidden /> 2026</p>
+          </div>
+          <div className="relative">
+            <span className="absolute bottom-2 left-[0.7rem] top-2 w-0.5 bg-linear-to-b from-gold via-gold/60 to-gold/20 sm:left-1/2 sm:-translate-x-1/2" aria-hidden />
+            <ol className="grid gap-5 sm:grid-cols-2 sm:gap-x-14 sm:gap-y-6 sm:pb-16">
+            {journey.map((j, i) => {
+              const last = i === journey.length - 1;
+              return (
+                <li key={j.year} data-reveal style={delay(i % 2)} className="relative max-sm:pl-10 sm:even:top-16">
+                  <span className={`absolute left-0 top-5 size-6 rounded-full border-4 border-navy bg-gold ring-2 ring-gold sm:top-8 ${i % 2 ? "sm:-left-10" : "sm:-right-10 sm:left-auto"}`} aria-hidden />
+                  <div className={`h-full rounded-2xl border p-5 transition-colors hover:border-gold ${last ? "border-gold bg-gold/15" : "border-white/15 bg-white/[0.07]"}`}>
+                    <p className="font-display text-3xl font-bold lining-nums leading-none text-gold">{j.year}</p>
+                    <h3 className="mt-2.5 flex items-center gap-2 text-lg font-bold leading-snug text-white">{last && <Flag className="size-4 shrink-0 text-gold" aria-hidden />}{j.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{j.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+            </ol>
+          </div>
+        </div>
+      </section>
 
       {/* 6. University partners */}
       <section id="partners" className="section scroll-mt-14 bg-white">

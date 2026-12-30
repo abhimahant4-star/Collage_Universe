@@ -72,12 +72,12 @@ export const purpose = {
 
 /** General wording from the client's draft. Replace with real milestones and partnership dates when available. */
 export const journey = [
-  { year: "2019", title: "The Foundation", text: "The beginning of College Universe, with a vision to guide students towards better higher education opportunities." },
+  { year: "2019", title: "The Foundation", text: "The beginning of College Universe. We started with a vision to guide students towards better higher education opportunities." },
   { year: "2020", title: "Building Trust", text: "Focused on strengthening our student counselling process and creating a reliable foundation." },
   { year: "2021", title: "Expanding Our Reach", text: "Continued to expand our educational guidance services and connect with more aspiring students." },
-  { year: "2022", title: "Partnership Development", text: "Focused on building university relationships and widening the range of academic opportunities." },
-  { year: "2023", title: "Growing Opportunities", text: "Continued to strengthen our presence in higher education and online learning." },
-  { year: "2024", title: "Strengthening Our Network", text: "Worked on our university network and on improving the overall student experience." },
+  { year: "2022", title: "Partnership Development", text: "Focused on building university relationships and expanding the range of academic opportunities." },
+  { year: "2023", title: "Growing Opportunities", text: "Continued to strengthen our presence in the higher education and online learning segment." },
+  { year: "2024", title: "Strengthening Our Network", text: "Expanded our university network and worked towards improving the overall student experience." },
   { year: "2025", title: "Moving Forward Together", text: "Continued our growth through institutional associations, student engagement and improved admission guidance." },
-  { year: "2026", title: "A Future of Possibilities", text: "Moving ahead with a stronger vision to connect more students with quality higher education." },
+  { year: "2026", title: "A Future of Possibilities", text: "Moving ahead with a stronger vision to connect more students with quality higher education opportunities." },
 ];
