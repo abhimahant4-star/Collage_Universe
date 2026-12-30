@@ -13,6 +13,8 @@ export type Review = {
   programme: string;
   /** University slug, e.g. "cu-online" — shows the university logo */
   university?: string;
+  /** Slug of the university the student joined next — its logo is shown beside the first */
+  nextUniversity?: string;
   /** City or job, optional */
   detail?: string;
   rating: 1 | 2 | 3 | 4 | 5;
@@ -86,13 +88,16 @@ export const reviews: Review[] = [
     university: "cu-online",
     detail: "MBA graduate",
     rating: 5,
+    cover: "/reviews/aman-setia.webp",
+    coverAlt: "Aman Setia, MBA graduate",
     text: "I chose MBA in Business Analytics because I wanted to build strong knowledge of business management and data analysis. College Universe, Fazilka, recommended Chandigarh University Online and guided me throughout the admission process. My overall learning experience was very good, and the programme helped me enhance my knowledge and skills. After successfully completing my degree, I feel proud and satisfied with my decision. Whenever I faced any difficulty related to LMS, assignments or university procedures, the College Universe, Fazilka team was always supportive and guided me towards the right solution. I am thankful for their continuous support throughout my academic journey.",
   },
   {
     name: "Rajdeep Singh",
-    programme: "Online M.Sc. Mathematics",
+    programme: "M.Sc. Mathematics, now M.Com.",
     university: "cu-online",
-    detail: "M.Sc. Mathematics graduate",
+    nextUniversity: "dbu-online",
+    detail: "M.Sc. Mathematics graduate, now studying M.Com.",
     rating: 5,
     photo: "/reviews/rajdeep-singh-face.webp",
     cover: "/reviews/rajdeep-singh.webp",
@@ -105,6 +110,8 @@ export const reviews: Review[] = [
     university: "cu-online",
     detail: "MBA graduate",
     rating: 5,
+    cover: "/reviews/akashdeep.webp",
+    coverAlt: "Akashdeep, MBA graduate",
     text: "I chose MBA Online to strengthen my management knowledge and develop my professional skills. College Universe, Fazilka, recommended Chandigarh University Online and made my admission process smooth and easy. The course provided a valuable learning experience and helped me understand different aspects of business management. After successfully completing my MBA, I feel proud of my achievement. The team at College Universe, Fazilka, also supported me whenever I faced difficulties with LMS, assignments or university procedures.",
   },
   {
@@ -126,11 +133,13 @@ export const reviews: Review[] = [
     text: "I was looking for a flexible MBA programme that would allow me to continue my other responsibilities along with my studies. On the recommendation of College Universe, Fazilka, I enrolled in Chandigarh University Online. My overall academic journey was smooth and informative. I gained useful knowledge of management concepts and successfully completed my degree. I truly appreciate the guidance and continuous support provided by College Universe throughout my studies.",
   },
   {
-    name: "Smarth Wadhwa",
+    name: "Samarth Wadhwa",
     programme: "Online MBA",
     university: "cu-online",
     detail: "MBA graduate",
     rating: 5,
+    cover: "/reviews/samarth-wadhwa.webp",
+    coverAlt: "Samarth Wadhwa, MBA graduate",
     text: "Pursuing an MBA was an important step towards my personal and professional growth. College Universe, Fazilka, helped me choose Chandigarh University Online and guided me during admission. The programme improved my understanding of business strategies, leadership and management. I am happy to have completed my MBA successfully. Whenever I needed assistance regarding examinations, assignments or LMS, the College Universe team helped me with proper guidance.",
   },
   {
@@ -139,6 +148,8 @@ export const reviews: Review[] = [
     university: "cu-online",
     detail: "MBA graduate",
     rating: 5,
+    cover: "/reviews/preksha.webp",
+    coverAlt: "Preksha, MBA graduate",
     text: "Pursuing an MBA from Chandigarh University Online was a valuable decision for my academic and professional growth. I selected this programme to enhance my understanding of business operations, strategic planning and leadership. College Universe, Fazilka, guided me in choosing the right university and made my admission process hassle-free. Throughout my studies, I gained valuable management knowledge and developed a broader perspective towards business. After successfully completing my MBA, I feel proud of this milestone. I sincerely appreciate the continuous support of College Universe, Fazilka, especially whenever I needed assistance with academic queries, examinations, assignments or university-related procedures.",
   },
 ];

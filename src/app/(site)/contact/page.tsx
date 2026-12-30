@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Clock, GraduationCap, Landmark, MapPin, MessageCircle, MessageCircleQuestion, Navigation, Phone, Trophy, UserRound, UsersRound } from "lucide-react";
+import { ArrowRight, CalendarCheck, Clock, GraduationCap, Landmark, Mail, MapPin, MessageCircle, MessageCircleQuestion, Navigation, Phone, Trophy, UserRound, UsersRound } from "lucide-react";
 import AdmissionEnquiryForm from "@/components/AdmissionEnquiryForm";
 import { socialLinks } from "@/components/Footer";
 import { Breadcrumbs, FaqList } from "@/components/ui";
@@ -23,10 +23,10 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${map}`;
 const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 const QUICK = [
+  { Icon: Mail, label: "Email Us", value: site.contact.email, note: "Write to our team", href: `mailto:${site.contact.email}` },
   { Icon: Phone, label: "Call Us", value: site.contact.phone, note: "Talk to a counsellor", href: site.contact.phoneHref },
   { Icon: MessageCircle, label: "WhatsApp", value: "Chat with our team", note: site.contact.whatsapp, href: whatsapp("Hello College Universe, I need admission guidance.") },
   { Icon: MapPin, label: "Visit Us", value: "Fazilka, Punjab", note: "See the way on the map", href: "#office" },
-  { Icon: Clock, label: "Office Time", value: site.contact.hours, note: "Our Fazilka office" },
 ];
 
 const WAYS = [
@@ -77,7 +77,7 @@ export default function ContactPage() {
                   <span className="grid size-13 shrink-0 place-items-center rounded-full bg-navy text-gold shadow-md"><Icon className="size-6" aria-hidden /></span>
                   <span className="min-w-0">
                     <span className="block font-bold text-navy">{label}</span>
-                    <span className="block font-semibold text-ink">{value}</span>
+                    <span className="block font-semibold text-ink">{value.includes("@") ? <span className="text-sm">{value.split("@")[0]}@<wbr />{value.split("@")[1]}</span> : value}</span>
                     <span className="block text-sm text-muted">{note}</span>
                   </span>
                 </>

@@ -175,9 +175,12 @@ export default function AboutPage() {
                 <li key={j.year} data-reveal style={delay(i % 2)} className="relative max-sm:pl-10 sm:even:top-16">
                   <span className={`absolute left-0 top-5 size-6 rounded-full border-4 border-navy bg-gold ring-2 ring-gold sm:top-8 ${i % 2 ? "sm:-left-10" : "sm:-right-10 sm:left-auto"}`} aria-hidden />
                   <div className={`h-full rounded-2xl border p-5 transition-colors hover:border-gold ${last ? "border-gold bg-gold/15" : "border-white/15 bg-white/[0.07]"}`}>
-                    <p className="font-display text-3xl font-bold lining-nums leading-none text-gold">{j.year}</p>
-                    <h3 className="mt-2.5 flex items-center gap-2 text-lg font-bold leading-snug text-white">{last && <Flag className="size-4 shrink-0 text-gold" aria-hidden />}{j.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{j.text}</p>
+                    <h3 className="flex items-center gap-2 font-display text-3xl font-bold lining-nums leading-none text-gold">{last && <Flag className="size-5 shrink-0" aria-hidden />}{j.year}</h3>
+                    <ul className="mt-3 grid gap-2">
+                      {j.points.map((p) => (
+                        <li key={p} className="flex items-start gap-2.5 leading-relaxed text-slate-200"><span className="mt-[0.6rem] size-1.5 shrink-0 rounded-full bg-gold" aria-hidden />{p}</li>
+                      ))}
+                    </ul>
                   </div>
                 </li>
               );

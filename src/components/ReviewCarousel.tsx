@@ -15,6 +15,8 @@ export type ReviewCard = {
   badge?: string;
   /** Pre-rendered university logo */
   logo?: React.ReactNode;
+  /** Logo of the university the student joined next */
+  nextLogo?: React.ReactNode;
 };
 
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
@@ -110,12 +112,13 @@ export default function ReviewCarousel({ items }: { items: ReviewCard[] }) {
               <div className="flex flex-1 flex-col border-t-4 border-gold p-5">
                 <Person r={r} />
                 <div className="mt-2.5"><Stars value={r.rating} /></div>
-                <blockquote className="mt-3 line-clamp-4 text-sm leading-6 text-ink">“{r.text}”</blockquote>
+                <blockquote className={`mt-3 ${r.nextLogo ? "line-clamp-2" : "line-clamp-4"} text-sm leading-6 text-ink`}>“{r.text}”</blockquote>
+                {r.nextLogo && <div className="mt-2 flex items-center justify-between gap-3 border-t border-line pt-1">{r.logo}{r.nextLogo}</div>}
                 <div className="mt-auto flex items-center justify-between gap-2 pt-4">
                   <button type="button" onClick={() => show(r)} aria-label={`Read ${r.name}'s full review`} className="min-h-10 whitespace-nowrap text-sm font-bold text-royal underline-offset-4 hover:underline">
                     Read more
                   </button>
-                  {r.logo}
+                  {!r.nextLogo && r.logo}
                 </div>
               </div>
             </article>
@@ -135,7 +138,7 @@ export default function ReviewCarousel({ items }: { items: ReviewCard[] }) {
               <Person r={full} />
               <button type="button" onClick={() => dialog.current?.close()} aria-label="Close review" className="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-navy ring-1 ring-line transition-colors hover:bg-gold"><X className="size-5" aria-hidden /></button>
             </div>
-            <div className="mt-5 flex items-center justify-between gap-3"><Stars value={full.rating} className="size-5" />{full.logo}</div>
+            <div className="mt-5 flex items-center justify-between gap-3"><Stars value={full.rating} className="size-5" /><span className="flex flex-wrap items-center justify-end gap-x-5">{full.logo}{full.nextLogo}</span></div>
             <p className="mt-4 whitespace-pre-line text-[15px] leading-7 text-ink">“{full.text}”</p>
           </div>
         )}

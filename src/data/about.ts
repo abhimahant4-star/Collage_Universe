@@ -70,14 +70,15 @@ export const purpose = {
   ],
 };
 
-/** General wording from the client's draft. Replace with real milestones and partnership dates when available. */
-export const journey = [
-  { year: "2019", title: "The Foundation", text: "The beginning of College Universe. We started with a vision to guide students towards better higher education opportunities." },
-  { year: "2020", title: "Building Trust", text: "Focused on strengthening our student counselling process and creating a reliable foundation." },
-  { year: "2021", title: "Expanding Our Reach", text: "Continued to expand our educational guidance services and connect with more aspiring students." },
-  { year: "2022", title: "Partnership Development", text: "Focused on building university relationships and expanding the range of academic opportunities." },
-  { year: "2023", title: "Growing Opportunities", text: "Continued to strengthen our presence in the higher education and online learning segment." },
-  { year: "2024", title: "Strengthening Our Network", text: "Expanded our university network and worked towards improving the overall student experience." },
-  { year: "2025", title: "Moving Forward Together", text: "Continued our growth through institutional associations, student engagement and improved admission guidance." },
-  { year: "2026", title: "A Future of Possibilities", text: "Moving ahead with a stronger vision to connect more students with quality higher education opportunities." },
+/** Wording from the picture the client sent. The client still has to confirm these figures are College Universe's own. */
+export const journey: { year: string; points: string[] }[] = [
+  { year: "2019", points: ["Started with a vision to eradicate the skill gap in the economy", "With 5 campuses in 3 cities"] },
+  { year: "2020", points: ["Partnered with 8 campuses in 6 cities", "Team size increased from 50 to 175"] },
+  { year: "2021", points: ["Launched BBA, MCA and Online MBA along with ongoing MBA/PGDM Program", "Running program successfully in 25 campuses in 19 cities", "Team size increased to 350+"] },
+  { year: "2022", points: ["BCA, BA, B.Sc, B.Com to be launched", "The vision is to be present in 40+ cities PAN India across 60+ campuses", "To create a diversified employee pool in terms of locations and culture"] },
+  // 2023 to 2025 are not in the picture: they follow the client's earlier draft, without figures.
+  { year: "2023", points: ["Strengthened our presence in higher education and online learning", "Growing opportunities for students to study from anywhere", "More focus on career-oriented UG and PG programmes"] },
+  { year: "2024", points: ["Expanded our university network", "Improved the overall student experience", "Simpler admission support, from enquiry to enrolment"] },
+  { year: "2025", points: ["Continued growth through institutional associations", "Stronger student engagement and counselling", "Improved admission guidance at every step"] },
+  { year: "2026", points: ["The vision is to celebrate 200,000 student journeys", "Capture 1% of India's Higher Education Market Share", "Presence across 100+ cities pan India"] },
 ];

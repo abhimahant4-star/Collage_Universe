@@ -14,7 +14,7 @@ export const site = {
     phone: "+91 97000 99420",
     phoneHref: "tel:+919700099420",
     whatsapp: "+91 97000 99420",
-    email: "admissions@example.com",
+    email: "admissions.cu@collegeuniverse.co.in",
     address: "Backside Sidh Shri Hanuman Mandir, Near Sewak Sabha Charitable Hospital, Fazilka (Punjab) 152123",
     hours: "9:00 AM – 7:00 PM",
     /** People students can call directly, shown on the Contact page. */

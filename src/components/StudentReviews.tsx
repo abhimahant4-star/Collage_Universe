@@ -36,7 +36,7 @@ export default function StudentReviews({ bg = "1790339613413-4908b5e9faff" }: { 
           </div>
         </div>
 
-        <ReviewCarousel items={ordered.map((r) => ({ name: r.name, programme: r.programme, rating: r.rating, text: r.text, photo: r.cover, photoAlt: r.coverAlt, badge: r.badge, logo: logoFor(r.university) }))} />
+        <ReviewCarousel items={ordered.map((r) => ({ name: r.name, programme: r.programme, rating: r.rating, text: r.text, photo: r.cover, photoAlt: r.coverAlt, badge: r.badge, logo: logoFor(r.university), nextLogo: logoFor(r.nextUniversity) }))} />
         {hasSample && <p className="mt-6 text-center text-xs text-slate-400">Sample reviews — to be replaced with genuine student reviews.</p>}
       </div>
     </section>
