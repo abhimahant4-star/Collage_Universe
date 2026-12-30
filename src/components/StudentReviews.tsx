@@ -25,7 +25,7 @@ export default function StudentReviews({ bg = "1790339613413-4908b5e9faff" }: { 
           <div>
             <p className="eyebrow text-gold"><span className="h-px w-6 bg-gold" aria-hidden /> Student reviews</p>
             <h2 id="reviews-h" className="mt-3 font-display text-3xl font-bold text-white sm:text-5xl">What our students say</h2>
-            <p className="mt-3 max-w-xl text-slate-300">Graduates who chose their university with our guidance and completed their online degree.</p>
+            <p className="mt-3 max-w-xl text-slate-300">Students who chose their university with our guidance and are proud of their online degree journey.</p>
           </div>
           <div className="flex w-fit items-center gap-4 rounded-2xl border border-white/15 bg-white/5 px-5 py-3.5">
             <span className="font-display text-4xl font-bold lining-nums leading-none text-gold">{avg.toFixed(1)}</span>

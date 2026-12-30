@@ -15,12 +15,17 @@ export const site = {
     phoneHref: "tel:+919700099420",
     whatsapp: "+91 97000 99420",
     email: "admissions@example.com",
-    address: "Office No. 000, Sample Business Centre, Main Road, Your City – 000000",
-    hours: "Monday – Saturday, 9:30 AM – 6:30 PM",
+    address: "Backside Sidh Shri Hanuman Mandir, Near Sewak Sabha Charitable Hospital, Fazilka (Punjab) 152123",
+    hours: "9:00 AM – 7:00 PM",
+    /** People students can call directly, shown on the Contact page. */
+    people: [
+      { name: "Simran Grover", phones: ["97000 99420"] },
+      { name: "Sunil Grover", phones: ["98146 13939", "99141 93420"] },
+    ],
   },
 
-  /** Google Maps embed. Replace `mapQuery` with your address or place name. */
-  mapQuery: "Connaught Place, New Delhi",
+  /** Google Maps search: the landmark next to the office (the office itself is not on Google Maps yet). */
+  mapQuery: "Sewak Sabha Charitable Hospital, Fazilka, Punjab 152123",
 
   social: {
     facebook: "https://facebook.com/",

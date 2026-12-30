@@ -136,7 +136,7 @@ export default function ReviewCarousel({ items }: { items: ReviewCard[] }) {
               <button type="button" onClick={() => dialog.current?.close()} aria-label="Close review" className="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-navy ring-1 ring-line transition-colors hover:bg-gold"><X className="size-5" aria-hidden /></button>
             </div>
             <div className="mt-5 flex items-center justify-between gap-3"><Stars value={full.rating} className="size-5" />{full.logo}</div>
-            <p className="mt-4 text-[15px] leading-7 text-ink">“{full.text}”</p>
+            <p className="mt-4 whitespace-pre-line text-[15px] leading-7 text-ink">“{full.text}”</p>
           </div>
         )}
       </dialog>
